@@ -1,0 +1,14 @@
+{
+  "title": "De slimste mens ter wereld",
+  "config": {
+    "step": {
+      "user": {
+        "title": "De slimste mens ter wereld",
+        "description": "Add the Quizmaster and TV dashboards. A sample game will be installed if the games folder is empty. Refresh your browser after setup."
+      }
+    },
+    "abort": {
+      "already_configured": "The quiz is already set up."
+    }
+  }
+}

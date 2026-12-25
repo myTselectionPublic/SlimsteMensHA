@@ -1,0 +1,74 @@
+{
+  "title": "Quizavond",
+  "start_seconds": 90,
+  "rounds": [
+    {
+      "name": "Opwarmer",
+      "questions": [
+        {
+          "prompt": "Welke rivier stroomt door Parijs?",
+          "answers": ["De Seine"],
+          "seconds": 15
+        },
+        {
+          "prompt": "Welke drie landen vormen de Benelux?",
+          "answers": ["België", "Nederland", "Luxemburg"],
+          "seconds": 20
+        }
+      ]
+    },
+    {
+      "name": "Scherp gezien",
+      "questions": [
+        {
+          "prompt": "Welk dier zit er verstopt in deze vormen?",
+          "answers": ["Een vos"],
+          "points": 15,
+          "media": "media/01.png"
+        },
+        {
+          "prompt": "Hoe vaak verschijnt er een gele ster?",
+          "answers": ["Vier keer"],
+          "seconds": 20,
+          "points": 15,
+          "media": "media/02.mp4"
+        }
+      ]
+    },
+    {
+      "name": "De rode draad",
+      "questions": [
+        {
+          "prompt": "Welk woord past vóór elk van deze woorden?",
+          "clues": ["koek", "sap", "boom", "taart", "moes", "schil"],
+          "answers": ["Appel"],
+          "points": 25
+        },
+        {
+          "prompt": "Welke drie sporten herken je?",
+          "clues": ["service", "pedaal", "vrijeslag", "keerpunt", "deuce", "peloton", "racket", "demarrage", "vlinderslag", "tijdrit", "breakpoint", "duikbril"],
+          "groups": [1, 2, 3, 3, 1, 2, 1, 2, 3, 2, 1, 3],
+          "answers": ["Tennis", "Wielrennen", "Zwemmen"],
+          "points": 15
+        }
+      ]
+    },
+    {
+      "name": "De eindsprint",
+      "questions": [
+        {
+          "prompt": "Noem de vier planeten die het dichtst bij de zon staan.",
+          "answers": ["Mercurius", "Venus", "Aarde", "Mars"],
+          "seconds": 25,
+          "points": 15
+        },
+        {
+          "prompt": "Welke vijf klinkers zitten er in het woord ‘autotechniek’?",
+          "answers": ["A", "E", "I", "O", "U"],
+          "seconds": 12,
+          "points": 10
+        }
+      ]
+    }
+  ]
+}

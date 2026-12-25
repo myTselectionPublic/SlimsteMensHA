@@ -1,0 +1,187 @@
+"""De slimste mens ter wereld quiz dashboards for Home Assistant."""
+
+import asyncio
+from datetime import timedelta
+from pathlib import Path
+import secrets
+import shutil
+from time import time
+
+from aiohttp import web
+from homeassistant.components import websocket_api
+from homeassistant.components.http import HomeAssistantView, StaticPathConfig
+from homeassistant.components.http.auth import async_sign_path
+from homeassistant.core import HomeAssistant, callback
+from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers.storage import Store
+
+from .game import Game
+from .packs import load_packs
+
+DOMAIN = "slimste_mens"
+CONFIG_SCHEMA = cv.empty_config_schema(DOMAIN)
+MEDIA = "/api/slimste_mens/media"
+
+
+def initial_packs(root):
+    """Keep editable sets outside the component, including on HACS updates."""
+    root.mkdir(exist_ok=True, parents=True)
+    if not any(root.iterdir()):
+        shutil.copytree(Path(__file__).with_name("demo"), root / "quizavond")
+    return load_packs(root)
+
+
+class Studio:
+    """Hold the live session separately from the reloadable set library."""
+
+    def __init__(self, hass):
+        self.hass = hass
+        self.store = Store(hass, 1, DOMAIN)
+        self.lock = asyncio.Lock()
+        self.listeners = set()
+        self.game = None
+        self.revision = 0
+        self.media_key = secrets.token_urlsafe()
+
+    async def scan(self, *, initial=False):
+        root = Path(self.hass.config.path(DOMAIN, "games"))
+        self.packs, self.errors = await self.hass.async_add_executor_job(
+            initial_packs if initial else load_packs, root
+        )
+
+    def view(self, host):
+        data = self.game.snapshot(host, time()) if self.game else {"screen": "empty"}
+        if host:
+            data.update(sets={k: p.title for k, p in self.packs.items()},
+                        errors=self.errors, revision=self.revision)
+        if data.get("kind"):
+            data["media"] = async_sign_path(
+                self.hass, f"{MEDIA}/{self.media_key}", timedelta(hours=4)
+            )
+        return data
+
+    async def change(self, action, args, revision):
+        async with self.lock:
+            if self.hass.data.get(DOMAIN) is not self:
+                raise ValueError("De quiz is niet actief")
+            if revision != self.revision:
+                raise ValueError("Het spel is intussen gewijzigd. Probeer opnieuw.")
+            previous = self.game.question if self.game else None
+            if action == "reload":
+                await self.scan()
+                if not self.game:
+                    self.game = Game.restore(self.packs, await self.store.async_load())
+            elif action == "start":
+                key = args.get("pack")
+                if not isinstance(key, str) or key not in self.packs:
+                    raise ValueError("Kies een spelset")
+                self.game = Game(self.packs[key], args.get("names"))
+            elif self.game:
+                self.game.apply(action, args, time())
+            else:
+                raise ValueError("Geen spelset geladen")
+            if self.game:
+                if self.game.question is not previous or action == "start":
+                    self.media_key = secrets.token_urlsafe()
+                self.store.async_delay_save(self.game.save, 1)
+            self.revision += 1
+            for listener in tuple(self.listeners):
+                listener()
+
+
+class MediaView(HomeAssistantView):
+    """Serve only the current asset, with byte ranges for video seeking."""
+
+    url = MEDIA + "/{key}"
+    name = "api:slimste_mens:media"
+
+    def __init__(self, hass):
+        self.hass = hass
+
+    async def get(self, request, key):
+        studio = self.hass.data.get(DOMAIN)
+        game = studio.game if studio else None
+        if not game or key != studio.media_key or not game.question.media:
+            raise web.HTTPNotFound
+        return web.FileResponse(game.question.media, headers={"Cache-Control": "private, no-store"})
+
+
+@websocket_api.websocket_command({"type": "slimste_mens/subscribe", "host": bool})
+@callback
+def subscribe(hass, connection, msg):
+    host = msg.get("host", False)
+    if host and not connection.user.is_admin:
+        connection.send_error(msg["id"], "unauthorized", "Alleen voor beheerders")
+        return
+    studio = hass.data.get(DOMAIN)
+    if not studio:
+        connection.send_error(msg["id"], "unavailable", "De quiz is niet actief")
+        return
+
+    @callback
+    def push():
+        connection.send_event(msg["id"], studio.view(host))
+
+    studio.listeners.add(push)
+    connection.subscriptions[msg["id"]] = lambda: studio.listeners.discard(push)
+    connection.send_result(msg["id"])
+    push()
+
+
+@websocket_api.websocket_command({
+    "type": "slimste_mens/control", "action": str, "args": dict, "revision": int,
+})
+@websocket_api.require_admin
+@websocket_api.async_response
+async def control(hass, connection, msg):
+    try:
+        await hass.data[DOMAIN].change(msg["action"], msg["args"], msg["revision"])
+    except (ValueError, KeyError) as err:
+        connection.send_error(msg["id"], "invalid_action", str(err))
+        return
+    connection.send_result(msg["id"])
+
+
+async def async_setup(hass: HomeAssistant, config: dict) -> bool:
+    """Register routes once, independently of entry reloads."""
+    await hass.http.async_register_static_paths([
+        StaticPathConfig(f"/slimste_mens/{file}", str(Path(__file__).with_name(file)), False)
+        for file in ("cards.js", "title.png")
+    ])
+    hass.http.register_view(MediaView(hass))
+    websocket_api.async_register_command(hass, subscribe)
+    websocket_api.async_register_command(hass, control)
+    if DOMAIN in config and not hass.config_entries.async_entries(DOMAIN):
+        hass.async_create_task(hass.config_entries.flow.async_init(
+            DOMAIN, context={"source": "import"}, data={}
+        ))
+    return True
+
+
+async def async_setup_entry(hass: HomeAssistant, entry) -> bool:
+    """Activate the shared quiz and add its sidebar views."""
+    from .dashboards import Dashboards
+
+    studio = Studio(hass)
+    await studio.scan(initial=True)
+    studio.game = Game.restore(studio.packs, await studio.store.async_load())
+    studio.dashboards = Dashboards(hass)
+    try:
+        await studio.dashboards.register()
+    except Exception:
+        await studio.dashboards.unregister()
+        raise
+    hass.data[DOMAIN] = studio
+    return True
+
+
+async def async_unload_entry(hass: HomeAssistant, entry) -> bool:
+    """Release our panels and flush pending changes before reload."""
+    studio = hass.data[DOMAIN]
+    async with studio.lock:
+        if studio.game:
+            await studio.store.async_save(studio.game.save())
+        await studio.dashboards.unregister()
+        studio.listeners.clear()
+        hass.data.pop(DOMAIN)
+    return True

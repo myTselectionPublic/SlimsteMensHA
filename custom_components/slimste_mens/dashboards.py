@@ -1,0 +1,74 @@
+"""Register the packaged Lovelace views, including the Cast target."""
+
+from homeassistant.components import frontend
+from homeassistant.components.lovelace.const import LOVELACE_DATA
+from homeassistant.components.lovelace.dashboard import LovelaceYAML
+
+RESOURCE = "/slimste_mens/cards.js"
+MODULE = RESOURCE + "?v=1.2.0&source=slimste_mens"
+PANELS = {
+    "host": ("Quizmaster", "mdi:microphone"),
+    "tv": ("De slimste mens ter wereld TV", "mdi:television-play"),
+}
+
+
+class Dashboards:
+    """Track only panels and resources owned by this integration."""
+
+    def __init__(self, hass):
+        self.hass = hass
+        self.lovelace = hass.data[LOVELACE_DATA]
+        self.panels = {}
+        self.resource = None
+
+    async def register(self):
+        resources = self.lovelace.resources
+        if not resources.loaded:
+            await resources.async_load()
+            resources.loaded = True
+        items = resources.async_items()
+        existing = next((r for r in items if r["url"].split("?")[0] == RESOURCE), None)
+        if existing and "source=slimste_mens" in existing["url"]:
+            if existing["url"] != MODULE and hasattr(resources, "async_update_item"):
+                existing = await resources.async_update_item(existing["id"], {"url": MODULE})
+            self.resource = existing
+        elif not existing:
+            if hasattr(resources, "async_create_item"):
+                self.resource = await resources.async_create_item(
+                    {"res_type": "module", "url": MODULE}
+                )
+            else:
+                # YAML mode uses a list in memory. Never edit configuration.yaml.
+                self.resource = {"type": "module", "url": MODULE}
+                items.append(self.resource)
+
+        for key, (title, icon) in PANELS.items():
+            path = f"slimste-mens-{key}"
+            if path in self.lovelace.dashboards or frontend.async_panel_exists(self.hass, path):
+                continue  # Preserve existing user-configured dashboards.
+            config = {
+                "mode": "yaml", "icon": icon, "title": title,
+                "show_in_sidebar": True, "require_admin": key == "host",
+                "filename": f"custom_components/slimste_mens/{key}.yaml",
+            }
+            dashboard = LovelaceYAML(self.hass, path, config)
+            self.lovelace.dashboards[path] = self.panels[path] = dashboard
+            frontend.async_register_built_in_panel(
+                self.hass, "lovelace", frontend_url_path=path,
+                sidebar_title=title, sidebar_icon=icon, require_admin=key == "host",
+                config={"mode": "yaml"},
+            )
+
+    async def unregister(self):
+        for path, dashboard in self.panels.items():
+            if self.lovelace.dashboards.get(path) is dashboard:
+                self.lovelace.dashboards.pop(path)
+                frontend.async_remove_panel(self.hass, path)
+        self.panels.clear()
+        resources = self.lovelace.resources
+        if self.resource and self.resource in resources.async_items():
+            if hasattr(resources, "async_delete_item"):
+                await resources.async_delete_item(self.resource["id"])
+            else:
+                resources.async_items().remove(self.resource)
+        self.resource = None

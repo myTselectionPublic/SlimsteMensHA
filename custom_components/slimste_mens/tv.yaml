@@ -1,0 +1,5 @@
+views:
+  - title: De slimste mens ter wereld
+    path: spel
+    cards:
+      - type: custom:slimste-mens-tv

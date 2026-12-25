@@ -1,0 +1,6 @@
+views:
+  - title: Quizmaster
+    path: regie
+    type: panel
+    cards:
+      - type: custom:slimste-mens-host

@@ -1,0 +1,14 @@
+{
+  "title": "De slimste mens ter wereld",
+  "config": {
+    "step": {
+      "user": {
+        "title": "De slimste mens ter wereld",
+        "description": "Voeg de dashboards Quizmaster en TV toe. Bij een lege spelmap wordt een voorbeeldspel geïnstalleerd. Vernieuw daarna je browser."
+      }
+    },
+    "abort": {
+      "already_configured": "De quiz is al ingesteld."
+    }
+  }
+}

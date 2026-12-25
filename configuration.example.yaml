@@ -1,0 +1,17 @@
+slimste_mens:
+
+lovelace:
+  dashboards:
+    slimste-mens-host:
+      mode: yaml
+      title: Quizmaster
+      icon: mdi:microphone
+      require_admin: true
+      show_in_sidebar: true
+      filename: custom_components/slimste_mens/host.yaml
+    slimste-mens-tv:
+      mode: yaml
+      title: De slimste mens ter wereld TV
+      icon: mdi:television-play
+      show_in_sidebar: true
+      filename: custom_components/slimste_mens/tv.yaml
