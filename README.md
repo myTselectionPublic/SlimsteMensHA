@@ -10,10 +10,11 @@ This unofficial Dutch-language quiz supports one to six players or teams. Each p
 
 Use Home Assistant 2026.1 or later with the frontend and Lovelace enabled. The installation was tested on Home Assistant 2026.12.2.
 
-1. Once this version is available on GitHub, open **HACS → ⋮ → Custom repositories**. Add `https://github.com/myTselectionPublic/SlimsteMensHA` as an **Integration**. See the [HACS instructions](https://www.hacs.xyz/docs/faq/custom_repositories/).
-2. In HACS, download **De slimste mens ter wereld** and restart Home Assistant. For a local ZIP install, skip HACS and copy just the included `custom_components/slimste_mens` folder into `/config/custom_components/` before restarting.
-3. Go to **Settings → Devices & services → Add integration** and search for **De slimste mens ter wereld**. Confirm with **Submit**. In Dutch, use **Instellingen → Apparaten & diensten → Integratie toevoegen** and **Verzend**.
-4. Refresh the browser. The sidebar now contains **Quizmaster** at `/slimste-mens-host/regie` for administrators and **De slimste mens ter wereld TV** at `/slimste-mens-tv/spel` for players. The integration registers the JavaScript module and both views automatically. No YAML edits are needed.
+1. Once this version is available on GitHub, open **Marketplace → ⋮ → Custom repositories**. Add `https://github.com/myTselectionPublic/SlimsteMensHA` as an **Integration**. See the [HACS instructions](https://www.hacs.xyz/docs/faq/custom_repositories/) or click on the link below:
+  - [![Open your Home Assistant instance and open the repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg?style=flat-square)](https://my.home-assistant.io/redirect/hacs_repository/?owner=myTselectionPublic&repository=SlimsteMensHA&category=integration)
+3. In Marketplace, download **De slimste mens ter wereld** and restart Home Assistant. For a local ZIP install, skip HACS and copy just the included `custom_components/slimste_mens` folder into `/config/custom_components/` before restarting.
+4. Go to **Settings → Devices & services → Add integration** and search for **De slimste mens ter wereld**. Confirm with **Submit**. In Dutch, use **Instellingen → Apparaten & diensten → Integratie toevoegen** and **Verzend**.
+5. Refresh the browser. The sidebar now contains **Quizmaster** at `/slimste-mens-host/regie` for administrators and **De slimste mens ter wereld TV** at `/slimste-mens-tv/spel` for players. The integration registers the JavaScript module and both views automatically. No YAML edits are needed.
 
 [View the setup dialog](docs/install.png)
 
