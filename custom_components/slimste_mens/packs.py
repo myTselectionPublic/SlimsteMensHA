@@ -6,8 +6,14 @@ import json
 from pathlib import Path
 import re
 
-IMAGES = {".png", ".jpg", ".jpeg", ".webp", ".gif"}
-VIDEOS = {".mp4", ".webm"}
+IMAGES = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".avif", ".apng"}
+VIDEO_TYPES = {
+    ".mp4": "video/mp4", ".m4v": "video/mp4", ".webm": "video/webm",
+    ".flv": "video/x-flv", ".avi": "video/x-msvideo", ".mov": "video/quicktime",
+    ".mkv": "video/x-matroska", ".wmv": "video/x-ms-wmv", ".3gp": "video/3gpp",
+    ".mpg": "video/mpeg", ".mpeg": "video/mpeg", ".ts": "video/mp2t", ".m2ts": "video/mp2t",
+}
+VIDEOS = VIDEO_TYPES.keys()
 
 
 @dataclass(frozen=True)

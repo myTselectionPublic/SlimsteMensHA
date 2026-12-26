@@ -1,0 +1,866 @@
+{
+  "title": "Quiz 3 - Bendert",
+  "start_seconds": 60,
+  "rounds": [
+    {
+      "name": "3-6-9",
+      "questions": [
+        {
+          "prompt": "In welke vlaamse kustgemeente is er een naaktstrand?",
+          "answers": [
+            "Bredene"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Aan welke kant van het stuur staan de richtingaanwijzers in een auto?",
+          "answers": [
+            "Links"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Uit hoeveel cijfers bestaat een bankrekeningnummer?",
+          "answers": [
+            "12"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Nicola, Charlotte, Rosa, Irene en Eigenheimer zijn geen deelneemsters van Temptation Island, maar wat zijn ze dan wel?",
+          "answers": [
+            "Aardappelsoorten"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoe noemt men een woord dat ook van achteren naar voren kan gelezen worden, zoals “lepel” bijvoorbeeld?",
+          "answers": [
+            "palindroom"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Wat is volgens de Durex Sex Enquete, het populairste standje in België?",
+          "answers": [
+            "Vrouw van boven"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Wie speelde hoofdinspecteur Van In in de politiereeks Aspe en mocht in die hoedanigheid kussen met Francesca Van Thielen?",
+          "answers": [
+            "Herbert Flack"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "We kennen allemaal “J’aime la vie” van Sandra Kim. De eerste regel daarvan luidt: “Je vois des gens courber le dos”. Hoe luid de tweede regel?",
+          "answers": [
+            "“Comme si la vie marquait zéro”"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoe noemt men het stadion van Royal Antwerp Football Club?",
+          "answers": [
+            "De Bosuil"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welke veldrijder figureerde in de strip ‘De kampioenen’ onder de naam Ward Bellens?",
+          "answers": [
+            "Bart Wellens"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welke bloedcellen treden op als verdedigers tegen ziekten en infecties?",
+          "answers": [
+            "Witte bloedcellen"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoe noemt men de zwelling van het onderhuidse bindweefsel waardoor de huid bobbelig wordt, ook bekend als “sinaasappelhuid”?",
+          "answers": [
+            "Cellulitis"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoe noemt men het gelijktijdig gehuwd zijn met meerdere vrouwen?",
+          "answers": [
+            "Poligamie"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Wat is, bij petanque, de frans term voor het kleine houten balletje dat dient als mikpunt?",
+          "answers": [
+            "Cochonnet"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoe noemt met het zichtbaar in beeld brengen van merken en producten in film en op televisie?",
+          "answers": [
+            "Product Placement"
+          ],
+          "points": 10
+        }
+      ]
+    },
+    {
+      "name": "Open deur",
+      "questions": [
+        {
+          "prompt": "Wat weet je van Pamela Anderson?",
+          "answers": [
+            "Borsten",
+            "Baywatch",
+            "Vuile filmkes",
+            "Tommy Lee"
+          ],
+          "points": 10,
+          "media": "media/od1.mp4"
+        },
+        {
+          "prompt": "Als je stopt met ademen, is dat zeer onaangenaam. Als daarbij je hart nog stilvalt, dan is het tijd dat er iets gebeurt. Hoe moet je reanimeren?",
+          "answers": [
+            "Hoofd naar achter",
+            "Luchtpijp controleren",
+            "Mond-op-mond",
+            "Hartmassage"
+          ],
+          "points": 10,
+          "media": "media/od2.mp4"
+        },
+        {
+          "prompt": "Het is geen liedje, geen dans. Wat weten jullie over paella marinera?",
+          "answers": [
+            "Valencia",
+            "Zeevruchten",
+            "Rijst",
+            "Saffraan"
+          ],
+          "points": 10,
+          "media": "media/od3.mp4"
+        },
+        {
+          "prompt": "Een vraag voor vrouwen; weinigen ontsnappen eraan. Wat weten jullie over de menopauze?",
+          "answers": [
+            "Vapeurs",
+            "Geen maandstonden",
+            "Humeurschommelingen",
+            "Hormonen"
+          ],
+          "points": 10,
+          "media": "media/od4.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Puzzel",
+      "questions": [
+        {
+          "prompt": "Zoek drie verbanden van telkens vier woorden.",
+          "answers": [
+            "chips",
+            "wiskunde",
+            "New Orleans"
+          ],
+          "points": 30,
+          "clues": [
+            "aardappel",
+            "delen",
+            "computer",
+            "optellen",
+            "paprika",
+            "Orkaan",
+            "aftrekken",
+            "zout",
+            "vermenig- vuldigen",
+            "Louisiana",
+            "Stad",
+            "Mardi Gras"
+          ],
+          "groups": [
+            1,
+            2,
+            1,
+            2,
+            1,
+            3,
+            2,
+            1,
+            2,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "prompt": "Zoek drie verbanden van telkens vier woorden.",
+          "answers": [
+            "Romeo en Julia",
+            "Delft",
+            "afrodisiacum"
+          ],
+          "points": 30,
+          "clues": [
+            "tegeltjes",
+            "Capulet",
+            "blauw",
+            "Nederland",
+            "oesters",
+            "Verona",
+            "stad",
+            "stimule- rend",
+            "seks",
+            "vete",
+            "selder",
+            "balkon"
+          ],
+          "groups": [
+            2,
+            1,
+            2,
+            2,
+            3,
+            1,
+            2,
+            3,
+            3,
+            1,
+            3,
+            1
+          ]
+        },
+        {
+          "prompt": "Zoek drie verbanden van telkens vier woorden.",
+          "answers": [
+            "Lassie",
+            "klooster",
+            "Kaapstad"
+          ],
+          "points": 30,
+          "clues": [
+            "monnik",
+            "Tafelberg",
+            "orde",
+            "Collie",
+            "kapittel- zaal",
+            "Serie",
+            "Bessy",
+            "Zuid-Afrika",
+            "Hond",
+            "Goede Hoop",
+            "Vespers",
+            "Haven"
+          ],
+          "groups": [
+            2,
+            3,
+            2,
+            1,
+            2,
+            1,
+            1,
+            3,
+            1,
+            3,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Zoek drie verbanden van telkens vier woorden.",
+          "answers": [
+            "God",
+            "tong",
+            "Johan Vande Lanotte"
+          ],
+          "points": 30,
+          "clues": [
+            "op het puntje",
+            "SP.A",
+            "amachtig",
+            "smaak- papillen",
+            "schepping",
+            "Oostende",
+            "vader",
+            "vis",
+            "basket",
+            "mond",
+            "deus",
+            "baard"
+          ],
+          "groups": [
+            2,
+            3,
+            1,
+            2,
+            1,
+            3,
+            1,
+            2,
+            3,
+            2,
+            1,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Galerij",
+      "questions": [
+        {
+          "prompt": "vlaggen (1/10)",
+          "answers": [
+            "Noorwegen"
+          ],
+          "points": 15,
+          "media": "media/10.jpg"
+        },
+        {
+          "prompt": "vlaggen (2/10)",
+          "answers": [
+            "Japan"
+          ],
+          "points": 15,
+          "media": "media/11.jpg"
+        },
+        {
+          "prompt": "vlaggen (3/10)",
+          "answers": [
+            "Tsjechie"
+          ],
+          "points": 15,
+          "media": "media/12.jpg"
+        },
+        {
+          "prompt": "vlaggen (4/10)",
+          "answers": [
+            "Nieuw Zeeland"
+          ],
+          "points": 15,
+          "media": "media/13.jpg"
+        },
+        {
+          "prompt": "vlaggen (5/10)",
+          "answers": [
+            "Colombia"
+          ],
+          "points": 15,
+          "media": "media/14.jpg"
+        },
+        {
+          "prompt": "vlaggen (6/10)",
+          "answers": [
+            "Estland"
+          ],
+          "points": 15,
+          "media": "media/15.jpg"
+        },
+        {
+          "prompt": "vlaggen (7/10)",
+          "answers": [
+            "Marokko"
+          ],
+          "points": 15,
+          "media": "media/16.jpg"
+        },
+        {
+          "prompt": "vlaggen (8/10)",
+          "answers": [
+            "Australië"
+          ],
+          "points": 15,
+          "media": "media/17.jpg"
+        },
+        {
+          "prompt": "vlaggen (9/10)",
+          "answers": [
+            "Polen"
+          ],
+          "points": 15,
+          "media": "media/18.jpg"
+        },
+        {
+          "prompt": "vlaggen (10/10)",
+          "answers": [
+            "Wales"
+          ],
+          "points": 15,
+          "media": "media/19.jpg"
+        },
+        {
+          "prompt": "marktpleinen (1/10)",
+          "answers": [
+            "Antwerpen"
+          ],
+          "points": 15,
+          "media": "media/20.jpg"
+        },
+        {
+          "prompt": "marktpleinen (2/10)",
+          "answers": [
+            "Brugge"
+          ],
+          "points": 15,
+          "media": "media/21.jpg"
+        },
+        {
+          "prompt": "marktpleinen (3/10)",
+          "answers": [
+            "Brussel"
+          ],
+          "points": 15,
+          "media": "media/22.jpg"
+        },
+        {
+          "prompt": "marktpleinen (4/10)",
+          "answers": [
+            "Gent"
+          ],
+          "points": 15,
+          "media": "media/23.jpg"
+        },
+        {
+          "prompt": "marktpleinen (5/10)",
+          "answers": [
+            "Leuven"
+          ],
+          "points": 15,
+          "media": "media/24.jpg"
+        },
+        {
+          "prompt": "marktpleinen (6/10)",
+          "answers": [
+            "Hasselt"
+          ],
+          "points": 15,
+          "media": "media/25.jpg"
+        },
+        {
+          "prompt": "marktpleinen (7/10)",
+          "answers": [
+            "Knokke"
+          ],
+          "points": 15,
+          "media": "media/26.jpg"
+        },
+        {
+          "prompt": "marktpleinen (8/10)",
+          "answers": [
+            "Sint-Tuiden"
+          ],
+          "points": 15,
+          "media": "media/27.jpg"
+        },
+        {
+          "prompt": "marktpleinen (9/10)",
+          "answers": [
+            "Tienen"
+          ],
+          "points": 15,
+          "media": "media/28.jpg"
+        },
+        {
+          "prompt": "marktpleinen (10/10)",
+          "answers": [
+            "Tongeren"
+          ],
+          "points": 15,
+          "media": "media/29.jpg"
+        },
+        {
+          "prompt": "auto's (1/10)",
+          "answers": [
+            "Aston Martin"
+          ],
+          "points": 15,
+          "media": "media/30.jpg"
+        },
+        {
+          "prompt": "auto's (2/10)",
+          "answers": [
+            "BMW"
+          ],
+          "points": 15,
+          "media": "media/31.jpg"
+        },
+        {
+          "prompt": "auto's (3/10)",
+          "answers": [
+            "Citroën"
+          ],
+          "points": 15,
+          "media": "media/32.jpg"
+        },
+        {
+          "prompt": "auto's (4/10)",
+          "answers": [
+            "Ferrari"
+          ],
+          "points": 15,
+          "media": "media/33.jpg"
+        },
+        {
+          "prompt": "auto's (5/10)",
+          "answers": [
+            "Ford"
+          ],
+          "points": 15,
+          "media": "media/34.jpg"
+        },
+        {
+          "prompt": "auto's (6/10)",
+          "answers": [
+            "Mercedes"
+          ],
+          "points": 15,
+          "media": "media/35.jpg"
+        },
+        {
+          "prompt": "auto's (7/10)",
+          "answers": [
+            "MG"
+          ],
+          "points": 15,
+          "media": "media/36.jpg"
+        },
+        {
+          "prompt": "auto's (8/10)",
+          "answers": [
+            "Porsche"
+          ],
+          "points": 15,
+          "media": "media/37.jpg"
+        },
+        {
+          "prompt": "auto's (9/10)",
+          "answers": [
+            "Volvo"
+          ],
+          "points": 15,
+          "media": "media/38.jpg"
+        },
+        {
+          "prompt": "auto's (10/10)",
+          "answers": [
+            "Volkswagen"
+          ],
+          "points": 15,
+          "media": "media/39.jpg"
+        },
+        {
+          "prompt": "symbolen (1/10)",
+          "answers": [
+            "Amnesty International"
+          ],
+          "points": 15,
+          "media": "media/40.jpg"
+        },
+        {
+          "prompt": "symbolen (2/10)",
+          "answers": [
+            "Apenstaart"
+          ],
+          "points": 15,
+          "media": "media/41.jpg"
+        },
+        {
+          "prompt": "symbolen (3/10)",
+          "answers": [
+            "Brandstof Vloeistof"
+          ],
+          "points": 15,
+          "media": "media/42.jpg"
+        },
+        {
+          "prompt": "symbolen (4/10)",
+          "answers": [
+            "Davidster"
+          ],
+          "points": 15,
+          "media": "media/43.jpg"
+        },
+        {
+          "prompt": "symbolen (5/10)",
+          "answers": [
+            "Homo en Lesbienne"
+          ],
+          "points": 15,
+          "media": "media/44.jpg"
+        },
+        {
+          "prompt": "symbolen (6/10)",
+          "answers": [
+            "Nooduitgang"
+          ],
+          "points": 15,
+          "media": "media/45.jpg"
+        },
+        {
+          "prompt": "symbolen (7/10)",
+          "answers": [
+            "Recycleren"
+          ],
+          "points": 15,
+          "media": "media/46.jpg"
+        },
+        {
+          "prompt": "symbolen (8/10)",
+          "answers": [
+            "Swastika (teken voor leven in India)"
+          ],
+          "points": 15,
+          "media": "media/47.jpg"
+        },
+        {
+          "prompt": "symbolen (9/10)",
+          "answers": [
+            "Vredessymbool"
+          ],
+          "points": 15,
+          "media": "media/48.jpg"
+        },
+        {
+          "prompt": "symbolen (10/10)",
+          "answers": [
+            "Vrijmetselarij"
+          ],
+          "points": 15,
+          "media": "media/49.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Collectief geheugen",
+      "questions": [
+        {
+          "prompt": "Welke vijf kernwoorden zoeken we bij dit fragment?",
+          "answers": [
+            "Maradona",
+            "Mexico",
+            "1986",
+            "Engeland",
+            "Argentinie"
+          ],
+          "points": 10,
+          "media": "media/ch1.mp4"
+        },
+        {
+          "prompt": "Welke vijf kernwoorden zoeken we bij dit fragment?",
+          "answers": [
+            "Eminem",
+            "Rihana",
+            "Love the way you lie",
+            "Megan Fox",
+            "MTV music award"
+          ],
+          "points": 10,
+          "media": "media/ch2.mp4"
+        },
+        {
+          "prompt": "Welke vijf kernwoorden zoeken we bij dit fragment?",
+          "answers": [
+            "Baltazar Boma",
+            "Billie Coppens",
+            "Fc De Kampioenen",
+            "Marijn De Valck",
+            "Een"
+          ],
+          "points": 10,
+          "media": "media/ch3.mp4"
+        },
+        {
+          "prompt": "Welke vijf kernwoorden zoeken we bij dit fragment?",
+          "answers": [
+            "Pulp Fiction",
+            "John Travolta",
+            "Samuel L. Jackson",
+            "Quinten Tarantino",
+            "Oscarwinnaar"
+          ],
+          "points": 10,
+          "media": "media/ch4.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Finale",
+      "questions": [
+        {
+          "prompt": "Wie of wat is Willem Tell?",
+          "answers": [
+            "Zwitser",
+            "Boogschutter",
+            "Appel",
+            "Zoon",
+            "Opera"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Amont-Achel is een van de 6 Belgische trappistenbieren. Wat zijn de andere vijf?",
+          "answers": [
+            "Orval",
+            "Chimay",
+            "Rochefort",
+            "Westmalle",
+            "Westvleteren"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat roept R.E.M. bij u op?",
+          "answers": [
+            "Rapid Eye Movement",
+            "Popgroep",
+            "Michael Stipe",
+            "Losing my Religion",
+            "T/W"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Waaraan denkt u bij IRA",
+          "answers": [
+            "Irisch Rep. Army",
+            "Katholieken",
+            "Noord-Ierland",
+            "Sinn Fein",
+            "aanslagen"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wie is Jean-Marie Pfaff?",
+          "answers": [
+            "Carmen",
+            "El Sympatico",
+            "reclame",
+            "Bayern Munchen",
+            "keeper"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat heb je zoal nodig om een vampier op afstand te houden?",
+          "answers": [
+            "kruis",
+            "zonlicht",
+            "look",
+            "wijwater",
+            "houten spies"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wie is James Bond?",
+          "answers": [
+            "Shaken not stirred",
+            "007",
+            "Ian Fleming",
+            "Sean Connery",
+            "Bond Girls"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Het woord “Mars” kan vanalles betekenen. Wat zoal?",
+          "answers": [
+            "chocoladereep",
+            "oorlogsgod",
+            "planeet",
+            "voettocht",
+            "muziekstuk"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wie is Marvin Gaye?",
+          "answers": [
+            "zanger",
+            "Sexual Healing",
+            "vader",
+            "neergeschoten",
+            "Oostende"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wie of wat zijn “The Simpsons”",
+          "answers": [
+            "animatieserie",
+            "Homer",
+            "Bart",
+            "Matt Groening",
+            "Springfield"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wie is John McEnroe?",
+          "answers": [
+            "tennisser",
+            "Amerikaan",
+            "drifbuien",
+            "linkshandig",
+            "verslaggever"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wie was Frans Kafka?",
+          "answers": [
+            "Jood",
+            "schrijver",
+            "Praag",
+            "Het Proces",
+            "De Gedaanteverwisseling"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Hoe ziet een steekkaart van Hawaii eruit?",
+          "answers": [
+            "eilandengroep",
+            "Honolulu",
+            "Amerikaanse Staat",
+            "Pearl Harbor",
+            "surfen"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet u over Popeye?",
+          "answers": [
+            "zeeman",
+            "Brutus of Bluto",
+            "Olijfje",
+            "spinazie",
+            "pijp"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wie is Hugh Hefner",
+          "answers": [
+            "Bunnies",
+            "pyjama",
+            "Mansion",
+            "Playboy",
+            "viagra"
+          ],
+          "points": 20
+        }
+      ]
+    }
+  ]
+}

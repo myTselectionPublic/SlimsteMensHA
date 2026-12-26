@@ -1,0 +1,561 @@
+{
+  "title": "Quiz 5 - Starsky (3p)",
+  "start_seconds": 60,
+  "rounds": [
+    {
+      "name": "Open deur",
+      "questions": [
+        {
+          "prompt": "Welk zjin de meestbevolkte landen na China?",
+          "answers": [
+            "Brazilie",
+            "India",
+            "Verenigde Staten",
+            "Indonesie"
+          ],
+          "points": 10,
+          "media": "media/od1.mp4"
+        },
+        {
+          "prompt": "Welke Humo columnisten ken je?",
+          "answers": [
+            "Arnon Grunberg",
+            "Herman Brusselmans",
+            "Jan Mulder",
+            "Hugo Matthysen"
+          ],
+          "points": 10,
+          "media": "media/od2.mp4"
+        },
+        {
+          "prompt": "Geef de bestverdienende modellen in 2009?",
+          "answers": [
+            "Gisele Bundchen",
+            "Heidi Klum",
+            "Kate Moss",
+            "Adriana Lima"
+          ],
+          "points": 10,
+          "media": "media/od3.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Puzzel",
+      "questions": [
+        {
+          "prompt": "Zoek drie verbanden van telkens vier woorden.",
+          "answers": [
+            "Scandinavie",
+            "Monopoly",
+            "Cupido"
+          ],
+          "points": 30,
+          "clues": [
+            "gezelschap spel",
+            "Zweden",
+            "alleenrecht",
+            "liefde",
+            "gevangenis",
+            "vleugeltjes",
+            "pijl en boog",
+            "Noord-Europa",
+            "Noor- wegen",
+            "Denemark",
+            "Italiaanse Stad",
+            "zoon van Venus"
+          ],
+          "groups": [
+            2,
+            1,
+            2,
+            3,
+            2,
+            3,
+            3,
+            1,
+            1,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Zoek drie verbanden van telkens vier woorden.",
+          "answers": [
+            "chips",
+            "Olympische Spelen",
+            "Comme Chez Soi"
+          ],
+          "points": 30,
+          "clues": [
+            "computer",
+            "restaurant",
+            "Pierre Wynants",
+            "\"Zoals bij u thuis\"",
+            "2000: Sydney",
+            "aardappel",
+            "zout",
+            "2012: Londen",
+            "2 sterren",
+            "paprika",
+            "2004: Athene",
+            "2008: Peking"
+          ],
+          "groups": [
+            1,
+            3,
+            3,
+            3,
+            2,
+            1,
+            1,
+            2,
+            3,
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "prompt": "Zoek drie verbanden van telkens vier woorden.",
+          "answers": [
+            "Middeleeuwen",
+            "Carl Huybrechts",
+            "Volksliederen"
+          ],
+          "points": 30,
+          "clues": [
+            "blonde krullen",
+            "voor Nieuwe Tijd",
+            "476",
+            "Brabanconne",
+            "presentator",
+            "sport",
+            "Marseillaise",
+            "God Save the Queen",
+            "na Oudheid",
+            "Wilhelmus",
+            "Night of the Proms",
+            "1450"
+          ],
+          "groups": [
+            2,
+            1,
+            1,
+            3,
+            2,
+            2,
+            3,
+            3,
+            1,
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Galerij",
+      "questions": [
+        {
+          "prompt": "Radio presentators (1/10)",
+          "answers": [
+            "Tomas De Soete"
+          ],
+          "points": 15,
+          "media": "media/10.jpg"
+        },
+        {
+          "prompt": "Radio presentators (2/10)",
+          "answers": [
+            "Dave Peters"
+          ],
+          "points": 15,
+          "media": "media/11.jpg"
+        },
+        {
+          "prompt": "Radio presentators (3/10)",
+          "answers": [
+            "Annemie Peeters"
+          ],
+          "points": 15,
+          "media": "media/12.jpg"
+        },
+        {
+          "prompt": "Radio presentators (4/10)",
+          "answers": [
+            "Sven Ornelis"
+          ],
+          "points": 15,
+          "media": "media/13.jpg"
+        },
+        {
+          "prompt": "Radio presentators (5/10)",
+          "answers": [
+            "Peter van de Veire"
+          ],
+          "points": 15,
+          "media": "media/14.jpg"
+        },
+        {
+          "prompt": "Radio presentators (6/10)",
+          "answers": [
+            "Friedl Lesage"
+          ],
+          "points": 15,
+          "media": "media/15.jpg"
+        },
+        {
+          "prompt": "Radio presentators (7/10)",
+          "answers": [
+            "Kurt Rogiers"
+          ],
+          "points": 15,
+          "media": "media/16.jpg"
+        },
+        {
+          "prompt": "Radio presentators (8/10)",
+          "answers": [
+            "Sofie Lemaire"
+          ],
+          "points": 15,
+          "media": "media/17.jpg"
+        },
+        {
+          "prompt": "Radio presentators (9/10)",
+          "answers": [
+            "Leen Demare"
+          ],
+          "points": 15,
+          "media": "media/18.jpg"
+        },
+        {
+          "prompt": "Radio presentators (10/10)",
+          "answers": [
+            "Bert Geenen"
+          ],
+          "points": 15,
+          "media": "media/19.jpg"
+        },
+        {
+          "prompt": "Vlaggen (1/10)",
+          "answers": [
+            "Australie"
+          ],
+          "points": 15,
+          "media": "media/20.jpg"
+        },
+        {
+          "prompt": "Vlaggen (2/10)",
+          "answers": [
+            "Wit-Rusland"
+          ],
+          "points": 15,
+          "media": "media/21.jpg"
+        },
+        {
+          "prompt": "Vlaggen (3/10)",
+          "answers": [
+            "Ivoorkust"
+          ],
+          "points": 15,
+          "media": "media/22.jpg"
+        },
+        {
+          "prompt": "Vlaggen (4/10)",
+          "answers": [
+            "Canada"
+          ],
+          "points": 15,
+          "media": "media/23.jpg"
+        },
+        {
+          "prompt": "Vlaggen (5/10)",
+          "answers": [
+            "Ierland"
+          ],
+          "points": 15,
+          "media": "media/24.jpg"
+        },
+        {
+          "prompt": "Vlaggen (6/10)",
+          "answers": [
+            "Rusland"
+          ],
+          "points": 15,
+          "media": "media/25.jpg"
+        },
+        {
+          "prompt": "Vlaggen (7/10)",
+          "answers": [
+            "Marokko"
+          ],
+          "points": 15,
+          "media": "media/26.jpg"
+        },
+        {
+          "prompt": "Vlaggen (8/10)",
+          "answers": [
+            "Nieuw-Zeeland"
+          ],
+          "points": 15,
+          "media": "media/27.jpg"
+        },
+        {
+          "prompt": "Vlaggen (9/10)",
+          "answers": [
+            "Israël"
+          ],
+          "points": 15,
+          "media": "media/28.jpg"
+        },
+        {
+          "prompt": "Vlaggen (10/10)",
+          "answers": [
+            "Argentinië"
+          ],
+          "points": 15,
+          "media": "media/29.jpg"
+        },
+        {
+          "prompt": "Bekende gebouwen (1/10)",
+          "answers": [
+            "Taj Mahal"
+          ],
+          "points": 15,
+          "media": "media/30.jpg"
+        },
+        {
+          "prompt": "Bekende gebouwen (2/10)",
+          "answers": [
+            "Sydney Opera House"
+          ],
+          "points": 15,
+          "media": "media/31.jpg"
+        },
+        {
+          "prompt": "Bekende gebouwen (3/10)",
+          "answers": [
+            "Notre Dame"
+          ],
+          "points": 15,
+          "media": "media/32.jpg"
+        },
+        {
+          "prompt": "Bekende gebouwen (4/10)",
+          "answers": [
+            "Empire State Building"
+          ],
+          "points": 15,
+          "media": "media/33.jpg"
+        },
+        {
+          "prompt": "Bekende gebouwen (5/10)",
+          "answers": [
+            "Buckingham Palace"
+          ],
+          "points": 15,
+          "media": "media/34.jpg"
+        },
+        {
+          "prompt": "Bekende gebouwen (6/10)",
+          "answers": [
+            "Guggenheim"
+          ],
+          "points": 15,
+          "media": "media/35.jpg"
+        },
+        {
+          "prompt": "Bekende gebouwen (7/10)",
+          "answers": [
+            "Burj Kalifa"
+          ],
+          "points": 15,
+          "media": "media/36.jpg"
+        },
+        {
+          "prompt": "Bekende gebouwen (8/10)",
+          "answers": [
+            "Kremlin"
+          ],
+          "points": 15,
+          "media": "media/37.jpg"
+        },
+        {
+          "prompt": "Bekende gebouwen (9/10)",
+          "answers": [
+            "Golden Gate Bridge"
+          ],
+          "points": 15,
+          "media": "media/38.jpg"
+        },
+        {
+          "prompt": "Bekende gebouwen (10/10)",
+          "answers": [
+            "Versailles"
+          ],
+          "points": 15,
+          "media": "media/39.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Collectief geheugen",
+      "questions": [
+        {
+          "prompt": "Welke vijf kernwoorden zoeken we bij dit fragment?",
+          "answers": [
+            "Yasmine",
+            "Hilde Rens",
+            "zelfmoord",
+            "zangeres",
+            "scheiding"
+          ],
+          "points": 10,
+          "media": "media/ch1.mp4"
+        },
+        {
+          "prompt": "Welke vijf kernwoorden zoeken we bij dit fragment?",
+          "answers": [
+            "The Devil Wears Prada",
+            "Meryl Streep",
+            "Anne Hathaway",
+            "bebaseerd op boek",
+            "Lauren Weisberger"
+          ],
+          "points": 10,
+          "media": "media/ch2.mp4"
+        },
+        {
+          "prompt": "Welke vijf kernwoorden zoeken we bij dit fragment?",
+          "answers": [
+            "Nigel Farage",
+            "Herman Van Rompuy",
+            "Europees Parlement",
+            "Guy Verhofstadt",
+            "Charisma van een Dweil"
+          ],
+          "points": 10,
+          "media": "media/ch3.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Finale",
+      "questions": [
+        {
+          "prompt": "Regi?",
+          "answers": [
+            "Penxten",
+            "DJ",
+            "Milk Inc.",
+            "Dance",
+            "Regi's World"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Leden van de Kreuners",
+          "answers": [
+            "Ben Crabbe",
+            "Walter Grootaers",
+            "Axl Peleman",
+            "Jan Van Eyken",
+            "Erik Wauters"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Napoleon?",
+          "answers": [
+            "Bonaparte",
+            "Sint-Helena",
+            "Keizer",
+            "Rusland",
+            "Corsica"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Laatste 5 premiers?",
+          "answers": [
+            "Wilfried Martens",
+            "Jean-Luc Dehaene",
+            "Guy Verhofstadt",
+            "Yves Leterme",
+            "Herman Van Rompuy"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Dodelijkste dieren?",
+          "answers": [
+            "Olifant",
+            "Krokodil",
+            "Schorpioen",
+            "Slang",
+            "Mug"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Acteurs Samson en Gert",
+          "answers": [
+            "Gert Verhulst",
+            "Koen Crucke",
+            "Walter Baele",
+            "Walter De Donder",
+            "Walter Vd Velde"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Landen waar meeste toeristen komen",
+          "answers": [
+            "Frankrijk",
+            "VS",
+            "Spanje",
+            "China",
+            "Italie"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Nelson Mandela?",
+          "answers": [
+            "President",
+            "Zuid-Afrika",
+            "Robbeneiland",
+            "Apartheid",
+            "Nobelprijs Vrede"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Hugh Grant?",
+          "answers": [
+            "Brit",
+            "Acteur",
+            "Nothing Hill",
+            "Romantische Komedie",
+            "Four weddings..."
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Hoogste kijkcijfers in 2009",
+          "answers": [
+            "De Slimste Mens",
+            "V Vlees en Bloed",
+            "Pappenheimers",
+            "Witse",
+            "Flikken"
+          ],
+          "points": 20
+        }
+      ]
+    }
+  ]
+}

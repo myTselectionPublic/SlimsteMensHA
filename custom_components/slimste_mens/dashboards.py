@@ -5,7 +5,7 @@ from homeassistant.components.lovelace.const import LOVELACE_DATA
 from homeassistant.components.lovelace.dashboard import LovelaceYAML
 
 RESOURCE = "/slimste_mens/cards.js"
-MODULE = RESOURCE + "?v=1.2.0&source=slimste_mens"
+MODULE = RESOURCE + "?v=1.2.3&source=slimste_mens"
 PANELS = {
     "host": ("Quizmaster", "mdi:microphone"),
     "tv": ("De slimste mens ter wereld TV", "mdi:television-play"),

@@ -2,6 +2,7 @@
 
 import asyncio
 from datetime import timedelta
+import logging
 from pathlib import Path
 import secrets
 import shutil
@@ -16,7 +17,8 @@ from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.storage import Store
 
 from .game import Game
-from .packs import load_packs
+from .packs import VIDEO_TYPES, load_packs
+from .video import convert_video
 
 DOMAIN = "slimste_mens"
 CONFIG_SCHEMA = cv.empty_config_schema(DOMAIN)
@@ -38,7 +40,9 @@ class Studio:
         self.hass = hass
         self.store = Store(hass, 1, DOMAIN)
         self.lock = asyncio.Lock()
+        self.video_lock = asyncio.Lock()
         self.listeners = set()
+        self.cast_check = None
         self.game = None
         self.revision = 0
         self.media_key = secrets.token_urlsafe()
@@ -58,6 +62,10 @@ class Studio:
             data["media"] = async_sign_path(
                 self.hass, f"{MEDIA}/{self.media_key}", timedelta(hours=4)
             )
+            if data["kind"] == "video":
+                data["media_fallback"] = async_sign_path(
+                    self.hass, f"{MEDIA}/{self.media_key}.mp4", timedelta(hours=4)
+                )
         return data
 
     async def change(self, action, args, revision):
@@ -101,9 +109,29 @@ class MediaView(HomeAssistantView):
     async def get(self, request, key):
         studio = self.hass.data.get(DOMAIN)
         game = studio.game if studio else None
-        if not game or key != studio.media_key or not game.question.media:
+        fallback = key.endswith(".mp4")
+        key = key.removesuffix(".mp4")
+        if not game or key != studio.media_key or not game.question.media or game.memory:
             raise web.HTTPNotFound
-        return web.FileResponse(game.question.media, headers={"Cache-Control": "private, no-store"})
+        path = game.question.media
+        headers = {"Cache-Control": "private, no-store"}
+        if fallback:
+            if path.suffix.lower() not in VIDEO_TYPES:
+                raise web.HTTPNotFound
+            cache = Path(self.hass.config.path(DOMAIN, "video_cache"))
+            async with studio.video_lock:
+                if key != studio.media_key:
+                    raise web.HTTPNotFound
+                try:
+                    path = await self.hass.async_add_executor_job(convert_video, path, cache)
+                except (OSError, ValueError) as err:
+                    logging.getLogger(__name__).error("Cannot convert %s with FFmpeg: %s", path, err)
+                    raise web.HTTPServiceUnavailable from err
+                if self.hass.data.get(DOMAIN) is not studio or key != studio.media_key:
+                    raise web.HTTPNotFound
+        if content_type := VIDEO_TYPES.get(path.suffix.lower()):
+            headers["Content-Type"] = content_type
+        return web.FileResponse(path, headers=headers)
 
 
 @websocket_api.websocket_command({"type": "slimste_mens/subscribe", "host": bool})
@@ -125,7 +153,56 @@ def subscribe(hass, connection, msg):
     studio.listeners.add(push)
     connection.subscriptions[msg["id"]] = lambda: studio.listeners.discard(push)
     connection.send_result(msg["id"])
-    push()
+    initial = studio.view(host)
+    if not host and studio.cast_check:
+        initial["cast_check"] = studio.cast_check[0]
+    connection.send_event(msg["id"], initial)
+
+
+@websocket_api.websocket_command({"type": "slimste_mens/cast_ready", "token": str})
+@callback
+def cast_ready(hass, connection, msg):
+    """Only acknowledge a new TV subscription from this attempt."""
+    studio = hass.data.get(DOMAIN)
+    if studio and studio.cast_check and msg["token"] == studio.cast_check[0]:
+        studio.cast_check[1].set()
+    connection.send_result(msg["id"])
+
+
+@websocket_api.websocket_command({"type": "slimste_mens/cast", "entity_id": str})
+@websocket_api.require_admin
+@websocket_api.async_response
+async def cast(hass, connection, msg):
+    """Wait for the receiver to render, even if the service returns immediately."""
+    studio = hass.data.get(DOMAIN)
+    if not studio or studio.cast_check:
+        connection.send_error(msg["id"], "unavailable", "De quiz is niet actief of er loopt al een Cast-controle.")
+        return
+    player = msg["entity_id"]
+    if not player.startswith("media_player.") or not hass.states.get(player):
+        connection.send_error(msg["id"], "invalid_player", "Kies een mediaspeler.")
+        return
+    ready = asyncio.Event()
+    studio.cast_check = (secrets.token_urlsafe(), ready)
+    try:
+        async with asyncio.timeout(30):
+            await hass.services.async_call(
+                "cast", "show_lovelace_view",
+                {"entity_id": player, "dashboard_path": "slimste-mens-tv", "view_path": "spel"},
+                blocking=True, context=connection.context(msg),
+            )
+            await ready.wait()
+    except TimeoutError:
+        connection.send_error(
+            msg["id"], "cast_timeout",
+            "Geen bevestiging van de TV na 30 seconden. Controleer of de TV het externe "
+            "HTTPS-adres van Home Assistant kan bereiken en het certificaat vertrouwt. "
+            "Controleer ook de Cast-toegang tot /slimste_mens/cards.js (CORS).",
+        )
+    else:
+        connection.send_result(msg["id"])
+    finally:
+        studio.cast_check = None
 
 
 @websocket_api.websocket_command({
@@ -150,6 +227,8 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
     ])
     hass.http.register_view(MediaView(hass))
     websocket_api.async_register_command(hass, subscribe)
+    websocket_api.async_register_command(hass, cast)
+    websocket_api.async_register_command(hass, cast_ready)
     websocket_api.async_register_command(hass, control)
     if DOMAIN in config and not hass.config_entries.async_entries(DOMAIN):
         hass.async_create_task(hass.config_entries.flow.async_init(

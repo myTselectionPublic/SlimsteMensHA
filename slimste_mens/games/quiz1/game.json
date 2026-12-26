@@ -1,0 +1,987 @@
+{
+  "title": "Quiz 1",
+  "start_seconds": 60,
+  "rounds": [
+    {
+      "name": "3-6-9",
+      "questions": [
+        {
+          "prompt": "Hoeveel kinderen mag een vrouw in België maximaal krijgen?",
+          "answers": [
+            "Oneindig"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoeveel is 12+22-33",
+          "answers": [
+            "1"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoe heet het als je 1 jaar getrouwd bent?",
+          "answers": [
+            "Papieren bruiloft"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Voor wie werden schoenen met zijzakken uitgevonden?",
+          "answers": [
+            "Nudisten"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoe heet het harde uiteinde van een schoenveter?",
+          "answers": [
+            "Nestel"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Wat is het enigste getal dat niet met Romeinse letters is uit te drukken?",
+          "answers": [
+            "0"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Wat is het meervoud van Luitenant-adjudant?",
+          "answers": [
+            "Luitenants-adjudanten"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoe noemt men de keuken van een schip?",
+          "answers": [
+            "Kombuis"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Wat wordt in Zuid-Afrika bedoeld met een 'kroosttrooster'?",
+          "answers": [
+            "Babysitter"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "In welk land kan je de Ayer's Rock bezoeken?",
+          "answers": [
+            "Australië"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welke dierennaam is afgeleid van 'sam andarun' (= vuur vanbinnen)?",
+          "answers": [
+            "salamander"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Wat is het grootste land in Zuid-Amerika?",
+          "answers": [
+            "Brazilïe"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Wat was de achternaam van Julia (uit Romeo en Julia)?",
+          "answers": [
+            "Capulet"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Wat krijg je als je in Korea Won wint?",
+          "answers": [
+            "Geld"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoe heette New York oorspronkelijk?",
+          "answers": [
+            "New Amsterdam"
+          ],
+          "points": 10
+        }
+      ]
+    },
+    {
+      "name": "Open deur",
+      "questions": [
+        {
+          "prompt": "Wat weet je over chemie?",
+          "answers": [
+            "Tabel Mendeljev",
+            "atomen",
+            "wetenschap",
+            "alchemie"
+          ],
+          "points": 10,
+          "media": "media/od1.mp4"
+        },
+        {
+          "prompt": "Wat weet je over kwallen?",
+          "answers": [
+            "tentakels",
+            "steken",
+            "Shark Tale",
+            "urine"
+          ],
+          "points": 10,
+          "media": "media/od2.mp4"
+        },
+        {
+          "prompt": "Wat weet je over de Spar?",
+          "answers": [
+            "supermarkt",
+            "Colruyt",
+            "Door Eendrachtig Samenwerken Profiteren Allen Regelmatig",
+            "sparrenboom"
+          ],
+          "points": 10,
+          "media": "media/od3.mp4"
+        },
+        {
+          "prompt": "Wat weet je over H&M?",
+          "answers": [
+            "Zweeds (Erling Persson)",
+            "Hennes en Mauritz ('van haar' & Mauritz Widforss)",
+            "bekende modeontwerpers (Lagerfeld)",
+            "sinds 1947"
+          ],
+          "points": 10,
+          "media": "media/od4.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Puzzel",
+      "questions": [
+        {
+          "prompt": "Zoek drie verbanden van telkens vier woorden.",
+          "answers": [
+            "computer",
+            "trouwen",
+            "Willem Tell"
+          ],
+          "points": 30,
+          "clues": [
+            "pijl",
+            "ja",
+            "scherm",
+            "toetsenbord",
+            "ring",
+            "wittebrood",
+            "feest",
+            "zwitserland",
+            "appel",
+            "cpu",
+            "zoon",
+            "muis"
+          ],
+          "groups": [
+            3,
+            2,
+            1,
+            1,
+            2,
+            2,
+            2,
+            3,
+            3,
+            1,
+            3,
+            1
+          ]
+        },
+        {
+          "prompt": "Zoek drie verbanden van telkens vier woorden.",
+          "answers": [
+            "planeten",
+            "Toyota wagens",
+            "Telenet Shakes"
+          ],
+          "points": 30,
+          "clues": [
+            "funky",
+            "venus",
+            "yaris",
+            "mars",
+            "iq",
+            "silver",
+            "pluto",
+            "gold",
+            "smart",
+            "aygo",
+            "auris",
+            "mercurius"
+          ],
+          "groups": [
+            3,
+            1,
+            2,
+            1,
+            2,
+            3,
+            1,
+            3,
+            3,
+            2,
+            2,
+            1
+          ]
+        },
+        {
+          "prompt": "Zoek drie verbanden van telkens vier woorden.",
+          "answers": [
+            "heks",
+            "Pythagoras",
+            "Coca-Cola"
+          ],
+          "points": 30,
+          "clues": [
+            "zoet",
+            "bezem",
+            "1886",
+            "Pemberton",
+            "griek",
+            "brandstapel",
+            "kat",
+            "medicijn",
+            "180",
+            "vrouw",
+            "wi",
+            "driehoek"
+          ],
+          "groups": [
+            3,
+            1,
+            3,
+            3,
+            2,
+            1,
+            1,
+            3,
+            2,
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "prompt": "Zoek drie verbanden van telkens vier woorden.",
+          "answers": [
+            "Hannibal",
+            "pingu",
+            "vrijdag"
+          ],
+          "points": 30,
+          "clues": [
+            "zuidpool",
+            "black",
+            "teut-teut",
+            "olifant",
+            "ketnet",
+            "Robby",
+            "oog",
+            "aplen",
+            "generaal",
+            "casual",
+            "13e",
+            "goede"
+          ],
+          "groups": [
+            2,
+            3,
+            2,
+            1,
+            2,
+            2,
+            1,
+            1,
+            1,
+            3,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Galerij",
+      "questions": [
+        {
+          "prompt": "bekende cijfers / getallen (1/10)",
+          "answers": [
+            "53 (Herbie)"
+          ],
+          "points": 15,
+          "media": "media/10.jpg"
+        },
+        {
+          "prompt": "bekende cijfers / getallen (2/10)",
+          "answers": [
+            "666 (Satan, Duivel)"
+          ],
+          "points": 15,
+          "media": "media/11.jpg"
+        },
+        {
+          "prompt": "bekende cijfers / getallen (3/10)",
+          "answers": [
+            "007 (James Bond)"
+          ],
+          "points": 15,
+          "media": "media/12.jpg"
+        },
+        {
+          "prompt": "bekende cijfers / getallen (4/10)",
+          "answers": [
+            "66 Route 66"
+          ],
+          "points": 15,
+          "media": "media/13.jpg"
+        },
+        {
+          "prompt": "bekende cijfers / getallen (5/10)",
+          "answers": [
+            "50 (sterren USA vlag)"
+          ],
+          "points": 15,
+          "media": "media/14.jpg"
+        },
+        {
+          "prompt": "bekende cijfers / getallen (6/10)",
+          "answers": [
+            "101 (Dalmatiers)"
+          ],
+          "points": 15,
+          "media": "media/15.jpg"
+        },
+        {
+          "prompt": "bekende cijfers / getallen (7/10)",
+          "answers": [
+            "3,14 (Pi)"
+          ],
+          "points": 15,
+          "media": "media/16.jpg"
+        },
+        {
+          "prompt": "bekende cijfers / getallen (8/10)",
+          "answers": [
+            "9 (bollen atomium)"
+          ],
+          "points": 15,
+          "media": "media/17.jpg"
+        },
+        {
+          "prompt": "bekende cijfers / getallen (9/10)",
+          "answers": [
+            "95 (windows)"
+          ],
+          "points": 15,
+          "media": "media/18.jpg"
+        },
+        {
+          "prompt": "bekende cijfers / getallen (10/10)",
+          "answers": [
+            "4 (VT4)"
+          ],
+          "points": 15,
+          "media": "media/19.jpg"
+        },
+        {
+          "prompt": "Bekende dieren (1/10)",
+          "answers": [
+            "Lassie"
+          ],
+          "points": 15,
+          "media": "media/20.jpg"
+        },
+        {
+          "prompt": "Bekende dieren (2/10)",
+          "answers": [
+            "Kermit"
+          ],
+          "points": 15,
+          "media": "media/21.jpg"
+        },
+        {
+          "prompt": "Bekende dieren (3/10)",
+          "answers": [
+            "Snowball (The Simpsons)"
+          ],
+          "points": 15,
+          "media": "media/22.jpg"
+        },
+        {
+          "prompt": "Bekende dieren (4/10)",
+          "answers": [
+            "Flipper"
+          ],
+          "points": 15,
+          "media": "media/23.jpg"
+        },
+        {
+          "prompt": "Bekende dieren (5/10)",
+          "answers": [
+            "Scrat (Ice Age)"
+          ],
+          "points": 15,
+          "media": "media/24.jpg"
+        },
+        {
+          "prompt": "Bekende dieren (6/10)",
+          "answers": [
+            "Paul (Octopus)"
+          ],
+          "points": 15,
+          "media": "media/25.jpg"
+        },
+        {
+          "prompt": "Bekende dieren (7/10)",
+          "answers": [
+            "Jolly Jumper (Lucky Luke)"
+          ],
+          "points": 15,
+          "media": "media/26.jpg"
+        },
+        {
+          "prompt": "Bekende dieren (8/10)",
+          "answers": [
+            "Donkey (Shrek)"
+          ],
+          "points": 15,
+          "media": "media/27.jpg"
+        },
+        {
+          "prompt": "Bekende dieren (9/10)",
+          "answers": [
+            "Botje (Kleine Zeemeermin)"
+          ],
+          "points": 15,
+          "media": "media/28.jpg"
+        },
+        {
+          "prompt": "Bekende dieren (10/10)",
+          "answers": [
+            "Eeyore (Winnie De Poe)"
+          ],
+          "points": 15,
+          "media": "media/29.jpg"
+        },
+        {
+          "prompt": "Bekende mensen uit 'De Slimste Mens Ter Wereld' (1/10)",
+          "answers": [
+            "Linda De Win"
+          ],
+          "points": 15,
+          "media": "media/30.jpg"
+        },
+        {
+          "prompt": "Bekende mensen uit 'De Slimste Mens Ter Wereld' (2/10)",
+          "answers": [
+            "Erik Van Looy"
+          ],
+          "points": 15,
+          "media": "media/31.jpg"
+        },
+        {
+          "prompt": "Bekende mensen uit 'De Slimste Mens Ter Wereld' (3/10)",
+          "answers": [
+            "Peter Vandermeersch"
+          ],
+          "points": 15,
+          "media": "media/32.jpg"
+        },
+        {
+          "prompt": "Bekende mensen uit 'De Slimste Mens Ter Wereld' (4/10)",
+          "answers": [
+            "Bent Van Looy"
+          ],
+          "points": 15,
+          "media": "media/33.jpg"
+        },
+        {
+          "prompt": "Bekende mensen uit 'De Slimste Mens Ter Wereld' (5/10)",
+          "answers": [
+            "Philippe Geubels"
+          ],
+          "points": 15,
+          "media": "media/34.jpg"
+        },
+        {
+          "prompt": "Bekende mensen uit 'De Slimste Mens Ter Wereld' (6/10)",
+          "answers": [
+            "Annelies Rutten"
+          ],
+          "points": 15,
+          "media": "media/35.jpg"
+        },
+        {
+          "prompt": "Bekende mensen uit 'De Slimste Mens Ter Wereld' (7/10)",
+          "answers": [
+            "Maaike Cafmeyer"
+          ],
+          "points": 15,
+          "media": "media/36.jpg"
+        },
+        {
+          "prompt": "Bekende mensen uit 'De Slimste Mens Ter Wereld' (8/10)",
+          "answers": [
+            "Herman De Croo"
+          ],
+          "points": 15,
+          "media": "media/37.jpg"
+        },
+        {
+          "prompt": "Bekende mensen uit 'De Slimste Mens Ter Wereld' (9/10)",
+          "answers": [
+            "Lieven Verstraeten"
+          ],
+          "points": 15,
+          "media": "media/38.jpg"
+        },
+        {
+          "prompt": "Bekende mensen uit 'De Slimste Mens Ter Wereld' (10/10)",
+          "answers": [
+            "Bruno Wyndael"
+          ],
+          "points": 15,
+          "media": "media/39.jpg"
+        },
+        {
+          "prompt": "Verborgen boodschap in logo (1/10)",
+          "answers": [
+            "Aap en leeuw (Pittsburg Zoo)"
+          ],
+          "points": 15,
+          "media": "media/40.jpg"
+        },
+        {
+          "prompt": "Verborgen boodschap in logo (2/10)",
+          "answers": [
+            "11 (BigTen)"
+          ],
+          "points": 15,
+          "media": "media/41.jpg"
+        },
+        {
+          "prompt": "Verborgen boodschap in logo (3/10)",
+          "answers": [
+            "pijl (FedEx)"
+          ],
+          "points": 15,
+          "media": "media/42.jpg"
+        },
+        {
+          "prompt": "Verborgen boodschap in logo (4/10)",
+          "answers": [
+            "Paard en wolf (Zoorganic)"
+          ],
+          "points": 15,
+          "media": "media/43.jpg"
+        },
+        {
+          "prompt": "Verborgen boodschap in logo (5/10)",
+          "answers": [
+            "Fietser (Tour de France)"
+          ],
+          "points": 15,
+          "media": "media/44.jpg"
+        },
+        {
+          "prompt": "Verborgen boodschap in logo (6/10)",
+          "answers": [
+            "g (Goodwill)"
+          ],
+          "points": 15,
+          "media": "media/45.jpg"
+        },
+        {
+          "prompt": "Verborgen boodschap in logo (7/10)",
+          "answers": [
+            "Eifeltoren (Lafayette)"
+          ],
+          "points": 15,
+          "media": "media/46.jpg"
+        },
+        {
+          "prompt": "Verborgen boodschap in logo (8/10)",
+          "answers": [
+            "C (Carrefour)"
+          ],
+          "points": 15,
+          "media": "media/47.jpg"
+        },
+        {
+          "prompt": "Verborgen boodschap in logo (9/10)",
+          "answers": [
+            "Beer (Toblerone)"
+          ],
+          "points": 15,
+          "media": "media/48.jpg"
+        },
+        {
+          "prompt": "Verborgen boodschap in logo (10/10)",
+          "answers": [
+            "A tot Z ( Amazon)"
+          ],
+          "points": 15,
+          "media": "media/49.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Collectief geheugen",
+      "questions": [
+        {
+          "prompt": "Wat weet je over basketball?",
+          "answers": [
+            "Amerikaans",
+            "sport",
+            "NBA",
+            "baseketring",
+            "2 x 5 spelers"
+          ],
+          "points": 10,
+          "media": "media/ch1.mp4"
+        },
+        {
+          "prompt": "Wat weet je over Rock Werchter?",
+          "answers": [
+            "Torhout-Werchter",
+            "sinds 1974",
+            "Pyramid Marquee",
+            "Herman Schueremans",
+            "Beste ter wereld"
+          ],
+          "points": 10,
+          "media": "media/ch2.mp4"
+        },
+        {
+          "prompt": "Wat weet je over winterbanden?",
+          "answers": [
+            "zachter rubber",
+            "Duitsland verplicht",
+            "-20pc remafstand",
+            "voordeel onder 7graden C",
+            "sneeuw en regen"
+          ],
+          "points": 10,
+          "media": "media/ch3.mp4"
+        },
+        {
+          "prompt": "Wat weet je over Charles Darwin?",
+          "answers": [
+            "evolutietheorie",
+            "Beagle",
+            "Engeland",
+            "19e eeuw",
+            "natuurlijke selectie"
+          ],
+          "points": 10,
+          "media": "media/ch4.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Finale",
+      "questions": [
+        {
+          "prompt": "Wat weet je over Bernini?",
+          "answers": [
+            "Villa Borghese",
+            "beeldhouwer",
+            "Apollo en Daphne",
+            "Sint-Pietersplein",
+            "Aeneas, Anchises & Ascanius"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over any Warhol?",
+          "answers": [
+            "zeefdrukken",
+            "Marilyn",
+            "Sleep",
+            "Amerikaan",
+            "Campbell soepblik"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over WOII?",
+          "answers": [
+            "40-45",
+            "Furher",
+            "SS",
+            "Duitsland",
+            "geallieerden"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over Frankenstein?",
+          "answers": [
+            "horrofilm",
+            "Mary Shelley",
+            "monster",
+            "1818 / 1831",
+            "Engelse schrijfster"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over Bambi?",
+          "answers": [
+            "Disney",
+            "witstaarthertje",
+            "Stampertje",
+            "Feline",
+            "jagers"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over Asterix & Obelix?",
+          "answers": [
+            "Uderzo en Goscinny",
+            "Frans",
+            "strip",
+            "Galliers",
+            "Idefix"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over de Vesuvius?",
+          "answers": [
+            "vulkaan",
+            "Pompeii",
+            "Napels",
+            "79 n Chr",
+            "Plinius de Jongere"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over 'Taj Mahal'?",
+          "answers": [
+            "wit marmer",
+            "graftombe",
+            "Indie",
+            "Shah Jahan",
+            "geboorte 14e kind"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over de 'Yangtze' / 'Jangtsekiang'?",
+          "answers": [
+            "Blauwe rivier",
+            "langste Azië",
+            "China",
+            "6380m",
+            "vervuiling"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over het 'Witte huis' / 'White house'",
+          "answers": [
+            "Amerika",
+            "president",
+            "Washington D.C.",
+            "20 dollar",
+            "1 november 1800"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over de 'siesta'?",
+          "answers": [
+            "middagdutje",
+            "Spanje",
+            "14u - 17u",
+            "sexta zesde uur",
+            "traditie"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over 'samurai'?",
+          "answers": [
+            "Japan",
+            "ridder",
+            "zwaard",
+            "film 'Last Samurai'",
+            "hij die dient"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over Finland?",
+          "answers": [
+            "FIN",
+            "kerstman",
+            "helsinki",
+            "duizend meren (188.000)",
+            "scandinavie"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over Super Mario?",
+          "answers": [
+            "25jaar",
+            "Nintendo",
+            "video spel",
+            "princes",
+            "snor"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over Heidi Klum?",
+          "answers": [
+            "Hans en Franz",
+            "Duitsland",
+            "Next Topmodel",
+            "test",
+            "Victoria's Secret"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over 'SOS'?",
+          "answers": [
+            "noodsignaal",
+            "morsecode",
+            "Save Our Souls",
+            ". . . - - - . . .",
+            "backroniem"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over Sophie Marceau?",
+          "answers": [
+            "Frans",
+            "actrice",
+            "La Boum",
+            "1966, 17 november",
+            "regisseur"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over Bisschop Vangheluwe?",
+          "answers": [
+            "Roger",
+            "Brugge",
+            "kindermisbruik",
+            "Westvleteren abdij",
+            "Leonard"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over 'David Bowie'?",
+          "answers": [
+            "Ziggy Stardust",
+            "Brits",
+            "zanger",
+            "Space Oddity",
+            "jaren '70"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over 'Woodstock'?",
+          "answers": [
+            "Joe Cocker",
+            "rockfestival",
+            "1969",
+            "400.000 bezoekers",
+            "hippies"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over de rockband 'Genesis'?",
+          "answers": [
+            "Peter Gabriel",
+            "Phil Collins",
+            "I can't dance",
+            "Mama",
+            "drummer"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over de saxofoon?",
+          "answers": [
+            "Adolphe Sax",
+            "Belg",
+            "blaasinstrument",
+            "Bill Clinton",
+            "Pink Panter"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over 'Zumba'?",
+          "answers": [
+            "fitnessprogramma",
+            "Latijns-America",
+            "hype",
+            "snel bewegen",
+            "Alberto Perez"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over Dr. Phil?",
+          "answers": [
+            "Amerikaan",
+            "psycholoog",
+            "televisiepresentator",
+            "snor",
+            "Oprah Winfrey"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over 'Herman van Veen'?",
+          "answers": [
+            "Nederlander",
+            "artiest",
+            "Alfred Jodocus Kwak",
+            "Opzij",
+            "1945, 14 maart"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over Alcatel",
+          "answers": [
+            "telecombedrijf",
+            "Frans",
+            "fusie Lucent",
+            "ADSL",
+            "Space"
+          ],
+          "points": 20
+        }
+      ]
+    }
+  ]
+}

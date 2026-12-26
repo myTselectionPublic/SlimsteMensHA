@@ -1,0 +1,987 @@
+{
+  "title": "Quiz 2",
+  "start_seconds": 60,
+  "rounds": [
+    {
+      "name": "3-6-9",
+      "questions": [
+        {
+          "prompt": "Hoe heet de kat van Gargamel?",
+          "answers": [
+            "Azrael"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoeveel theelepels gaan er in een eetlepel?",
+          "answers": [
+            "4"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Wat is de officiële hoofdstad van Zwitserland?",
+          "answers": [
+            "geen hoofdstad, bondsstad Bern"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Bij welk dier is het mannetje zwanger?",
+          "answers": [
+            "zeepaardje"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Wie schilderde de fresco's van de Sixtijnse kapel in het Vaticaan?",
+          "answers": [
+            "Michelangelo"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Uit welke stad kwam Marco Polo?",
+          "answers": [
+            "Venetië"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Wat is het Hotel Dieu in Frankrijk?",
+          "answers": [
+            "ziekenhuis"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoe heet de vriend van Robinson Crusoë",
+          "answers": [
+            "Vrijdag"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Van welk kunstwerk werden de wenkbrauwen geëpileerd door een onvoorzichtige restaurateur?",
+          "answers": [
+            "Mona Lisa"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoe heet het hoofdpersonage in 'De terugkeer van Bonanza' van Herman Brusselmans?",
+          "answers": [
+            "Mr Guggenheimer"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoe vertaal je 'Wind van God' in het Japans?",
+          "answers": [
+            "Kamikaze"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Wat wordt bedoeld met Mach 1?",
+          "answers": [
+            "snelheid van het geluid"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Met welk toestel meet men een aardbeving?",
+          "answers": [
+            "seismograaf"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Wat krijg je als je een ezel en een paard kruist?",
+          "answers": [
+            "muilezel"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "In welke maand staat de aarde het dichtst bij de zon?",
+          "answers": [
+            "januari"
+          ],
+          "points": 10
+        }
+      ]
+    },
+    {
+      "name": "Open deur",
+      "questions": [
+        {
+          "prompt": "Wat weet je over nijlpaarden?",
+          "answers": [
+            "Afrika",
+            "kan niet zwemmen",
+            "snel lopen (30km/u)",
+            "geen haar"
+          ],
+          "points": 10,
+          "media": "media/od1.mp4"
+        },
+        {
+          "prompt": "Wat weet je over de vrucht Kiwi?",
+          "answers": [
+            "China",
+            "Nieuw-Zeeland",
+            "Zespri",
+            "vrucht"
+          ],
+          "points": 10,
+          "media": "media/od2.mp4"
+        },
+        {
+          "prompt": "Wat weet je over Jurassic Park?",
+          "answers": [
+            "eiland",
+            "Michael Crichton",
+            "1990",
+            "Steven Spielberg"
+          ],
+          "points": 10,
+          "media": "media/od3.mp4"
+        },
+        {
+          "prompt": "Wat weet je over vleermuizen?",
+          "answers": [
+            "vampier",
+            "mest",
+            "echolocatie",
+            "s nachts"
+          ],
+          "points": 10,
+          "media": "media/od4.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Puzzel",
+      "questions": [
+        {
+          "prompt": "Zoek drie verbanden van telkens vier woorden.",
+          "answers": [
+            "ING",
+            "W817 Wacht eens even",
+            "vlag"
+          ],
+          "points": 30,
+          "clues": [
+            "W",
+            "Nederland",
+            "wind",
+            "oranje",
+            "Leeuw",
+            "doek",
+            "Lambert",
+            "land",
+            "7",
+            "1",
+            "stok",
+            "8"
+          ],
+          "groups": [
+            2,
+            1,
+            3,
+            1,
+            1,
+            3,
+            1,
+            3,
+            2,
+            2,
+            3,
+            2
+          ]
+        },
+        {
+          "prompt": "Zoek drie verbanden van telkens vier woorden.",
+          "answers": [
+            "stroom",
+            "olifant",
+            "programmeer talen"
+          ],
+          "points": 30,
+          "clues": [
+            "geheugen",
+            "python",
+            "4 knieen",
+            "slurf",
+            "java",
+            "niet springen",
+            "pascal",
+            "cobol",
+            "gevaarlijk",
+            "positief",
+            "amp",
+            "negatief"
+          ],
+          "groups": [
+            2,
+            3,
+            2,
+            2,
+            3,
+            2,
+            3,
+            3,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "prompt": "Zoek drie verbanden van telkens vier woorden.",
+          "answers": [
+            "maand",
+            "Assepoester",
+            "Van Gogh"
+          ],
+          "points": 30,
+          "clues": [
+            "muiltje",
+            "wassen",
+            "satelliet",
+            "Aardappeleter",
+            "1 oor",
+            "stiefmoeder",
+            "impressionisme",
+            "1969",
+            "Drizella",
+            "Nederland",
+            "Anastasia",
+            "getijden"
+          ],
+          "groups": [
+            2,
+            1,
+            1,
+            3,
+            3,
+            2,
+            3,
+            1,
+            2,
+            3,
+            2,
+            1
+          ]
+        },
+        {
+          "prompt": "Zoek drie verbanden van telkens vier woorden.",
+          "answers": [
+            "Kim Clijsters",
+            "wijnen",
+            "mobiele bestuurings- sys"
+          ],
+          "points": 30,
+          "clues": [
+            "Lleyton",
+            "Android",
+            "Rieseling",
+            "Bourgogne",
+            "Lei",
+            "Brian",
+            "Jada",
+            "Mosel",
+            "webOS",
+            "Bordeaux",
+            "Symbian",
+            "iOS"
+          ],
+          "groups": [
+            1,
+            3,
+            2,
+            2,
+            1,
+            1,
+            1,
+            2,
+            3,
+            2,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Galerij",
+      "questions": [
+        {
+          "prompt": "Afkortingen (1/10)",
+          "answers": [
+            "Frequently Asked Questions"
+          ],
+          "points": 15,
+          "media": "media/10.jpg"
+        },
+        {
+          "prompt": "Afkortingen (2/10)",
+          "answers": [
+            "Japan Victor Company"
+          ],
+          "points": 15,
+          "media": "media/11.jpg"
+        },
+        {
+          "prompt": "Afkortingen (3/10)",
+          "answers": [
+            "Mars & Muray"
+          ],
+          "points": 15,
+          "media": "media/12.jpg"
+        },
+        {
+          "prompt": "Afkortingen (4/10)",
+          "answers": [
+            "Hennes & Mauritz"
+          ],
+          "points": 15,
+          "media": "media/13.jpg"
+        },
+        {
+          "prompt": "Afkortingen (5/10)",
+          "answers": [
+            "Nederlandstalige Kleinkunst Antwerpen"
+          ],
+          "points": 15,
+          "media": "media/14.jpg"
+        },
+        {
+          "prompt": "Afkortingen (6/10)",
+          "answers": [
+            "SchutzStaffel"
+          ],
+          "points": 15,
+          "media": "media/15.jpg"
+        },
+        {
+          "prompt": "Afkortingen (7/10)",
+          "answers": [
+            "Video Home System"
+          ],
+          "points": 15,
+          "media": "media/16.jpg"
+        },
+        {
+          "prompt": "Afkortingen (8/10)",
+          "answers": [
+            "World Wide Web"
+          ],
+          "points": 15,
+          "media": "media/17.jpg"
+        },
+        {
+          "prompt": "Afkortingen (9/10)",
+          "answers": [
+            "Global System for Mobile Communication"
+          ],
+          "points": 15,
+          "media": "media/18.jpg"
+        },
+        {
+          "prompt": "Afkortingen (10/10)",
+          "answers": [
+            "Bestuur voor Lichamelijke Opvoeding, Sport en Openluchtleven"
+          ],
+          "points": 15,
+          "media": "media/19.jpg"
+        },
+        {
+          "prompt": "Autokentekens (1/10)",
+          "answers": [
+            "A Oostenrijk"
+          ],
+          "points": 15,
+          "media": "media/20.jpg"
+        },
+        {
+          "prompt": "Autokentekens (2/10)",
+          "answers": [
+            "S Zweden"
+          ],
+          "points": 15,
+          "media": "media/21.jpg"
+        },
+        {
+          "prompt": "Autokentekens (3/10)",
+          "answers": [
+            "L Luxemburg"
+          ],
+          "points": 15,
+          "media": "media/22.jpg"
+        },
+        {
+          "prompt": "Autokentekens (4/10)",
+          "answers": [
+            "CH Zwitserland"
+          ],
+          "points": 15,
+          "media": "media/23.jpg"
+        },
+        {
+          "prompt": "Autokentekens (5/10)",
+          "answers": [
+            "EE Estland"
+          ],
+          "points": 15,
+          "media": "media/24.jpg"
+        },
+        {
+          "prompt": "Autokentekens (6/10)",
+          "answers": [
+            "PL Polen"
+          ],
+          "points": 15,
+          "media": "media/25.jpg"
+        },
+        {
+          "prompt": "Autokentekens (7/10)",
+          "answers": [
+            "GR Griekenland"
+          ],
+          "points": 15,
+          "media": "media/26.jpg"
+        },
+        {
+          "prompt": "Autokentekens (8/10)",
+          "answers": [
+            "DK Denemarken"
+          ],
+          "points": 15,
+          "media": "media/27.jpg"
+        },
+        {
+          "prompt": "Autokentekens (9/10)",
+          "answers": [
+            "AND Andorra"
+          ],
+          "points": 15,
+          "media": "media/28.jpg"
+        },
+        {
+          "prompt": "Autokentekens (10/10)",
+          "answers": [
+            "E Spanje"
+          ],
+          "points": 15,
+          "media": "media/29.jpg"
+        },
+        {
+          "prompt": "verkeersborden (1/10)",
+          "answers": [
+            "stijle helling"
+          ],
+          "points": 15,
+          "media": "media/30.jpg"
+        },
+        {
+          "prompt": "verkeersborden (2/10)",
+          "answers": [
+            "voorangsweg"
+          ],
+          "points": 15,
+          "media": "media/31.jpg"
+        },
+        {
+          "prompt": "verkeersborden (3/10)",
+          "answers": [
+            "opgepast voor bejaarden op de weg"
+          ],
+          "points": 15,
+          "media": "media/32.jpg"
+        },
+        {
+          "prompt": "verkeersborden (4/10)",
+          "answers": [
+            "éénrichtingsweg"
+          ],
+          "points": 15,
+          "media": "media/33.jpg"
+        },
+        {
+          "prompt": "verkeersborden (5/10)",
+          "answers": [
+            "Verplicht voorbijrijden aan de kant die de pijl aangeeft"
+          ],
+          "points": 15,
+          "media": "media/34.jpg"
+        },
+        {
+          "prompt": "verkeersborden (6/10)",
+          "answers": [
+            "parkeerverbod"
+          ],
+          "points": 15,
+          "media": "media/35.jpg"
+        },
+        {
+          "prompt": "verkeersborden (7/10)",
+          "answers": [
+            "verbod stil te staan"
+          ],
+          "points": 15,
+          "media": "media/36.jpg"
+        },
+        {
+          "prompt": "verkeersborden (8/10)",
+          "answers": [
+            "einde van alle door verkeersborden aangegeven verboden"
+          ],
+          "points": 15,
+          "media": "media/37.jpg"
+        },
+        {
+          "prompt": "verkeersborden (9/10)",
+          "answers": [
+            "autoweg"
+          ],
+          "points": 15,
+          "media": "media/38.jpg"
+        },
+        {
+          "prompt": "verkeersborden (10/10)",
+          "answers": [
+            "keerverbod"
+          ],
+          "points": 15,
+          "media": "media/39.jpg"
+        },
+        {
+          "prompt": "Bekende cabaretie standup comedian (1/10)",
+          "answers": [
+            "Alex Agnew"
+          ],
+          "points": 15,
+          "media": "media/40.jpg"
+        },
+        {
+          "prompt": "Bekende cabaretie standup comedian (2/10)",
+          "answers": [
+            "Gunter Lamoot"
+          ],
+          "points": 15,
+          "media": "media/41.jpg"
+        },
+        {
+          "prompt": "Bekende cabaretie standup comedian (3/10)",
+          "answers": [
+            "Geert Hoste"
+          ],
+          "points": 15,
+          "media": "media/42.jpg"
+        },
+        {
+          "prompt": "Bekende cabaretie standup comedian (4/10)",
+          "answers": [
+            "Jeroen Leenders"
+          ],
+          "points": 15,
+          "media": "media/43.jpg"
+        },
+        {
+          "prompt": "Bekende cabaretie standup comedian (5/10)",
+          "answers": [
+            "Kamagurka"
+          ],
+          "points": 15,
+          "media": "media/44.jpg"
+        },
+        {
+          "prompt": "Bekende cabaretie standup comedian (6/10)",
+          "answers": [
+            "Philippe Geubels"
+          ],
+          "points": 15,
+          "media": "media/45.jpg"
+        },
+        {
+          "prompt": "Bekende cabaretie standup comedian (7/10)",
+          "answers": [
+            "Raf Coppens"
+          ],
+          "points": 15,
+          "media": "media/46.jpg"
+        },
+        {
+          "prompt": "Bekende cabaretie standup comedian (8/10)",
+          "answers": [
+            "Urbanus"
+          ],
+          "points": 15,
+          "media": "media/47.jpg"
+        },
+        {
+          "prompt": "Bekende cabaretie standup comedian (9/10)",
+          "answers": [
+            "Wim Helsen"
+          ],
+          "points": 15,
+          "media": "media/48.jpg"
+        },
+        {
+          "prompt": "Bekende cabaretie standup comedian (10/10)",
+          "answers": [
+            "Wouter Deprez"
+          ],
+          "points": 15,
+          "media": "media/49.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Collectief geheugen",
+      "questions": [
+        {
+          "prompt": "Welke vijf kernwoorden zoeken we bij dit fragment?",
+          "answers": [
+            "Chilli",
+            "69",
+            "33",
+            "San Jose mijn",
+            "capsule"
+          ],
+          "points": 10,
+          "media": "media/ch1.mp4"
+        },
+        {
+          "prompt": "Welke vijf kernwoorden zoeken we bij dit fragment?",
+          "answers": [
+            "USA",
+            "president",
+            "nederlaag verkiezingen",
+            "belastingsvoordeel",
+            "Witte Huis"
+          ],
+          "points": 10,
+          "media": "media/ch2.mp4"
+        },
+        {
+          "prompt": "Welke vijf kernwoorden zoeken we bij dit fragment?",
+          "answers": [
+            "Eugène Breynaert",
+            "Meest bekeken YouTube",
+            "Man bij hond",
+            "Top Gear",
+            "Liedekerke"
+          ],
+          "points": 10,
+          "media": "media/ch3.mp4"
+        },
+        {
+          "prompt": "Welke vijf kernwoorden zoeken we bij dit fragment?",
+          "answers": [
+            "Marilyn Monroe",
+            "John F. Kennedy",
+            "Affaire",
+            "Laatste Optreden",
+            "New York"
+          ],
+          "points": 10,
+          "media": "media/ch4.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Finale",
+      "questions": [
+        {
+          "prompt": "Geef de 5 koppelwerkwoorden naast voorkomen, worden, blijken en dunken",
+          "answers": [
+            "zijn",
+            "blijven",
+            "schijnen",
+            "lijken",
+            "heten"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Soorten intelligentie?",
+          "answers": [
+            "Taalkundig",
+            "Logisch inzicht",
+            "Muzikaal",
+            "Ruimtelijk",
+            "Relationeel"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Meest verkochte automerken?",
+          "answers": [
+            "Volkswagen",
+            "Toyota",
+            "Ford",
+            "Peugeot",
+            "Opel"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Geheimen van een lang leven?",
+          "answers": [
+            "oude ouders",
+            "gelukkig zijn",
+            "geloven",
+            "intimiteit",
+            "nieuwe uitdagingen"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Redenen om te roken?",
+          "answers": [
+            "sfeer",
+            "stress",
+            "concentratie",
+            "iets in handen",
+            "verdikken"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Vlaamse provincies?",
+          "answers": [
+            "Antwerpen",
+            "Limburg",
+            "Oost-Vlaanderen",
+            "Vlaams-Brabant",
+            "West-Vlaanderen"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Verdwenen Vlaamse partijnamen?",
+          "answers": [
+            "Volksunie",
+            "Agalef",
+            "Vlaams Blok",
+            "CVP",
+            "Spirit"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over de 'Mona Lisa'?",
+          "answers": [
+            "Parijs",
+            "Leonardo da Vinci",
+            "schilderij",
+            "glimlach",
+            "Peruggia"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over Napoleon?",
+          "answers": [
+            "Waterloo",
+            "1815",
+            "Bonaparte",
+            "Keizer van Frankrijk",
+            "Corsica"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over Hugo Claus?",
+          "answers": [
+            "euthanasie",
+            "2008 (19 maart)",
+            "Het Verdriet van België",
+            "Suiker",
+            "auteur"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "5 bekendste films met Hugh Grant?",
+          "answers": [
+            "Nothing Hill",
+            "Mickey Blue Eyes",
+            "Briget Jones's Diary",
+            "Love Actually",
+            "Four Weddings and a Funeral"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "VRT radiozenders naast Studio Brussel?",
+          "answers": [
+            "Radio1",
+            "Radio2",
+            "MNM",
+            "Klara",
+            "RVI"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over de NAVO?",
+          "answers": [
+            "Noord-Atlantische Verdragsorganisatie",
+            "leger samenwerking",
+            "na WOII",
+            "Brussel",
+            "Rasmussen"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over Super Mario?",
+          "answers": [
+            "25jaar",
+            "Nintendo",
+            "video spel",
+            "princes",
+            "snor"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over Heidi Klum?",
+          "answers": [
+            "Hans en Franz",
+            "Duitsland",
+            "Next Topmodel",
+            "test",
+            "Victoria's Secret"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over 'SOS'?",
+          "answers": [
+            "noodsignaal",
+            "morsecode",
+            "Save Our Souls",
+            ". . . - - - . . .",
+            "backroniem"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over Sophie Marceau?",
+          "answers": [
+            "Frans",
+            "actrice",
+            "La Boum",
+            "1966, 17 november",
+            "regisseur"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over 'Herman van Veen'?",
+          "answers": [
+            "Nederlander",
+            "artiest",
+            "Alfred Jodocus Kwak",
+            "Opzij",
+            "1945, 14 maart"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over 'David Bowie'?",
+          "answers": [
+            "Ziggy Stardust",
+            "Brits",
+            "zanger",
+            "Space Oddity",
+            "jaren '70"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over 'Woodstock'?",
+          "answers": [
+            "Joe Cocker",
+            "rockfestival",
+            "1969",
+            "400.000 bezoekers",
+            "hippies"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over de rockband 'Genesis'?",
+          "answers": [
+            "Peter Gabriel",
+            "Phil Collins",
+            "I can't dance",
+            "Mama",
+            "drummer"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over de saxofoon?",
+          "answers": [
+            "Adolphe Sax",
+            "Belg",
+            "blaasinstrument",
+            "Bill Clinton",
+            "Pink Panter"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over 'Zumba'?",
+          "answers": [
+            "fitnessprogramma",
+            "Latijns-America",
+            "hype",
+            "\"snel bewegen\"",
+            "Alberto Perez"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over Dr. Phil?",
+          "answers": [
+            "Amerikaan",
+            "psycholoog",
+            "televisiepresentator",
+            "snor",
+            "Oprah Winfrey"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over Bisschop Vangheluwe?",
+          "answers": [
+            "Roger",
+            "Brugge",
+            "kindermisbruik",
+            "Westvleteren abdij",
+            "Leonard"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over Alcatel",
+          "answers": [
+            "telecombedrijf",
+            "Frans",
+            "fusie Lucent",
+            "ADSL",
+            "Space"
+          ],
+          "points": 20
+        }
+      ]
+    }
+  ]
+}

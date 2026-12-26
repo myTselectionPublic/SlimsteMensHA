@@ -1,0 +1,877 @@
+{
+  "title": "Quiz 6 - Rinus (Film)",
+  "start_seconds": 60,
+  "rounds": [
+    {
+      "name": "3-6-9",
+      "questions": [
+        {
+          "prompt": "Welke nummer staat er op de \"Herbie\"?",
+          "answers": [
+            "53"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Marylin Monroe was niet perfect geboren, welke misvorming had ze?",
+          "answers": [
+            "6 tenen"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Wie maakte deze zin beroemd 'All Rightie Then'?",
+          "answers": [
+            "Ace Ventura"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "In welk continent speelt de film \"The Gods must be crazy\" zich af?",
+          "answers": [
+            "Afrika"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoe hete de supergevangenis uit de film 'the Rock'?",
+          "answers": [
+            "Alcatraz"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Wie componeerde de muziek voor The Good, the Bad and the Ugly?",
+          "answers": [
+            "Ennio Morricone"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Camille Javal kent u veel beter onder een andere naam, dewelke?",
+          "answers": [
+            "Brigitte Bardot"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Wie is de regisseur van 'Mission Impossible'?",
+          "answers": [
+            "Brian da Palma"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Wat was het beroep van Bruce Willis vroeger?",
+          "answers": [
+            "cafebaas"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Wat is de naam van de pop waarin seriemoordenaar Charles Lee Ray gevangen zit?",
+          "answers": [
+            "Chucky"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Wat is de 'Pink Panther' in de film \"The Pink Panther\"?",
+          "answers": [
+            "Diamant"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Waarover gaat U-571?",
+          "answers": [
+            "duikboot"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Wiens zangcarrière werd uit het slop gehaald dankzij de film 'From here to Eternity'?",
+          "answers": [
+            "Frank Sinatra. Hij zong trouwens niet in de film."
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Wie speelde de president van Amerika in Air Force One?",
+          "answers": [
+            "Harrison Ford"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Wie speelde samen met Jean Claude Van Damme de hoofdrol in Double Team?",
+          "answers": [
+            "Dennis Rodman. Toenmalig badboy van de NBA."
+          ],
+          "points": 10
+        }
+      ]
+    },
+    {
+      "name": "Open deur",
+      "questions": [
+        {
+          "prompt": "Welke vier kernwoorden zoeken we bij dit filmfragment?",
+          "answers": [
+            "Simba",
+            "Elton John",
+            "Mufasa",
+            "Oscar voor filmmuziek"
+          ],
+          "points": 10,
+          "media": "media/od1.mp4"
+        },
+        {
+          "prompt": "Welke vier kernwoorden zoeken we bij dit filmfragment?",
+          "answers": [
+            "Notting Hill",
+            "Hugh Grant",
+            "woopsiedazies",
+            "Ronan Keating"
+          ],
+          "points": 10,
+          "media": "media/od2.mp4"
+        },
+        {
+          "prompt": "Welke vier kernwoorden zoeken we bij dit filmfragment?",
+          "answers": [
+            "The Great Dictator",
+            "1940",
+            "Charlie Chaplin",
+            "komedie"
+          ],
+          "points": 10,
+          "media": "media/od3.mp4"
+        },
+        {
+          "prompt": "Welke vier kernwoorden zoeken we bij dit filmfragment?",
+          "answers": [
+            "Jurassic Park",
+            "Steven Spielberg",
+            "digitale effecten",
+            "T-Rex"
+          ],
+          "points": 10,
+          "media": "media/od4.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Puzzel",
+      "questions": [
+        {
+          "prompt": "Zoek drie verbanden van telkens vier woorden.",
+          "answers": [
+            "Woody Allen",
+            "A-Team",
+            "Apocalypse Now"
+          ],
+          "points": 30,
+          "clues": [
+            "Tatatata tata ta",
+            "The smell of napalm",
+            "Hannibal",
+            "Vietnam",
+            "Heart of Darkness",
+            "Serie '80",
+            "Bril",
+            "Mr.T",
+            "Driehoek",
+            "Regisseur",
+            "New York",
+            "Coppola"
+          ],
+          "groups": [
+            2,
+            3,
+            2,
+            3,
+            3,
+            2,
+            1,
+            2,
+            1,
+            1,
+            1,
+            3
+          ]
+        },
+        {
+          "prompt": "Zoek drie verbanden van telkens vier woorden.",
+          "answers": [
+            "Pamela Anderson",
+            "Cameo",
+            "Ian Fleming"
+          ],
+          "points": 30,
+          "clues": [
+            "James Bond",
+            "Hitchcock",
+            "Shaken, not stirred",
+            "Brockovich",
+            "Borsten",
+            "Playboy",
+            "Humor",
+            "Glimprol",
+            "Video",
+            "Auteur",
+            "Baywatch",
+            "7"
+          ],
+          "groups": [
+            3,
+            2,
+            3,
+            2,
+            1,
+            1,
+            2,
+            2,
+            1,
+            3,
+            1,
+            3
+          ]
+        },
+        {
+          "prompt": "Zoek drie verbanden van telkens vier woorden.",
+          "answers": [
+            "Batman",
+            "Le Huitieme Jour",
+            "Christopher Reeve"
+          ],
+          "points": 30,
+          "clues": [
+            "Cannes",
+            "Clark Kent",
+            "Pascal Duquenne",
+            "The Daily Planet",
+            "Grot",
+            "Gotham City",
+            "Down",
+            "Je veux le chocolat",
+            "Superman",
+            "Joker",
+            "4 keer",
+            "Bruce Wayne"
+          ],
+          "groups": [
+            2,
+            3,
+            2,
+            3,
+            1,
+            1,
+            2,
+            2,
+            3,
+            1,
+            3,
+            1
+          ]
+        },
+        {
+          "prompt": "Zoek drie verbanden van telkens vier woorden.",
+          "answers": [
+            "Evita",
+            "Romy Schneider",
+            "Schwarzenegger"
+          ],
+          "points": 30,
+          "clues": [
+            "Peron",
+            "Madonna",
+            "Keizerin",
+            "Argentinie",
+            "Oostenrijk",
+            "Terminator",
+            "California",
+            "Sissi",
+            "Mr Universe",
+            "Actrice",
+            "Governer",
+            "Banderas"
+          ],
+          "groups": [
+            1,
+            1,
+            2,
+            1,
+            2,
+            3,
+            3,
+            2,
+            3,
+            2,
+            3,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Galerij",
+      "questions": [
+        {
+          "prompt": "animatiefilms (1/10)",
+          "answers": [
+            "Wall E"
+          ],
+          "points": 15,
+          "media": "media/10.jpg"
+        },
+        {
+          "prompt": "animatiefilms (2/10)",
+          "answers": [
+            "Monster Inc"
+          ],
+          "points": 15,
+          "media": "media/11.jpg"
+        },
+        {
+          "prompt": "animatiefilms (3/10)",
+          "answers": [
+            "Finding Nemo"
+          ],
+          "points": 15,
+          "media": "media/12.jpg"
+        },
+        {
+          "prompt": "animatiefilms (4/10)",
+          "answers": [
+            "Up"
+          ],
+          "points": 15,
+          "media": "media/13.jpg"
+        },
+        {
+          "prompt": "animatiefilms (5/10)",
+          "answers": [
+            "Cars"
+          ],
+          "points": 15,
+          "media": "media/14.jpg"
+        },
+        {
+          "prompt": "animatiefilms (6/10)",
+          "answers": [
+            "The Incredibles"
+          ],
+          "points": 15,
+          "media": "media/15.jpg"
+        },
+        {
+          "prompt": "animatiefilms (7/10)",
+          "answers": [
+            "Bee Movie"
+          ],
+          "points": 15,
+          "media": "media/16.jpg"
+        },
+        {
+          "prompt": "animatiefilms (8/10)",
+          "answers": [
+            "Bolt"
+          ],
+          "points": 15,
+          "media": "media/17.jpg"
+        },
+        {
+          "prompt": "animatiefilms (9/10)",
+          "answers": [
+            "Ice Age"
+          ],
+          "points": 15,
+          "media": "media/18.jpg"
+        },
+        {
+          "prompt": "animatiefilms (10/10)",
+          "answers": [
+            "Toy Story"
+          ],
+          "points": 15,
+          "media": "media/19.jpg"
+        },
+        {
+          "prompt": "Films met Brad Pitt (1/10)",
+          "answers": [
+            "Inglorious Bastards"
+          ],
+          "points": 15,
+          "media": "media/20.jpg"
+        },
+        {
+          "prompt": "Films met Brad Pitt (2/10)",
+          "answers": [
+            "The Curious case of Benjamin Button"
+          ],
+          "points": 15,
+          "media": "media/21.jpg"
+        },
+        {
+          "prompt": "Films met Brad Pitt (3/10)",
+          "answers": [
+            "Babel"
+          ],
+          "points": 15,
+          "media": "media/22.jpg"
+        },
+        {
+          "prompt": "Films met Brad Pitt (4/10)",
+          "answers": [
+            "Mr and Mrs Smith"
+          ],
+          "points": 15,
+          "media": "media/23.jpg"
+        },
+        {
+          "prompt": "Films met Brad Pitt (5/10)",
+          "answers": [
+            "Troy"
+          ],
+          "points": 15,
+          "media": "media/24.jpg"
+        },
+        {
+          "prompt": "Films met Brad Pitt (6/10)",
+          "answers": [
+            "Ocean’s Eleven"
+          ],
+          "points": 15,
+          "media": "media/25.jpg"
+        },
+        {
+          "prompt": "Films met Brad Pitt (7/10)",
+          "answers": [
+            "Snatch"
+          ],
+          "points": 15,
+          "media": "media/26.jpg"
+        },
+        {
+          "prompt": "Films met Brad Pitt (8/10)",
+          "answers": [
+            "Fight Club"
+          ],
+          "points": 15,
+          "media": "media/27.jpg"
+        },
+        {
+          "prompt": "Films met Brad Pitt (9/10)",
+          "answers": [
+            "Seven years in Tibet"
+          ],
+          "points": 15,
+          "media": "media/28.jpg"
+        },
+        {
+          "prompt": "Films met Brad Pitt (10/10)",
+          "answers": [
+            "Legends of the Fall"
+          ],
+          "points": 15,
+          "media": "media/29.jpg"
+        },
+        {
+          "prompt": "klassiekers (1/10)",
+          "answers": [
+            "The Wizard of Oz"
+          ],
+          "points": 15,
+          "media": "media/30.jpg"
+        },
+        {
+          "prompt": "klassiekers (2/10)",
+          "answers": [
+            "Indiana Jones"
+          ],
+          "points": 15,
+          "media": "media/31.jpg"
+        },
+        {
+          "prompt": "klassiekers (3/10)",
+          "answers": [
+            "Planet of the Apes"
+          ],
+          "points": 15,
+          "media": "media/32.jpg"
+        },
+        {
+          "prompt": "klassiekers (4/10)",
+          "answers": [
+            "Easy Rider"
+          ],
+          "points": 15,
+          "media": "media/33.jpg"
+        },
+        {
+          "prompt": "klassiekers (5/10)",
+          "answers": [
+            "American History X"
+          ],
+          "points": 15,
+          "media": "media/34.jpg"
+        },
+        {
+          "prompt": "klassiekers (6/10)",
+          "answers": [
+            "Rocky"
+          ],
+          "points": 15,
+          "media": "media/35.jpg"
+        },
+        {
+          "prompt": "klassiekers (7/10)",
+          "answers": [
+            "The Matrix"
+          ],
+          "points": 15,
+          "media": "media/36.jpg"
+        },
+        {
+          "prompt": "klassiekers (8/10)",
+          "answers": [
+            "Sound of Music"
+          ],
+          "points": 15,
+          "media": "media/37.jpg"
+        },
+        {
+          "prompt": "klassiekers (9/10)",
+          "answers": [
+            "The Big Lebowsk"
+          ],
+          "points": 15,
+          "media": "media/38.jpg"
+        },
+        {
+          "prompt": "klassiekers (10/10)",
+          "answers": [
+            "Scarface"
+          ],
+          "points": 15,
+          "media": "media/39.jpg"
+        },
+        {
+          "prompt": "kleur in films (1/10)",
+          "answers": [
+            "Moulin Rouge"
+          ],
+          "points": 15,
+          "media": "media/40.jpg"
+        },
+        {
+          "prompt": "kleur in films (2/10)",
+          "answers": [
+            "A Clockwork Orange"
+          ],
+          "points": 15,
+          "media": "media/41.jpg"
+        },
+        {
+          "prompt": "kleur in films (3/10)",
+          "answers": [
+            "The Green Mile"
+          ],
+          "points": 15,
+          "media": "media/42.jpg"
+        },
+        {
+          "prompt": "kleur in films (4/10)",
+          "answers": [
+            "Jackie Brown"
+          ],
+          "points": 15,
+          "media": "media/43.jpg"
+        },
+        {
+          "prompt": "kleur in films (5/10)",
+          "answers": [
+            "Into the Blue"
+          ],
+          "points": 15,
+          "media": "media/44.jpg"
+        },
+        {
+          "prompt": "kleur in films (6/10)",
+          "answers": [
+            "The Pink Phanter"
+          ],
+          "points": 15,
+          "media": "media/45.jpg"
+        },
+        {
+          "prompt": "kleur in films (7/10)",
+          "answers": [
+            "Purple Rain"
+          ],
+          "points": 15,
+          "media": "media/46.jpg"
+        },
+        {
+          "prompt": "kleur in films (8/10)",
+          "answers": [
+            "The Hunt for the Red October"
+          ],
+          "points": 15,
+          "media": "media/47.jpg"
+        },
+        {
+          "prompt": "kleur in films (9/10)",
+          "answers": [
+            "Yellow Submarine"
+          ],
+          "points": 15,
+          "media": "media/48.jpg"
+        },
+        {
+          "prompt": "kleur in films (10/10)",
+          "answers": [
+            "The Black Dahlia"
+          ],
+          "points": 15,
+          "media": "media/49.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Collectief geheugen",
+      "questions": [
+        {
+          "prompt": "Welke vijf kernwoorden zoeken we bij dit fragment?",
+          "answers": [
+            "Ridley Scott",
+            "Russell Crowe",
+            "Joaquin Phoenix",
+            "Maximus",
+            "Collosseum"
+          ],
+          "points": 10,
+          "media": "media/ch1.mp4"
+        },
+        {
+          "prompt": "Welke vijf kernwoorden zoeken we bij dit fragment?",
+          "answers": [
+            "The Godfather",
+            "An offer he can't refuse",
+            "Francis Ford Coppola",
+            "Don Vito Corleone",
+            "Mario Puzo"
+          ],
+          "points": 10,
+          "media": "media/ch2.mp4"
+        },
+        {
+          "prompt": "Welke vijf kernwoorden zoeken we bij dit fragment?",
+          "answers": [
+            "James Cameron",
+            "11 Oscars",
+            "Jack Dawson",
+            "Celine Dion",
+            "Leonardo Di Caprio"
+          ],
+          "points": 10,
+          "media": "media/ch3.mp4"
+        },
+        {
+          "prompt": "Welke vijf kernwoorden zoeken we bij dit fragment?",
+          "answers": [
+            "De Zaak Alzheimer",
+            "Koen De Bouw",
+            "Dirk Roofthooft",
+            "Erik Van Looy",
+            "Jef Geeraerts"
+          ],
+          "points": 10,
+          "media": "media/ch4.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Finale",
+      "questions": [
+        {
+          "prompt": "Wat weet je over Pulp Fiction?",
+          "answers": [
+            "Quentin Tarantino",
+            "Geweld",
+            "Gouden Palm",
+            "John Travolta",
+            "Uma Thurman"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wie is Cameron Diaz?",
+          "answers": [
+            "Actrice",
+            "Blond",
+            "Prinses Fiona",
+            "Justin Timberlake",
+            "The Mask"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over E.T.?",
+          "answers": [
+            "Extraterrestrial",
+            "Steven Spielberg",
+            "Phone Home",
+            "Drew Barrymore",
+            "1982"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over Michael Moore?",
+          "answers": [
+            "Documentaires",
+            "Protest",
+            "Dikkerd",
+            "Fahrenheit 9/11",
+            "Bowling Columbine"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over Angelina Jolie?",
+          "answers": [
+            "VN-ambassadrice",
+            "Billy Bob Thornton",
+            "6 kinderen",
+            "Mr. en Mrs. Smith",
+            "Lara Croft"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wie is Lars Von Trier?",
+          "answers": [
+            "Dogville",
+            "Dogma 95",
+            "Deen",
+            "Regisseur",
+            "The Idiots"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over Forrest Gump?",
+          "answers": [
+            "Tom Hanks",
+            "Run Forrest Run",
+            "Boek uit 1985",
+            "Box of chocolates",
+            "6 Oscars"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over The Matrix?",
+          "answers": [
+            "Wachowski",
+            "Bullet Time",
+            "Laurence Fishburne",
+            "Trilogie",
+            "Morpheus"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wie is Tim Burton?",
+          "answers": [
+            "Sleepy Hollow",
+            "Johnny Depp",
+            "Bizarre horror",
+            "Batman",
+            "Alice in Wonderland"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Hans Otten kennen we allemaal, maar wie is Hans Zimmer?",
+          "answers": [
+            "Duitser",
+            "Filmmuziek",
+            "Rain Man",
+            "The Lion King",
+            "Filmfestival Gent"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wie of wat is Pixar?",
+          "answers": [
+            "Toy Story",
+            "Nemo",
+            "ex-Disney",
+            "Animation Studios",
+            "Cars"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over de film Momento?",
+          "answers": [
+            "Christopher Nolan",
+            "kleur en zwart-wit",
+            "achterstevoren",
+            "geheugenverlies",
+            "Guy Pearce"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over de film Swordfish?",
+          "answers": [
+            "John Travolta",
+            "Hacker",
+            "Halle Berry",
+            "Topless",
+            "Beginscene"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over het Filmfestival van Venetië ?",
+          "answers": [
+            "Oudste",
+            "Gouden Leeuw",
+            "Lido",
+            "Augustus",
+            "Sofia Coppola"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over Brokeback Mountain?",
+          "answers": [
+            "Ang Lee",
+            "Heath Ledger",
+            "Homoseksualiteit",
+            "Verboden",
+            "Cowboys"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over het personage Neo?",
+          "answers": [
+            "Keanu Reeves",
+            "The Matrix",
+            "Anagram",
+            "The One",
+            "Trinity"
+          ],
+          "points": 20
+        }
+      ]
+    }
+  ]
+}

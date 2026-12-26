@@ -1,0 +1,539 @@
+{
+  "title": "Quiz 4 - Starsky (3p)",
+  "start_seconds": 60,
+  "rounds": [
+    {
+      "name": "Open deur",
+      "questions": [
+        {
+          "prompt": "Hoe heten de kinderen van Filip en Mathilde?",
+          "answers": [
+            "Elisabeth",
+            "Gabriel",
+            "Emmanuel",
+            "Eleonore"
+          ],
+          "points": 10,
+          "media": "media/od1.mp4"
+        },
+        {
+          "prompt": "Bestbekeken Belgische bioscoopfilms naast Loft?",
+          "answers": [
+            "De Zaak Alzheimer",
+            "Koko Flanel",
+            "Hector",
+            "Daens"
+          ],
+          "points": 10,
+          "media": "media/od2.mp4"
+        },
+        {
+          "prompt": "Waarvoor staat Nasa?",
+          "answers": [
+            "National",
+            "Aeronautics",
+            "Space",
+            "Administration"
+          ],
+          "points": 10,
+          "media": "media/od3.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Puzzel",
+      "questions": [
+        {
+          "prompt": "Zoek drie verbanden van telkens vier woorden.",
+          "answers": [
+            "twitter",
+            "stomme Film",
+            "Ban Ki-Moon"
+          ],
+          "points": 30,
+          "clues": [
+            "Laurel and Hardy",
+            "grappige Naam",
+            "sociaal netwerk",
+            "muziek begeleiding",
+            "Charlie Chaplin",
+            "Zuid-Koreaan",
+            "max. 140 tekens",
+            "vogeltje",
+            "enkel Beeld",
+            "Yves Leterme",
+            "Secretaris-Generaal",
+            "Verenigde Naties"
+          ],
+          "groups": [
+            2,
+            3,
+            1,
+            2,
+            2,
+            3,
+            1,
+            1,
+            2,
+            1,
+            3,
+            3
+          ]
+        },
+        {
+          "prompt": "Zoek drie verbanden van telkens vier woorden.",
+          "answers": [
+            "Marc Coucke",
+            "Jean-Marie Dedecker",
+            "valuta"
+          ],
+          "points": 30,
+          "clues": [
+            "VLD",
+            "LDD",
+            "Yen",
+            "De Bedenkers",
+            "Belg",
+            "Pond",
+            "Euro",
+            "wieler- ploeg",
+            "judo",
+            "Omega Pharma",
+            "N-VA",
+            "Dollar"
+          ],
+          "groups": [
+            2,
+            2,
+            3,
+            1,
+            1,
+            3,
+            3,
+            1,
+            2,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Zoek drie verbanden van telkens vier woorden.",
+          "answers": [
+            "Steven Spielberg",
+            "homoniem",
+            "Microsoft Office"
+          ],
+          "points": 30,
+          "clues": [
+            "Indiana Jones",
+            "Jurassic Park",
+            "Word",
+            "Powerpoint",
+            "zin",
+            "Outlook",
+            "zweren",
+            "Jaws",
+            "zelfde woord",
+            "meerdere betekenissen",
+            "ET",
+            "Excel"
+          ],
+          "groups": [
+            1,
+            1,
+            3,
+            3,
+            2,
+            3,
+            2,
+            1,
+            2,
+            2,
+            1,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Galerij",
+      "questions": [
+        {
+          "prompt": "Spelconsoles (1/10)",
+          "answers": [
+            "PS3"
+          ],
+          "points": 15,
+          "media": "media/10.jpg"
+        },
+        {
+          "prompt": "Spelconsoles (2/10)",
+          "answers": [
+            "Wii"
+          ],
+          "points": 15,
+          "media": "media/11.jpg"
+        },
+        {
+          "prompt": "Spelconsoles (3/10)",
+          "answers": [
+            "Gamecube"
+          ],
+          "points": 15,
+          "media": "media/12.jpg"
+        },
+        {
+          "prompt": "Spelconsoles (4/10)",
+          "answers": [
+            "Xbox 360"
+          ],
+          "points": 15,
+          "media": "media/13.jpg"
+        },
+        {
+          "prompt": "Spelconsoles (5/10)",
+          "answers": [
+            "Dreamcast"
+          ],
+          "points": 15,
+          "media": "media/14.jpg"
+        },
+        {
+          "prompt": "Spelconsoles (6/10)",
+          "answers": [
+            "Gameboy"
+          ],
+          "points": 15,
+          "media": "media/15.jpg"
+        },
+        {
+          "prompt": "Spelconsoles (7/10)",
+          "answers": [
+            "Ps2"
+          ],
+          "points": 15,
+          "media": "media/16.jpg"
+        },
+        {
+          "prompt": "Spelconsoles (8/10)",
+          "answers": [
+            "PS1"
+          ],
+          "points": 15,
+          "media": "media/17.jpg"
+        },
+        {
+          "prompt": "Spelconsoles (9/10)",
+          "answers": [
+            "Nintendo DS"
+          ],
+          "points": 15,
+          "media": "media/18.jpg"
+        },
+        {
+          "prompt": "Spelconsoles (10/10)",
+          "answers": [
+            "Psp Go"
+          ],
+          "points": 15,
+          "media": "media/19.jpg"
+        },
+        {
+          "prompt": "Bekende commerciële slogans (1/10)",
+          "answers": [
+            "Dash"
+          ],
+          "points": 15,
+          "media": "media/20.jpg"
+        },
+        {
+          "prompt": "Bekende commerciële slogans (2/10)",
+          "answers": [
+            "Jupiler"
+          ],
+          "points": 15,
+          "media": "media/21.jpg"
+        },
+        {
+          "prompt": "Bekende commerciële slogans (3/10)",
+          "answers": [
+            "Electrabel"
+          ],
+          "points": 15,
+          "media": "media/22.jpg"
+        },
+        {
+          "prompt": "Bekende commerciële slogans (4/10)",
+          "answers": [
+            "Vanden Borre"
+          ],
+          "points": 15,
+          "media": "media/23.jpg"
+        },
+        {
+          "prompt": "Bekende commerciële slogans (5/10)",
+          "answers": [
+            "De Standaard"
+          ],
+          "points": 15,
+          "media": "media/24.jpg"
+        },
+        {
+          "prompt": "Bekende commerciële slogans (6/10)",
+          "answers": [
+            "Base"
+          ],
+          "points": 15,
+          "media": "media/25.jpg"
+        },
+        {
+          "prompt": "Bekende commerciële slogans (7/10)",
+          "answers": [
+            "Bank van de post"
+          ],
+          "points": 15,
+          "media": "media/26.jpg"
+        },
+        {
+          "prompt": "Bekende commerciële slogans (8/10)",
+          "answers": [
+            "Opel"
+          ],
+          "points": 15,
+          "media": "media/27.jpg"
+        },
+        {
+          "prompt": "Bekende commerciële slogans (9/10)",
+          "answers": [
+            "Centerparcs"
+          ],
+          "points": 15,
+          "media": "media/28.jpg"
+        },
+        {
+          "prompt": "Bekende commerciële slogans (10/10)",
+          "answers": [
+            "Joe Fm"
+          ],
+          "points": 15,
+          "media": "media/29.jpg"
+        },
+        {
+          "prompt": "Presidenten VSA (1/10)",
+          "answers": [
+            "George Bush"
+          ],
+          "points": 15,
+          "media": "media/30.jpg"
+        },
+        {
+          "prompt": "Presidenten VSA (2/10)",
+          "answers": [
+            "Ronald Reagan"
+          ],
+          "points": 15,
+          "media": "media/31.jpg"
+        },
+        {
+          "prompt": "Presidenten VSA (3/10)",
+          "answers": [
+            "Abraham Lincoln"
+          ],
+          "points": 15,
+          "media": "media/32.jpg"
+        },
+        {
+          "prompt": "Presidenten VSA (4/10)",
+          "answers": [
+            "Harry Truman"
+          ],
+          "points": 15,
+          "media": "media/33.jpg"
+        },
+        {
+          "prompt": "Presidenten VSA (5/10)",
+          "answers": [
+            "Richard Nixon"
+          ],
+          "points": 15,
+          "media": "media/34.jpg"
+        },
+        {
+          "prompt": "Presidenten VSA (6/10)",
+          "answers": [
+            "Barack Obama"
+          ],
+          "points": 15,
+          "media": "media/35.jpg"
+        },
+        {
+          "prompt": "Presidenten VSA (7/10)",
+          "answers": [
+            "John Kennedy"
+          ],
+          "points": 15,
+          "media": "media/36.jpg"
+        },
+        {
+          "prompt": "Presidenten VSA (8/10)",
+          "answers": [
+            "George Washington"
+          ],
+          "points": 15,
+          "media": "media/37.jpg"
+        },
+        {
+          "prompt": "Presidenten VSA (9/10)",
+          "answers": [
+            "Bill Clinton"
+          ],
+          "points": 15,
+          "media": "media/38.jpg"
+        },
+        {
+          "prompt": "Presidenten VSA (10/10)",
+          "answers": [
+            "George Bush"
+          ],
+          "points": 15,
+          "media": "media/39.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Collectief geheugen",
+      "questions": [
+        {
+          "prompt": "Welke vijf kernwoorden zoeken we bij dit fragment?",
+          "answers": [
+            "Al Gore",
+            "An Inconvenient Truth",
+            "Nobelprijs Vrede",
+            "2006",
+            "Klimaatopwarming"
+          ],
+          "points": 10,
+          "media": "media/ch1.mp4"
+        },
+        {
+          "prompt": "Welke vijf kernwoorden zoeken we bij dit fragment?",
+          "answers": [
+            "Geert Wilders",
+            "Fitna",
+            "Partij voor de Vrijheid",
+            "2008",
+            "Anti-Koran"
+          ],
+          "points": 10,
+          "media": "media/ch2.mp4"
+        },
+        {
+          "prompt": "Welke vijf kernwoorden zoeken we bij dit fragment?",
+          "answers": [
+            "Steve Jobs",
+            "Apple",
+            "Ipad",
+            "Touchscreen",
+            "Boeken"
+          ],
+          "points": 10,
+          "media": "media/ch3.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Finale",
+      "questions": [
+        {
+          "prompt": "Geef de naam van de hoogste berg in elk continent.",
+          "answers": [
+            "Mount Everest",
+            "Mount McKinley",
+            "Aconcagua",
+            "Kilimanjaro",
+            "Elbroes"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "We zoeken programma's gepresenteerd door Bruno Wyndaele",
+          "answers": [
+            "Beste Vrienden",
+            "Eeuwige Roem",
+            "De Premiejagers",
+            "De Slimste Mens",
+            "De Laatste Show"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over Frank de Winne?",
+          "answers": [
+            "Belg",
+            "astronaut",
+            "ISS",
+            "burggraaf",
+            "Lena Clarke"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over Studio 100?",
+          "answers": [
+            "Hans Bourlon",
+            "Gert Verhulst",
+            "Plopsaland",
+            "Samson en Gert",
+            "kinderen"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Beste Belgische sportmomenten volgens Sporza (voor 2006)?",
+          "answers": [
+            "Boonen WK",
+            "Goud Hellebaut",
+            "EK atletiek 2006",
+            "Stefan Everts x10",
+            "Devolder De Ronde"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over Jack the Ripper?",
+          "answers": [
+            "seriemoordenaar",
+            "19de Eeuw",
+            "prosituees",
+            "nooit ontmaskerd",
+            "Londen"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Geef de 5 grootste Belgen",
+          "answers": [
+            "Pater Damiaan",
+            "Paul Janssen",
+            "Eddy Merckx",
+            "Ambiorix",
+            "Adolf Daens"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over Dick Norman?",
+          "answers": [
+            "Big Dick",
+            "Belg",
+            "tennisser",
+            "dubbelspel",
+            "lang"
+          ],
+          "points": 20
+        }
+      ]
+    }
+  ]
+}

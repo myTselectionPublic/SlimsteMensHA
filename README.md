@@ -28,15 +28,34 @@ The demo is copied to `/config/slimste_mens/games/quizavond` when the games fold
 
 - **Titelscherm** shows the opening image and pauses the clock. Use **Toon vraag** to continue.
 - Click **Nieuw spel**, choose a set, and enter comma-separated names. **Start spel** clears the previous session. Selecting a name highlights the player on TV.
-- **Toon vraag** puts the prompt, clues or media on TV. Use **Start klok** once the player can answer. Only the active player spends time. The clock stops when all answers are revealed.
+- **Toon vraag** puts the prompt, clues or media on TV and immediately starts the active player's countdown in timed games. Selecting another player while the question is open transfers the countdown immediately. Use **Pauze** and **Start klok** to pause and resume. The clock stops when all answers are revealed. In points mode, start the shared timer manually.
 - Pick **+10 s · Bram** or the corresponding player button to reveal and score an answer. **Toon** reveals it for free. **Herstel** hides it and reverses the original award, even after a player switch. **Score aanpassen** adds or subtracts a custom amount.
-- **Pas** pauses the clock and gives the next turn to the eligible player with the least time left. Each player gets one chance per question unless the host manually selects a new player. At zero seconds a player cannot earn more time until a host correction.
+- **Pas** immediately starts the clock for the eligible player with the least time left. Each player gets one chance per question unless the host manually selects a new player. At zero seconds a player cannot earn more time until a host correction.
 - **Toon tussenstand** hides the question and pauses the clock. **Volgende** and **Vorige** put the scores on TV while you preview a question. Players keep their time and revealed answers between questions.
 - On the last question, **Eindstand** shows the winner or tied players. Home Assistant stores the session in its own storage. A restart restores it when the set folder and the contents of `game.json` still match. A running timer continues through a restart.
 
+### Round rules for Quiz 1–7
+
+These sets start at 60 seconds per player. Existing installations keep their own `start_seconds` setting. The game recognizes the following round names in timed sets, including sets that skip 3-6-9. The rules follow the [Dutch description of the rounds](https://nl.wikipedia.org/wiki/De_slimste_mens#Spelronden).
+
+| Round | Scoring and turns |
+|---|---|
+| 3-6-9 | Select the newcomer first. No countdown. **Goed** retains the turn. Only questions 3, 6, 9, 12 and 15 earn 10 seconds. Choose **Fout** then **Volgende** to rotate in seating order. Skipping an unmarked question keeps the player. |
+| Open deur | 20 seconds per correct answer. The countdown starts when the question appears. |
+| Puzzel | 30 seconds per correct connection. |
+| Galerij | Each set of ten pictures stays with one player. **Pas** skips a picture without revealing its answer. A correct answer earns 15 seconds. Both actions immediately show the next picture while the clock runs. After picture ten, the next eligible player answers any remaining items from memory in any order. **Pas** now hands over to the next player. Neither screen shows pictures during recall. |
+| Collectief geheugen | Each clip offers 10, 20, 30, 40 and 50 seconds in order of correct answers, across all players. Free reveals consume no bonus. |
+| Finale | The two lowest positive scores enter the daily duel. Each question starts with the lower score. A correct answer takes up to 20 seconds from the opponent. At zero, use **Eindstand** to show the duel winner. |
+
+From Open deur through Collectief geheugen, the player with the least positive time starts each round. The host selects subsequent starters and controls media playback and thinking limits. Ties default to seating order. Resolve a tie for entry with a host score correction before entering Finale. With more than three players the same two lowest scores enter the duel. A solo player can finish before Finale. Other round names use the configured reward. Points mode keeps its manual timer.
+
 ## Show the game on TV
 
-Set up the [Google Cast integration](https://www.home-assistant.io/integrations/cast/) and a working HTTPS URL reachable by the receiver. In **Cast naar TV**, select a Cast-capable TV or Chromecast. The list includes other media players, which cannot run this action. The button invokes the following Home Assistant action.
+Set up the [Google Cast integration](https://www.home-assistant.io/integrations/cast/) and an HTTPS URL reachable by the receiver. **Cast naar TV** lists available Google Cast `media_player` entities once per Home Assistant device, skipping hidden and audio-only players. The entity ID distinguishes TVs with identical names.
+
+Quizmaster checks the dashboard configuration before casting. It then waits up to 30 seconds for a newly connected Cast receiver to render the game. A timeout means rendering could not be confirmed. Stop any previous Cast session before retrying. Only one check runs at a time. If another Cast receiver opens the quiz during that window, it can also confirm the check.
+
+To test the underlying Home Assistant action separately, run the following in Developer Tools.
 
 ```yaml
 action: cast.show_lovelace_view
@@ -85,7 +104,16 @@ Duplicate [quizavond](slimste_mens/games/quizavond) under `/config/slimste_mens/
 | `points` | Seconds or points awarded per answer, 1–999, default 10 |
 | `clues` | Optional list of 1–12 clue tiles, up to 36 characters each. Use this in place of media |
 | `groups` | Optional list with one answer number per clue, starting at 1. Matching tiles change color when that answer is revealed. See question 6 of the sample set |
-| `media` | Optional relative path to one PNG, JPG, JPEG, WebP, GIF, MP4 or WebM file |
+| `media` | Optional relative path to a local image or video, e.g. `media/clip.avi` |
+
+Extensions are case-insensitive. Match the filename exactly, including capitalization.
+
+- **Images** — JPG, JPEG, PNG, WebP, GIF, BMP, AVIF and APNG.
+- **Videos** — MP4, M4V, WebM, FLV, AVI, MOV, MKV, WMV, MPG, MPEG, 3GP, TS and M2TS.
+
+The host browser and TV each try the original file first. If the device supports the container and codecs, no conversion or FFmpeg installation is needed. If the player reports an unsupported source or decoding failure, it retries once with a converted MP4. An autoplay restriction alone does not trigger conversion.
+
+For this optional fallback, Home Assistant needs `ffmpeg` on its PATH with libx264 and AAC encoding support. The first conversion can take time, so test on the TV before starting a timed round. The original stays untouched. Converted clips are reused from `/config/slimste_mens/video_cache/` until the source size or modification time changes. You can clear the cache between games to reclaim space. If conversion fails, check the Home Assistant log or supply an H.264 MP4 with AAC audio.
 
 Use forward slashes and simple filenames with letters, digits, spaces, dots, underscores or hyphens. Keep sets outside `www`. The server sends only revealed answers to player subscriptions and provides temporary signed links for media. Anyone with administrator rights can open the host interface.
 

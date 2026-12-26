@@ -2,6 +2,22 @@
 const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, c =>
   ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"})[c]);
 const pad = n => String(n).padStart(2, "0");
+// The Cast receiver runs on another origin. Resolve assets against the HA module.
+const assetUrl = path => new URL(path, import.meta.url).href;
+
+function castPlayers(ha) {
+  const devices = new Map();
+  for (const {entity_id:id, state, attributes} of Object.values(ha.states)) {
+    const entry = ha.entities?.[id];
+    if (!id.startsWith("media_player.") || entry?.platform !== "cast" ||
+        entry.hidden || entry.hidden_by || ["speaker", "receiver"].includes(attributes.device_class) ||
+        state === "unavailable" || state === "unknown") continue;
+    const name = attributes.friendly_name || id;
+    const key = entry.device_id || id;
+    if (!devices.has(key)) devices.set(key, {id, name});
+  }
+  return [...devices.values()].sort((a,b) => a.name.localeCompare(b.name, "nl"));
+}
 const mark = `<div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true">
   <g stroke="currentColor" fill="none" stroke-width="4">
     <circle cx="23" cy="27" r="17"/><path d="M17 4h12M23 4v6M36 15l5-5"/>
@@ -72,6 +88,22 @@ class QuizCard extends HTMLElement {
       this.received = Date.now();
       this.render();
       this.tick();
+      if (data.cast_check && !this.hostMode &&
+          (location.hostname === "cast.home-assistant.io" || /CrKey/.test(navigator.userAgent))) {
+        requestAnimationFrame(() => {
+          if (this.connection !== connection || !this.shadowRoot.querySelector("main")?.offsetHeight) return;
+          const splash = this.shadowRoot.querySelector(".splash");
+          const confirm = () => connection.sendMessagePromise({
+            type:"slimste_mens/cast_ready", token:data.cast_check
+          }).catch(() => {});
+          if (splash.hidden || splash.naturalWidth) confirm();
+          else {
+            splash.addEventListener("load", confirm, {once:true});
+            // The text title and scores remain playable when the artwork fails.
+            splash.addEventListener("error", confirm, {once:true});
+          }
+        });
+      }
     }, {type: "slimste_mens/subscribe", host: this.hostMode === true});
     this.subscription.catch(error => {
       if (this.connection === connection) {
@@ -85,6 +117,13 @@ class QuizCard extends HTMLElement {
     if (d?.remaining == null) return;
     const left = Math.max(0, d.remaining - (d.running ? (Date.now() - this.received) / 1000 : 0));
     const seconds = Math.ceil(left);
+    if (d.finalists && !seconds && !d.finished && d.screen === "question") {
+      // The countdown runs locally between server updates.
+      this.data = {...d, remaining:0, running:false, finished:true, next_player:null};
+      this.render();
+      this.tick();
+      return;
+    }
     const clock = this.shadowRoot.querySelector("time");
     if (clock) {
       clock.textContent = d.timed ? seconds : seconds >= 60 ? `${Math.floor(seconds / 60)}:${pad(seconds % 60)}` : pad(seconds);
@@ -99,7 +138,7 @@ class QuizCard extends HTMLElement {
       if (current && d.screen === "question") current.textContent = seconds;
       if (toggle && !seconds) toggle.disabled = true;
       for (const award of this.shadowRoot.querySelectorAll('[data-action="award"]')) {
-        award.disabled = !seconds || d.screen !== "question";
+        award.disabled = d.finished || d.gallery_done || !seconds || d.screen !== "question";
       }
     }
   }
@@ -122,18 +161,35 @@ class QuizCard extends HTMLElement {
     } else {
       asset.alt = "Beeld bij de vraag";
     }
-    asset.onerror = () => { slot.textContent = "Kan de media niet laden"; };
-    asset.src = this.ha.hassUrl(d.media);
-    slot.append(asset);
-    if (video && !this.hostMode) {
-      // Some TV browsers allow audio only after local interaction.
+    const play = () => {
+      if (!video || this.hostMode) return;
+      const source = asset.src;
       asset.play().catch(() => {
-        if (!asset.isConnected) return;
+        if (!asset.isConnected || asset.src !== source || asset.error) return;
         asset.muted = true;
-        asset.play().catch(() => { asset.controls = true; });
+        asset.play().catch(() => {
+          if (asset.src === source && !asset.error) asset.controls = true;
+        });
       });
-      asset.onclick = () => { asset.muted = !asset.muted; };
-    }
+    };
+    let fallback = false;
+    asset.onerror = () => {
+      if (!asset.isConnected) return;
+      // Only decoding and unsupported-source errors justify conversion.
+      if (video && !fallback && d.media_fallback && [3, 4].includes(asset.error?.code)) {
+        fallback = true;
+        asset.src = assetUrl(d.media_fallback);
+        play();
+        return;
+      }
+      slot.textContent = fallback
+        ? "Video niet afspeelbaar. Controleer FFmpeg in Home Assistant of gebruik een H.264-MP4."
+        : "Kan de media niet laden";
+    };
+    if (video && !this.hostMode) asset.onclick = () => { asset.muted = !asset.muted; };
+    asset.src = assetUrl(d.media);
+    slot.append(asset);
+    play();
   }
 }
 
@@ -164,6 +220,7 @@ const stageCSS = `
   h1{margin:.32em 0 .62em;font-size:2.33em;letter-spacing:-.02em;line-height:1.1;
     overflow-wrap:anywhere;text-wrap:balance;font-weight:800}
   .answers{display:grid;gap:1.05em}
+  .memory .answers{grid-template-columns:repeat(2,minmax(0,1fr));font-size:.77em}
   .answers div{gap:1.2em;min-width:0}
   .answers b,.seat b{display:grid;place-items:center;min-width:2.45em;height:1.53em;padding:0 .32em;
     font-size:1.52em;border-radius:50%;box-shadow:inset 0 .05em .12em #0009,0 .14em .18em #3d000e77;
@@ -249,7 +306,9 @@ class TV extends QuizCard {
         <footer><div class="players"></div><div class="track"></div></footer>
         <img hidden class="splash" alt="De slimste mens ter wereld">
         <button class="exit" aria-label="Sluit scherm">×</button></main>`;
-      root.querySelector(".splash").src = this.ha.hassUrl("/slimste_mens/title.png");
+      const splash = root.querySelector(".splash");
+      splash.onerror = () => { splash.hidden = true; };
+      splash.src = assetUrl("/slimste_mens/title.png");
       root.querySelector(".exit").onclick = () => {
         if (document.fullscreenElement) document.exitFullscreen();
         else if (history.length > 1) history.back();
@@ -258,30 +317,35 @@ class TV extends QuizCard {
       root.querySelector("main").ondblclick = () => {
         if (!document.fullscreenElement) this.requestFullscreen?.().catch(() => {});
       };
-      this.resize = new ResizeObserver(() => this.fit());
-      this.resize.observe(root.querySelector("section"));
+      if (window.ResizeObserver) {
+        this.resize = new ResizeObserver(() => this.fit());
+        this.resize.observe(root.querySelector("section"));
+      }
     }
     const d = this.data;
     const live = d.screen === "question";
     const final = d.screen === "final";
-    const best = Math.max(...(d.scores || []));
-    const winners = d.names?.filter((_, i) => d.scores[i] === best) || [];
-    const banner = live ? d.category : final ? (winners.length > 1 ? "Gelijkspel" : "Winnaar") : "Tussenstand";
+    const contenders = d.finalists || (d.scores || []).map((_, i) => i);
+    const best = Math.max(...contenders.map(i => d.scores[i]));
+    const winners = d.names?.filter((_, i) => contenders.includes(i) && d.scores[i] === best) || [];
+    const banner = d.screen === "title" ? "Titelscherm"
+      : live ? d.category : final ? (winners.length > 1 ? "Gelijkspel" : d.finalists ? "Winnaar dagfinale" : "Winnaar") : "Tussenstand";
     const title = live ? d.prompt : final ? winners.join(" & ") : d.title || "Wachten op de quizmaster";
-    root.querySelector(".splash").hidden = d.screen !== "title";
-    root.querySelector("main").className = !live ? "standings" : d.clues?.length ? "board" : "";
+    const splash = root.querySelector(".splash");
+    splash.hidden = d.screen !== "title" || (splash.complete && !splash.naturalWidth);
+    root.querySelector("main").className = !live ? "standings" : d.memory ? "memory" : d.clues?.length ? "board" : "";
     root.querySelector(".status").textContent = d.total ? `Ronde ${d.round}  ·  Vraag ${d.index+1} / ${d.total}` : "";
     this.updateMedia(root.querySelector(".asset"));
     root.querySelector(".turn").textContent = d.names?.[d.active] || "";
     root.querySelector("article").innerHTML = `<div class="heading">${escapeHTML(banner)}</div>
       <h1>${escapeHTML(title)}</h1>${live ? `${clues(d)}
       <div class="answers">${d.answers.map(a => a.owner != null && a.text
-        ? `<div><b class="group-${a.owner < 0 ? "free" : d.clues?.length ? d.answers.indexOf(a) : "plain"}">${a.owner < 0 ? "–" : d.points}</b><span>${escapeHTML(a.text)}</span></div>`
+        ? `<div><b class="group-${a.owner < 0 ? "free" : d.clues?.length ? d.answers.indexOf(a) : "plain"}">${a.owner < 0 ? "–" : Math.ceil(a.change ?? d.points)}</b><span>${escapeHTML(a.text)}</span></div>`
         : `<div class="unknown"><b></b><span></span></div>`).join("")}</div>` : ""}`;
     const footer = root.querySelector("footer");
     footer.className = d.names?.length > 3 ? "many" : "";
     root.querySelector(".players").innerHTML = (d.names || []).map((name,i) => `
-      <div class="seat ${(final ? d.scores[i] === best : i === d.active) ? "active" : ""}">
+      <div class="seat ${(final ? contenders.includes(i) && d.scores[i] === best : i === d.active) ? "active" : ""}">
       <strong>${escapeHTML(name)}</strong><b class="${d.timed ? "seconds" : ""}">${d.scores[i]}</b></div>`).join("");
     const track = root.querySelector(".track");
     track.innerHTML = progress(d);
@@ -378,6 +442,7 @@ class Host extends QuizCard {
         <header>${mark}<nav><a target="_blank" rel="noopener" href="/slimste-mens-tv/spel">Open TV ↗</a>
         ${button("screen","Titelscherm","title")}${button("cast", "Cast naar TV")}${button("setup", "Nieuw spel", "", "primary")}</nav></header>
         <div role="alert" class="error" hidden></div>
+        <div id="cast-status" role="status" hidden></div>
         <div id="issues" class="error" hidden></div>
         <div class="layout"><section><div id="question"></div><div class="asset"></div>
         <div id="answers"></div></section><aside></aside></div>
@@ -404,33 +469,42 @@ class Host extends QuizCard {
       <div class="row"><span class="eyebrow">${escapeHTML(d.category)} · ${pad(d.index+1)} / ${pad(d.total)}</span>
       <span class="badge ${live ? "on" : ""}">${live ? "● Op TV" : final ? "Eindstand op TV" : d.screen === "title" ? "Titelscherm op TV" : "Voorbeeld"}</span></div>
       <h1>${escapeHTML(d.prompt)}</h1>${clues(d)}`;
-    const reward = "+" + d.points + (d.timed ? " s" : "");
+    const opponent = d.finalists?.find(i => i !== d.active);
+    const reward = d.finalists || (d.untimed && !d.points) ? "Goed" : "+" + d.points + (d.timed ? " s" : "");
+    const note = d.untimed ? (d.points ? "Bonusvraag +10 s" : "Geen bonus")
+      : d.finalists ? (d.finished ? "Finale afgelopen" : "−20 s voor " + d.names[opponent])
+      : "Volgend antwoord " + reward;
     root.querySelector("#answers").innerHTML = `
-      <div class="row"><h2>Antwoorden</h2><span class="note">${reward} per antwoord</span></div>
+      <div class="row"><h2>Antwoorden</h2><span class="note">${escapeHTML(note)}</span></div>
       ${d.answers.map((a,i) => {
         const shown = a.owner !== null;
         const who = a.owner >= 0 ? escapeHTML(d.names[a.owner]) : "Onthuld";
         return `<div class="answer ${shown ? "done" : ""}"><div><strong>${escapeHTML(a.text)}</strong>
           ${shown ? `<small>${who}</small>` : ""}</div>
           ${shown ? button("reveal", "Herstel", i, "", !live)
-          : button("reveal", "Toon", i, "", !live) +
+          : button("reveal", d.untimed ? "Fout" : "Toon", i, "", !live) +
             button("award", reward + " · " + d.names[d.active], i, "gold", !live)}</div>`;
       }).join("")}
-      <div class="transport">${button("move","← Vorige",d.index-1,"",!d.index)}
+      <div class="transport">${button("move","← Vorige",(d.gallery_start ?? d.index)-1,"",!(d.gallery_start ?? d.index))}
       ${button("screen",live ? "Toon tussenstand" : "Toon vraag",live ? "scores" : "question","primary")}
-      ${d.index+1 < d.total ? button("move","Volgende →",d.index+1)
+      ${d.gallery && !d.memory ? "" : d.index+1 < d.total && !d.finished ? button("move","Volgende →",d.index+1)
         : button("screen","Eindstand","final","",final)}</div>
-      <small>${escapeHTML(d.title)} · Ronde ${d.round} · ${live ? "Toon onthult zonder beloning." : "Alleen de quizmaster ziet deze vraag."}</small>`;
+      <small>${escapeHTML(d.title)} · Ronde ${d.round} · ${live ? (d.untimed ? "Bij fout wisselt de speler na Volgende." : "Toon onthult zonder beloning.") : "Alleen de quizmaster ziet deze vraag."}</small>`;
     root.querySelector("aside").innerHTML = `<section>
       <div class="row"><h2>Spelers</h2>${button("score","Score aanpassen")}</div>
-      <small>Klik op een naam om de speler te kiezen.</small>
+      <small>${d.finalists?.length === 2 && d.names.length === 3
+        ? "Slimste van de dag: " + escapeHTML(d.names.find((_, i) => !d.finalists.includes(i)))
+        : d.gallery_done ? "Galerij afgelopen." : d.memory ? "Vul de ontbrekende antwoorden aan uit het geheugen."
+        : d.gallery ? "Goed of pas gaat naar het volgende beeld." : "Klik op een naam om de speler te kiezen."}</small>
       ${d.names.map((name,i) => `<div class="player ${i === d.active ? "active" : ""}">
-        ${button("active",name,i)}<b class="${d.timed ? "seconds" : ""}">${d.scores[i]}</b>
+        ${button("active",name,i,"",d.gallery_locked || (d.finalists && !d.finalists.includes(i)))}<b class="${d.timed ? "seconds" : ""}">${d.scores[i]}</b>
         ${button("minus","−1",i)}${button("plus","+1",i)}</div>`).join("")}</section>
       <section><div class="eyebrow">Speeltijd${d.timed ? " · " + escapeHTML(d.names[d.active]) : ""}</div><div class="row"><time></time>
         <div class="row">${d.timed ? "" : button("reset_clock","Reset","","",!live)}
-        ${button("clock","Start klok","","gold",!live)}</div></div>
-        ${d.timed && d.next_player != null ? button("pass","Pas → " + d.names[d.next_player],"","",!live) : ""}
+        ${d.untimed ? "Geen aftelling" : button("clock","Start klok","","gold",!live || d.finished || d.gallery_done || (d.timed && d.answers.every(a => a.owner != null)))}</div></div>
+        ${d.gallery && !d.memory ? button("pass",d.index < d.gallery_start+9 ? "Pas → volgend beeld" : "Pas → einde reeks","","",!live)
+          : d.gallery && !d.gallery_done && d.next_player == null ? button("pass","Pas → einde galerij","","",!live)
+          : d.timed && !d.gallery_done && d.next_player != null ? button("pass","Pas → " + d.names[d.next_player],"","",!live) : ""}
         ${d.kind === "video" ? button("replay","Herhaal video op TV","","",!live) : ""}
       </section>`;
   }
@@ -457,19 +531,24 @@ class Host extends QuizCard {
           ${button("reload","Spelsets opnieuw inlezen")}
           <p><label>Spelers of teams (1–6, gescheiden door komma’s)
           <input required name="names" value="${escapeHTML(d.names?.join(", "))}"></label></p>
-          <small>Een nieuw spel zet alle scores op nul.</small>`, "start", "Start spel");
+          <small>Een nieuw spel zet alle scores terug op de beginstand.</small>`, "start", "Start spel");
         break;
       case "score":
         this.showDialog("Score aanpassen", `<label>Speler<select name="player">${d.names.map((name,i) =>
           `<option value="${i}" ${i === d.active ? "selected" : ""}>${escapeHTML(name)}</option>`).join("")}
           </select></label><label>${d.timed ? "Seconden" : "Punten"} erbij of eraf<input required type="number" min="-999" max="999"
-          name="value" value="${d.points}"></label>`, "adjust", "Pas toe");
+          name="value" value="${Math.abs(d.points) || 1}"></label>`, "adjust", "Pas toe");
         break;
       case "cast": {
-        const players = Object.values(this.ha.states).filter(s => s.entity_id.startsWith("media_player."));
+        const players = castPlayers(this.ha);
+        if (!players.length) {
+          this.showDialog("Cast naar TV", "<p>Geen beschikbare Google Cast-schermen gevonden. Controleer de Google Cast-integratie.</p>", "cast", "Cast naar TV");
+          this.shadowRoot.querySelector("dialog button[type=submit]").disabled = true;
+          break;
+        }
         this.showDialog("Cast naar TV", `<label>Kies een Google Cast-apparaat<select required name="entity">
-          ${players.map(s => `<option value="${escapeHTML(s.entity_id)}">${escapeHTML(s.attributes.friendly_name || s.entity_id)}</option>`).join("")}
-          </select></label><small>Alle mediaspelers staan in deze lijst. Cast vereist een bereikbaar HTTPS-adres.</small>`,
+          ${players.map(({id,name}) => `<option value="${escapeHTML(id)}">${escapeHTML(name === id ? id : name + " · " + id)}</option>`).join("")}
+          </select></label><small>Na het starten controleren we of de TV het spel kan openen.</small>`,
           "cast", "Cast naar TV");
         break;
       }
@@ -486,7 +565,35 @@ class Host extends QuizCard {
       pack:form.get("pack"), names:form.get("names").split(",").map(n => n.trim()).filter(Boolean)
     });
     if (action === "adjust") this.send(action, {player:Number(form.get("player")), value:Number(form.get("value"))});
-    if (action === "cast") this.send(action, {entity_id:form.get("entity"), dashboard_path:"slimste-mens-tv", view_path:"spel"});
+    if (action === "cast" && form.get("entity")) this.cast(form.get("entity"));
+  }
+
+  async cast(entity_id) {
+    const status = this.shadowRoot.querySelector("#cast-status");
+    const button = this.shadowRoot.querySelector('[data-action="cast"]');
+    this.shadowRoot.querySelector("dialog").close();
+    button.disabled = true;
+    status.hidden = false;
+    status.className = "";
+    status.textContent = "Wachten op bevestiging van " + entity_id + "…";
+    try {
+      if (!castPlayers(this.ha).some(p => p.id === entity_id))
+        throw new Error("Dit scherm is niet meer beschikbaar. Open de lijst opnieuw.");
+      const path = "slimste-mens-tv";
+      if (this.ha.panels?.[path]?.require_admin)
+        throw new Error("Het TV-dashboard vereist beheerdersrechten. Geef ook gewone gebruikers toegang voor Cast.");
+      const config = await this.ha.callWS({type:"lovelace/config", url_path:path});
+      const view = config.views?.find(v => v.path === "spel");
+      if (!view || view.panel || view.type === "panel")
+        throw new Error("Controleer het TV-dashboard. Cast vereist de weergave ‘spel’ zonder paneelmodus.");
+      await this.ha.connection.sendMessagePromise({type:"slimste_mens/cast", entity_id});
+      status.textContent = "De TV heeft het spelscherm geladen.";
+    } catch (e) {
+      status.className = "error";
+      status.textContent = e.message || "Cast mislukt. Controleer de Google Cast-integratie.";
+    } finally {
+      button.disabled = false;
+    }
   }
 
   async send(action, args) {
@@ -496,8 +603,7 @@ class Host extends QuizCard {
     const error = (dialog.open ? dialog : this.shadowRoot).querySelector('[role="alert"]');
     error.hidden = true;
     try {
-      if (action === "cast") await this.ha.callService("cast","show_lovelace_view",args);
-      else await this.ha.connection.sendMessagePromise({
+      await this.ha.connection.sendMessagePromise({
         type:"slimste_mens/control", action, args, revision:this.data.revision
       });
       if (dialog.open) dialog.close();

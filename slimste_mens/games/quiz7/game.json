@@ -1,0 +1,899 @@
+{
+  "title": "Quiz 7 - Rinus (Varia)",
+  "start_seconds": 60,
+  "rounds": [
+    {
+      "name": "3-6-9",
+      "questions": [
+        {
+          "prompt": "Hoe noemen we een sportwedstrijd tussen twee ploegen uit dezelfde plaats of streek?",
+          "answers": [
+            "derby"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Gene Thomas is getrouwd met één van de meisjes van K3. Wie van de drie?",
+          "answers": [
+            "Kristel Verbeke, ook wel de zwarte genoemd."
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Volgens sommigen is het enige recht dat vrouwen hebben het aanrecht, maar sinds wanneer hebben ze stemrecht?",
+          "answers": [
+            "1948"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Vanaf welke leeftijd krijg je je vals gebit helemaal terugbetaald?",
+          "answers": [
+            "50"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Wat is de laatste medeklinker onderaan rechts op een azerty klavier?",
+          "answers": [
+            "N. Staat tussen de B en de komma."
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Wie schreef volgende openingszin: “Omdat mijn vrouw de smerigste teef en de goorste hoer van heel België was, heb ik een redelijk moeilijke scheiding achter de rug.”?",
+          "answers": [
+            "Herman Brusselmans. Titel van het boek is “de Droogte”"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoe noemt men iemand die een kunst maakt van het winden laten?",
+          "answers": [
+            "petomaan"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoeveel punten levert het potten van een roze bal op bij snooker?",
+          "answers": [
+            "6"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoe luidt de Friese benaming voor het slootspringen met een polsstok?",
+          "answers": [
+            "fierljeppen"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoe noemt men een inwoner van Ninove?",
+          "answers": [
+            "Ninovieter"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Er zijn zo van die beesten. Welk insect kan nog negen dagen voortleven, nadat zijn kop eraf is?",
+          "answers": [
+            "Een kakkerlak. Daarna sterft hij van de honger."
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Showbizz beest Sergio heeft een kwaaltje. Het is, volgens hemzelf, het gevolg van teveel drinken en ongeveer “zo groot als een tros druiven”. Waarover heeft hij het?",
+          "answers": [
+            "aambeien"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoe heet de officiële munt in Finland?",
+          "answers": [
+            "Euro"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welke blonde tennisster zei ooit het volgende: ik ben zoals het menu in een chique restaurant: je kunt naar me kijken, maar je kunt me niet betalen.",
+          "answers": [
+            "Anna Kournikova"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welke voormalige wielrenner bekende na 24 jaar huwelijk dat hij “eerst een boon had voor een ander meisje omdat die grotere borsten had”?",
+          "answers": [
+            "Eddy Planckaert"
+          ],
+          "points": 10
+        }
+      ]
+    },
+    {
+      "name": "Open deur",
+      "questions": [
+        {
+          "prompt": "Wat weet je over Guantanamo Bay ?",
+          "answers": [
+            "Gevangenkamp",
+            "Martelingen",
+            "Cuba",
+            "Gitmo"
+          ],
+          "points": 10,
+          "media": "media/od1.mp4"
+        },
+        {
+          "prompt": "Wat weet je over Lien Van De Kelder?",
+          "answers": [
+            "Actrice",
+            "Zone Stad",
+            "Thuis",
+            "grote borsten"
+          ],
+          "points": 10,
+          "media": "media/od2.mp4"
+        },
+        {
+          "prompt": "Wat weet je over de KKK?",
+          "answers": [
+            "Ku Klux Klan",
+            "Racistisch",
+            "Brandend kruis",
+            "Verenigde Staten"
+          ],
+          "points": 10,
+          "media": "media/od3.mp4"
+        },
+        {
+          "prompt": "Wat weet je over de Vlaamse Primitieven?",
+          "answers": [
+            "Jan Van Eyck",
+            "Detail",
+            "15de eeuw",
+            "Hans Memling"
+          ],
+          "points": 10,
+          "media": "media/od4.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Puzzel",
+      "questions": [
+        {
+          "prompt": "Zoek drie verbanden van telkens vier woorden.",
+          "answers": [
+            "Delft",
+            "Afrodisiacum",
+            "Monopoly"
+          ],
+          "points": 30,
+          "clues": [
+            "Selder",
+            "Gevangenis",
+            "Stimuleren",
+            "Tegeltjes",
+            "Algemeen Fonds",
+            "Blauw",
+            "Spel",
+            "Nederland",
+            "Oesters",
+            "Stad",
+            "Seks",
+            "Start"
+          ],
+          "groups": [
+            2,
+            3,
+            2,
+            1,
+            3,
+            1,
+            3,
+            1,
+            2,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Zoek drie verbanden van telkens vier woorden.",
+          "answers": [
+            "Kofi Annan",
+            "Eddy Planckaert",
+            "Klinker"
+          ],
+          "points": 30,
+          "clues": [
+            "Kassei",
+            "A",
+            "Vrede",
+            "VN",
+            "E",
+            "Nobelprijs",
+            "Failliet",
+            "Groene Trui",
+            "Houthandel",
+            "O",
+            "VTM",
+            "Ghanees"
+          ],
+          "groups": [
+            3,
+            3,
+            1,
+            1,
+            3,
+            1,
+            2,
+            2,
+            2,
+            3,
+            2,
+            1
+          ]
+        },
+        {
+          "prompt": "Zoek drie verbanden van telkens vier woorden.",
+          "answers": [
+            "Buskruit",
+            "Kilt",
+            "Kabouter"
+          ],
+          "points": 30,
+          "clues": [
+            "Herenkledij",
+            "Knal",
+            "Chinezen",
+            "Geruit",
+            "Schotten",
+            "Lont",
+            "Rien Poortvliet",
+            "Poeder",
+            "Paddestoel",
+            "Naakt",
+            "Paulus",
+            "Lui"
+          ],
+          "groups": [
+            2,
+            1,
+            1,
+            2,
+            2,
+            1,
+            3,
+            1,
+            3,
+            2,
+            3,
+            3
+          ]
+        },
+        {
+          "prompt": "Zoek drie verbanden van telkens vier woorden.",
+          "answers": [
+            "Ajax",
+            "Dire Straits",
+            "Professor"
+          ],
+          "points": 30,
+          "clues": [
+            "Verstrooid",
+            "Toga",
+            "Zonne bloem",
+            "Was product",
+            "Sultans",
+            "Gitaar",
+            "Emeritus",
+            "Brits",
+            "Johan Cruijff",
+            "ArenA",
+            "Grieks",
+            "Popgroep"
+          ],
+          "groups": [
+            3,
+            3,
+            3,
+            1,
+            2,
+            2,
+            3,
+            2,
+            1,
+            1,
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Galerij",
+      "questions": [
+        {
+          "prompt": "aziatische groenten (1/10)",
+          "answers": [
+            "aubergine"
+          ],
+          "points": 15,
+          "media": "media/10.jpg"
+        },
+        {
+          "prompt": "aziatische groenten (2/10)",
+          "answers": [
+            "avocado"
+          ],
+          "points": 15,
+          "media": "media/11.jpg"
+        },
+        {
+          "prompt": "aziatische groenten (3/10)",
+          "answers": [
+            "Chinese kool"
+          ],
+          "points": 15,
+          "media": "media/12.jpg"
+        },
+        {
+          "prompt": "aziatische groenten (4/10)",
+          "answers": [
+            "paksoi"
+          ],
+          "points": 15,
+          "media": "media/13.jpg"
+        },
+        {
+          "prompt": "aziatische groenten (5/10)",
+          "answers": [
+            "pastinaak"
+          ],
+          "points": 15,
+          "media": "media/14.jpg"
+        },
+        {
+          "prompt": "aziatische groenten (6/10)",
+          "answers": [
+            "eekhoorntjesbrood"
+          ],
+          "points": 15,
+          "media": "media/15.jpg"
+        },
+        {
+          "prompt": "aziatische groenten (7/10)",
+          "answers": [
+            "knolselder"
+          ],
+          "points": 15,
+          "media": "media/16.jpg"
+        },
+        {
+          "prompt": "aziatische groenten (8/10)",
+          "answers": [
+            "venkel"
+          ],
+          "points": 15,
+          "media": "media/17.jpg"
+        },
+        {
+          "prompt": "aziatische groenten (9/10)",
+          "answers": [
+            "schorseneren"
+          ],
+          "points": 15,
+          "media": "media/18.jpg"
+        },
+        {
+          "prompt": "aziatische groenten (10/10)",
+          "answers": [
+            "savooiekool"
+          ],
+          "points": 15,
+          "media": "media/19.jpg"
+        },
+        {
+          "prompt": "pasta (1/10)",
+          "answers": [
+            "spaghetti"
+          ],
+          "points": 15,
+          "media": "media/20.jpg"
+        },
+        {
+          "prompt": "pasta (2/10)",
+          "answers": [
+            "lasagne"
+          ],
+          "points": 15,
+          "media": "media/21.jpg"
+        },
+        {
+          "prompt": "pasta (3/10)",
+          "answers": [
+            "penne"
+          ],
+          "points": 15,
+          "media": "media/22.jpg"
+        },
+        {
+          "prompt": "pasta (4/10)",
+          "answers": [
+            "cannelloni"
+          ],
+          "points": 15,
+          "media": "media/23.jpg"
+        },
+        {
+          "prompt": "pasta (5/10)",
+          "answers": [
+            "macaroni"
+          ],
+          "points": 15,
+          "media": "media/24.jpg"
+        },
+        {
+          "prompt": "pasta (6/10)",
+          "answers": [
+            "gnocchi"
+          ],
+          "points": 15,
+          "media": "media/25.jpg"
+        },
+        {
+          "prompt": "pasta (7/10)",
+          "answers": [
+            "tagliatelle"
+          ],
+          "points": 15,
+          "media": "media/26.jpg"
+        },
+        {
+          "prompt": "pasta (8/10)",
+          "answers": [
+            "tortelinni"
+          ],
+          "points": 15,
+          "media": "media/27.jpg"
+        },
+        {
+          "prompt": "pasta (9/10)",
+          "answers": [
+            "fusilli / spirell"
+          ],
+          "points": 15,
+          "media": "media/28.jpg"
+        },
+        {
+          "prompt": "pasta (10/10)",
+          "answers": [
+            "vermicelli"
+          ],
+          "points": 15,
+          "media": "media/29.jpg"
+        },
+        {
+          "prompt": "vissen (1/10)",
+          "answers": [
+            "zalm"
+          ],
+          "points": 15,
+          "media": "media/30.jpg"
+        },
+        {
+          "prompt": "vissen (2/10)",
+          "answers": [
+            "tonijn"
+          ],
+          "points": 15,
+          "media": "media/31.jpg"
+        },
+        {
+          "prompt": "vissen (3/10)",
+          "answers": [
+            "haring"
+          ],
+          "points": 15,
+          "media": "media/32.jpg"
+        },
+        {
+          "prompt": "vissen (4/10)",
+          "answers": [
+            "roodbaars"
+          ],
+          "points": 15,
+          "media": "media/33.jpg"
+        },
+        {
+          "prompt": "vissen (5/10)",
+          "answers": [
+            "forel"
+          ],
+          "points": 15,
+          "media": "media/34.jpg"
+        },
+        {
+          "prompt": "vissen (6/10)",
+          "answers": [
+            "langoustine"
+          ],
+          "points": 15,
+          "media": "media/35.jpg"
+        },
+        {
+          "prompt": "vissen (7/10)",
+          "answers": [
+            "paling"
+          ],
+          "points": 15,
+          "media": "media/36.jpg"
+        },
+        {
+          "prompt": "vissen (8/10)",
+          "answers": [
+            "zeeduivel"
+          ],
+          "points": 15,
+          "media": "media/37.jpg"
+        },
+        {
+          "prompt": "vissen (9/10)",
+          "answers": [
+            "zeebaars"
+          ],
+          "points": 15,
+          "media": "media/38.jpg"
+        },
+        {
+          "prompt": "vissen (10/10)",
+          "answers": [
+            "tarbot"
+          ],
+          "points": 15,
+          "media": "media/39.jpg"
+        },
+        {
+          "prompt": "exotisch fruit (1/10)",
+          "answers": [
+            "vijgen"
+          ],
+          "points": 15,
+          "media": "media/40.jpg"
+        },
+        {
+          "prompt": "exotisch fruit (2/10)",
+          "answers": [
+            "veenbessen"
+          ],
+          "points": 15,
+          "media": "media/41.jpg"
+        },
+        {
+          "prompt": "exotisch fruit (3/10)",
+          "answers": [
+            "necatrine"
+          ],
+          "points": 15,
+          "media": "media/42.jpg"
+        },
+        {
+          "prompt": "exotisch fruit (4/10)",
+          "answers": [
+            "dadels"
+          ],
+          "points": 15,
+          "media": "media/43.jpg"
+        },
+        {
+          "prompt": "exotisch fruit (5/10)",
+          "answers": [
+            "granaatappel"
+          ],
+          "points": 15,
+          "media": "media/44.jpg"
+        },
+        {
+          "prompt": "exotisch fruit (6/10)",
+          "answers": [
+            "papava"
+          ],
+          "points": 15,
+          "media": "media/45.jpg"
+        },
+        {
+          "prompt": "exotisch fruit (7/10)",
+          "answers": [
+            "lychee"
+          ],
+          "points": 15,
+          "media": "media/46.jpg"
+        },
+        {
+          "prompt": "exotisch fruit (8/10)",
+          "answers": [
+            "physalis / lampionplan"
+          ],
+          "points": 15,
+          "media": "media/47.jpg"
+        },
+        {
+          "prompt": "exotisch fruit (9/10)",
+          "answers": [
+            "sterfruit / carambola"
+          ],
+          "points": 15,
+          "media": "media/48.jpg"
+        },
+        {
+          "prompt": "exotisch fruit (10/10)",
+          "answers": [
+            "stekelbes / kruisbes"
+          ],
+          "points": 15,
+          "media": "media/49.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Collectief geheugen",
+      "questions": [
+        {
+          "prompt": "Welke vijf kernwoorden zoeken we bij dit fragment?",
+          "answers": [
+            "Marilyn Monroe",
+            "John F. Kennedy",
+            "Affaire",
+            "Laatste Optreden",
+            "New York"
+          ],
+          "points": 10,
+          "media": "media/ch1.mp4"
+        },
+        {
+          "prompt": "Welke vijf kernwoorden zoeken we bij dit fragment?",
+          "answers": [
+            "Lugano",
+            "1996",
+            "Mauro Zanetti",
+            "Michel Wuyts",
+            "Leeuw van Vlaanderen"
+          ],
+          "points": 10,
+          "media": "media/ch2.mp4"
+        },
+        {
+          "prompt": "Welke vijf kernwoorden zoeken we bij dit fragment?",
+          "answers": [
+            "Susan Boyle",
+            "Britain's Got Talent",
+            "Simon Cowell",
+            "Les Miserables",
+            "2de plaats"
+          ],
+          "points": 10,
+          "media": "media/ch3.mp4"
+        },
+        {
+          "prompt": "Welke vijf kernwoorden zoeken we bij dit fragment?",
+          "answers": [
+            "1963",
+            "John F. Kennedy",
+            "Koude Oorlog",
+            "Ich bin ein Berliner",
+            "Rudolph Wilde Platz"
+          ],
+          "points": 10,
+          "media": "media/ch4.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Finale",
+      "questions": [
+        {
+          "prompt": "Wat weet je over Willhelm Tell?",
+          "answers": [
+            "Zwitser",
+            "boogschutter",
+            "appel",
+            "zoon",
+            "Gessler"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over Jean Marie Pfaff?",
+          "answers": [
+            "Carmen",
+            "El sympatico",
+            "reclame",
+            "Bayern Munchen",
+            "Beveren"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je overe Marvin Gay?",
+          "answers": [
+            "zanger",
+            "Sexual Healing",
+            "Vader",
+            "Neergeschoten",
+            "Oostende"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over Marco Polo?",
+          "answers": [
+            "Venetie",
+            "koopman",
+            "ontdekkingsreiziger",
+            "China",
+            "13de eeuw"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wie of wat is Robbedoes?",
+          "answers": [
+            "Kwabbernoot",
+            "Marsupilami",
+            "Spip",
+            "stripheld",
+            "reporter"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over Ayrton Senna?",
+          "answers": [
+            "Braziliaan",
+            "F1",
+            "verongelukt",
+            "McLaren",
+            "wereldkampioen"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wie was Frank Sinatra?",
+          "answers": [
+            "My Way",
+            "New York",
+            "The Voice",
+            "Rat Pack",
+            "Nancy"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over Freud?",
+          "answers": [
+            "Psychoanalyse",
+            "Wenen",
+            "Dromen",
+            "Carl Gustav Jung",
+            "Oedipuscomplex"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over Plopsaland?",
+          "answers": [
+            "De Panne",
+            "Studio 100",
+            "pretpark",
+            "1 meter",
+            "Meli"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over Mozart?",
+          "answers": [
+            "Wolfgang Amadeus",
+            "Toverfluit",
+            "Salieri",
+            "Salzburg",
+            "wonderkind"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je nog over AGALEV?",
+          "answers": [
+            "Anders Gaan Leven",
+            "Luc Versteylen",
+            "ecologisch",
+            "Mieke Vogels",
+            "dioxinecrisis"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet over je de legende van Koning Arthur?",
+          "answers": [
+            "Merlijn",
+            "Ronde Tafel",
+            "Camelot",
+            "Lancelot",
+            "Excalibur"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over John McEnroe?",
+          "answers": [
+            "tennisser",
+            "Amerikaan",
+            "driftbuien",
+            "linkshandig",
+            "verslaggever"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over de oorlog aan de Ijzer?",
+          "answers": [
+            "Diksmuide",
+            "WO I",
+            "open sluizen",
+            "Albert I",
+            "Flanders Fields"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over Hawai?",
+          "answers": [
+            "50ste staat",
+            "Honolulu",
+            "eilandengroep",
+            "surfen",
+            "Pearl Harbor"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat weet je over Hugh Heffner?",
+          "answers": [
+            "Bunnies",
+            "kamerjas",
+            "Playboy",
+            "Mansion",
+            "Viagra"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "De Enterprise en de Pathfinder zijn 2 testmodellen van de NASA. Welke NASA spaceshuttles gingen wel de ruimte in ?",
+          "answers": [
+            "Columbia",
+            "Challenger",
+            "Discovery",
+            "Endeavour",
+            "Atlantis"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wie is Marc Wilmots?",
+          "answers": [
+            "Rode Duivels",
+            "Schalke '04",
+            "Kampfschwein",
+            "Senator",
+            "Sint-Truiden"
+          ],
+          "points": 20
+        }
+      ]
+    }
+  ]
+}
