@@ -14,6 +14,7 @@ from homeassistant.components.http import HomeAssistantView, StaticPathConfig
 from homeassistant.components.http.auth import async_sign_path
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers.network import NoURLAvailableError, get_url
 from homeassistant.helpers.storage import Store
 
 from .game import Game
@@ -23,6 +24,7 @@ from .video import convert_video
 DOMAIN = "slimste_mens"
 CONFIG_SCHEMA = cv.empty_config_schema(DOMAIN)
 MEDIA = "/api/slimste_mens/media"
+TV_VIEW = {"dashboard_path": "slimste-mens-tv", "view_path": "spel"}
 
 
 def initial_packs(root):
@@ -43,6 +45,7 @@ class Studio:
         self.video_lock = asyncio.Lock()
         self.listeners = set()
         self.cast_check = None
+        self.guest_key = None
         self.game = None
         self.revision = 0
         self.media_key = secrets.token_urlsafe()
@@ -56,6 +59,13 @@ class Studio:
     def view(self, host):
         data = self.game.snapshot(host, time()) if self.game else {"screen": "empty"}
         if host:
+            # Match the HTTPS base selected by cast.show_lovelace_view.
+            try:
+                base = get_url(self.hass, require_ssl=True, prefer_external=True)
+            except NoURLAvailableError:
+                data["cast_url"] = None
+            else:
+                data["cast_url"] = f"{base.rstrip('/')}/{TV_VIEW['dashboard_path']}/{TV_VIEW['view_path']}"
             data.update(sets={k: p.title for k, p in self.packs.items()},
                         errors=self.errors, revision=self.revision)
         if data.get("kind"):
@@ -67,6 +77,19 @@ class Studio:
                     self.hass, f"{MEDIA}/{self.media_key}.mp4", timedelta(hours=4)
                 )
         return data
+
+    async def video_ended(self, token):
+        async with self.lock:
+            if (self.hass.data.get(DOMAIN) is self and self.game
+                    and self.game.video_ended(token, time())):
+                self._publish()
+
+    def _publish(self):
+        if self.game:
+            self.store.async_delay_save(self.game.save, 1)
+        self.revision += 1
+        for listener in tuple(self.listeners):
+            listener()
 
     async def change(self, action, args, revision):
         async with self.lock:
@@ -84,6 +107,7 @@ class Studio:
                 if not isinstance(key, str) or key not in self.packs:
                     raise ValueError("Kies een spelset")
                 self.game = Game(self.packs[key], args.get("names"))
+                self.guest_key = None
             elif self.game:
                 self.game.apply(action, args, time())
             else:
@@ -91,10 +115,45 @@ class Studio:
             if self.game:
                 if self.game.question is not previous or action == "start":
                     self.media_key = secrets.token_urlsafe()
-                self.store.async_delay_save(self.game.save, 1)
-            self.revision += 1
-            for listener in tuple(self.listeners):
-                listener()
+            self._publish()
+
+
+@websocket_api.websocket_command({"type": "slimste_mens/guest", "enable": bool})
+@websocket_api.require_admin
+@callback
+def guest_link(hass, connection, msg):
+    """Grant a signed GET for the player snapshot only, replacing any earlier link."""
+    studio = hass.data[DOMAIN]
+    if msg["enable"] and not studio.game:
+        connection.send_error(msg["id"], "no_game", "Start eerst een spel.")
+        return
+    studio.guest_key = secrets.token_urlsafe() if msg["enable"] else None
+    path = None
+    if studio.guest_key:
+        path = async_sign_path(
+            hass, f"/api/slimste_mens/guest/{studio.guest_key}", timedelta(hours=4)
+        )
+    connection.send_result(msg["id"], path)
+
+
+class GuestView(HomeAssistantView):
+    """Keep normal HA authentication, including its expiring signed URLs."""
+
+    url = "/api/slimste_mens/guest/{key}"
+    name = "api:slimste_mens:guest"
+
+    def __init__(self, hass):
+        self.hass = hass
+
+    async def get(self, request, key):
+        studio = self.hass.data.get(DOMAIN)
+        if not studio or not studio.guest_key or key != studio.guest_key:
+            raise web.HTTPNotFound
+        if request is not None and (token := request.headers.get("X-Quiz-Video-Ended")):
+            await studio.video_ended(token)
+        data = studio.view(False)
+        data["revision"] = studio.revision
+        return web.json_response(data, headers={"Cache-Control": "private, no-store"})
 
 
 class MediaView(HomeAssistantView):
@@ -159,6 +218,15 @@ def subscribe(hass, connection, msg):
     connection.send_event(msg["id"], initial)
 
 
+@websocket_api.websocket_command({"type": "slimste_mens/video_ended", "token": str})
+@websocket_api.async_response
+async def video_ended(hass, connection, msg):
+    studio = hass.data.get(DOMAIN)
+    if studio:
+        await studio.video_ended(msg["token"])
+    connection.send_result(msg["id"])
+
+
 @websocket_api.websocket_command({"type": "slimste_mens/cast_ready", "token": str})
 @callback
 def cast_ready(hass, connection, msg):
@@ -188,7 +256,7 @@ async def cast(hass, connection, msg):
         async with asyncio.timeout(30):
             await hass.services.async_call(
                 "cast", "show_lovelace_view",
-                {"entity_id": player, "dashboard_path": "slimste-mens-tv", "view_path": "spel"},
+                {"entity_id": player, **TV_VIEW},
                 blocking=True, context=connection.context(msg),
             )
             await ready.wait()
@@ -223,12 +291,15 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
     """Register routes once, independently of entry reloads."""
     await hass.http.async_register_static_paths([
         StaticPathConfig(f"/slimste_mens/{file}", str(Path(__file__).with_name(file)), False)
-        for file in ("cards.js", "title.png")
+        for file in ("cards.js", "title.png", "guest.html")
     ])
     hass.http.register_view(MediaView(hass))
+    hass.http.register_view(GuestView(hass))
+    websocket_api.async_register_command(hass, guest_link)
     websocket_api.async_register_command(hass, subscribe)
     websocket_api.async_register_command(hass, cast)
     websocket_api.async_register_command(hass, cast_ready)
+    websocket_api.async_register_command(hass, video_ended)
     websocket_api.async_register_command(hass, control)
     if DOMAIN in config and not hass.config_entries.async_entries(DOMAIN):
         hass.async_create_task(hass.config_entries.flow.async_init(

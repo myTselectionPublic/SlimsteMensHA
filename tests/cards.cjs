@@ -12,7 +12,9 @@ const path = require("node:path");
     page.setDefaultTimeout(5000);
     page.on("pageerror", e => errors.push(e.message));
     await page.route("https://quiz.test/**", route => {
-      const file = route.request().url().split("/").pop();
+      const file = new URL(route.request().url()).pathname.split("/").pop();
+      if (file === "guest.html")
+        return route.fulfill({path:path.resolve("custom_components/slimste_mens/guest.html")});
       if (file === "cards.js")
         return route.fulfill({path:path.resolve("custom_components/slimste_mens/cards.js"),
           contentType:"text/javascript", headers:{"Access-Control-Allow-Origin":"*"}});
@@ -46,7 +48,8 @@ const path = require("node:path");
               attributes:{friendly_name:"TV",device_class:id.endsWith("speaker") ? "speaker" : "tv"}}])),
           entities: Object.fromEntries(ids.map(id =>
             [id,{platform:id.endsWith("other") ? "webostv" : "cast", device_id:id.endsWith("alias") ? "media_player.test" : id}])),
-          callWS: async () => ({views:[{path:"spel"}]}),
+          callWS: async msg => msg.type === "slimste_mens/guest"
+            ? (msg.enable ? "/api/slimste_mens/guest/test?authSig=abc.def.ghi" : null) : {views:[{path:"spel"}]},
           hassUrl: url => new URL(url, location.href).href
         };
         document.body.replaceChildren(card);
@@ -54,6 +57,7 @@ const path = require("node:path");
       loadCard("host");
     });
     const data = {
+      cast_url:"https://quiz.test/slimste-mens-tv/spel",
       title:"Quizavond", sets:{quizavond:"Quizavond"}, pack:"quizavond", errors:[],
       names:["Lotte","Bram","Noor"], active:1, scores:[80,110,65], round:1, category:"Opwarmer",
       index:1, total:8, screen:"question", seconds:120, remaining:110, running:false,
@@ -87,11 +91,18 @@ const path = require("node:path");
       type:"slimste_mens/control", action:"award", args:{value:1}, revision:4
     });
     await page.locator('[data-action="cast"]').click();
+    assert.equal(await page.locator("dialog a").getAttribute("href"), data.cast_url);
+    await page.locator('[data-action="guest"]').click();
+    const guestUrl = await page.locator("#guest-link a").getAttribute("href");
+    assert.equal(guestUrl,"https://quiz.test/slimste_mens/guest.html#/api/slimste_mens/guest/test?authSig=abc.def.ghi");
+    await page.locator('[data-action="revoke"]').click();
+    assert.match(await page.locator("#guest-link").innerText(),/ingetrokken/);
     assert.deepEqual(await page.locator("select option").evaluateAll(opts => opts.map(o => o.value)),
       ["media_player.test","media_player.second"]);
     await page.locator('dialog button[type=submit]').click();
     assert.deepEqual(await page.evaluate(() => sent.pop()), {type:"slimste_mens/cast",entity_id:"media_player.test"});
     assert.match(await page.locator("#cast-status").innerText(), /geladen/);
+    assert.equal(await page.locator("#cast-address a").innerText(),data.cast_url);
     await page.evaluate(() => {
       document.querySelector("slimste-mens-host").ha.callWS = async () => ({views:[]});
     });
@@ -181,6 +192,14 @@ const path = require("node:path");
     await page.waitForFunction(() => sent.some(m => m.token === "fallback"));
     assert.ok(await page.locator(".splash").isHidden());
     assert.match(await txt(), /Quizavond/i);
+    let active = true;
+    await page.route("https://quiz.test/api/slimste_mens/guest/**", route => route.fulfill(
+      active ? {json:{revision:1,screen:"scores",title:"Gasttest"}} : {status:404,body:""}));
+    await page.goto(guestUrl);
+    await page.getByText("Gasttest").waitFor();
+    active = false;
+    await page.getByText(/Gastlink verlopen/).waitFor();
+    assert.equal(await page.locator("slimste-mens-tv").count(),0);
     assert.deepEqual(errors, []);
     console.log("Dashboard smoke tests passed.");
   } finally { await b.close(); }

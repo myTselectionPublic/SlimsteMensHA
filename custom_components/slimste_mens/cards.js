@@ -388,6 +388,8 @@ const deskCSS = `
   button,select,input,a{border-radius:10px;padding:10px 14px;background:#353247;
     border:1px solid #ffffff16;font-weight:600;min-height:44px;text-decoration:none;color:inherit}
   button:hover,a:hover{background:#48445e}
+  .tv-link{margin:12px 0;overflow-wrap:anywhere}
+  .tv-link a{display:block;color:var(--gold);user-select:all;margin:6px 0}
   button:disabled{opacity:.42;cursor:default}
   button.primary{background:#d52236}
   button.primary:hover{background:#ec3346}
@@ -432,6 +434,13 @@ const button = (action, text, value = "", style = "", disabled = false) =>
   `<button type="button" class="${style}" data-action="${action}" data-value="${value}"
     ${disabled ? "disabled" : ""}>${escapeHTML(text)}</button>`;
 
+function tvLink(url, label) {
+  if (!url) return "<p>Geen HTTPS-adres beschikbaar voor Cast.</p>";
+  return `<div class="tv-link"><small>${label}</small>
+    <a target="_blank" rel="noopener noreferrer" href="${escapeHTML(url)}">${escapeHTML(url)}</a>
+    ${button("copy-link","Kopieer link")}</div>`;
+}
+
 class Host extends QuizCard {
   hostMode = true;
 
@@ -443,6 +452,7 @@ class Host extends QuizCard {
         ${button("screen","Titelscherm","title")}${button("cast", "Cast naar TV")}${button("setup", "Nieuw spel", "", "primary")}</nav></header>
         <div role="alert" class="error" hidden></div>
         <div id="cast-status" role="status" hidden></div>
+        <div id="cast-address"></div>
         <div id="issues" class="error" hidden></div>
         <div class="layout"><section><div id="question"></div><div class="asset"></div>
         <div id="answers"></div></section><aside></aside></div>
@@ -518,10 +528,40 @@ class Host extends QuizCard {
     dialog.showModal();
   }
 
-  clickAction(target) {
+  async clickAction(target) {
     const {action, value} = target.dataset;
     const d = this.data;
     switch (action) {
+      case "copy-link": {
+        const link = target.previousElementSibling;
+        try {
+          await navigator.clipboard.writeText(link.href);
+          target.textContent = "Gekopieerd";
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(link);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          target.textContent = "Kopieer de geselecteerde URL";
+        }
+        break;
+      }
+      case "guest":
+      case "revoke": {
+        const output = this.shadowRoot.querySelector("#guest-link");
+        target.disabled = true;
+        try {
+          const path = await this.ha.callWS({type:"slimste_mens/guest",enable:action === "guest"});
+          output.innerHTML = path ? tvLink(new URL("/slimste_mens/guest.html#" + path,
+            d.cast_url || location.href).href, "Gastlink zonder login · 4 uur geldig") : "Gastlink ingetrokken.";
+        } catch (e) {
+          output.textContent = e.message || "Gastlink niet beschikbaar.";
+        } finally {
+          target.disabled = false;
+        }
+        break;
+      }
       case "close": this.shadowRoot.querySelector("dialog").close(); break;
       case "setup":
         this.showDialog("Nieuw spel", `
@@ -541,15 +581,15 @@ class Host extends QuizCard {
         break;
       case "cast": {
         const players = castPlayers(this.ha);
-        if (!players.length) {
-          this.showDialog("Cast naar TV", "<p>Geen beschikbare Google Cast-schermen gevonden. Controleer de Google Cast-integratie.</p>", "cast", "Cast naar TV");
-          this.shadowRoot.querySelector("dialog button[type=submit]").disabled = true;
-          break;
-        }
-        this.showDialog("Cast naar TV", `<label>Kies een Google Cast-apparaat<select required name="entity">
+        const picker = players.length ? `<label>Kies een Google Cast-apparaat<select required name="entity">
           ${players.map(({id,name}) => `<option value="${escapeHTML(id)}">${escapeHTML(name === id ? id : name + " · " + id)}</option>`).join("")}
-          </select></label><small>Na het starten controleren we of de TV het spel kan openen.</small>`,
+          </select></label>` : "<p>Geen beschikbare Google Cast-schermen gevonden.</p>";
+        this.showDialog("Cast naar TV", `${picker}${tvLink(d.cast_url,"Cast-dashboard · login nodig in de browser")}
+          <p>Iedereen met de gastlink kan het spel volgen zonder login. Een nieuwe link vervangt de vorige.</p>
+          ${d.total ? button("guest","Gastlink maken") : "Start eerst een spel."} ${button("revoke","Gastlink intrekken")}
+          <div id="guest-link" role="status"></div>`,
           "cast", "Cast naar TV");
+        this.shadowRoot.querySelector("dialog button[type=submit]").disabled = !players.length;
         break;
       }
       case "plus": case "minus":
@@ -576,6 +616,7 @@ class Host extends QuizCard {
     status.hidden = false;
     status.className = "";
     status.textContent = "Wachten op bevestiging van " + entity_id + "…";
+    this.shadowRoot.querySelector("#cast-address").innerHTML = tvLink(this.data.cast_url, "Cast-dashboard");
     try {
       if (!castPlayers(this.ha).some(p => p.id === entity_id))
         throw new Error("Dit scherm is niet meer beschikbaar. Open de lijst opnieuw.");
@@ -618,3 +659,43 @@ class Host extends QuizCard {
 
 if (!customElements.get("slimste-mens-tv")) customElements.define("slimste-mens-tv", TV);
 if (!customElements.get("slimste-mens-host")) customElements.define("slimste-mens-host", Host);
+
+// The standalone player never receives Home Assistant credentials or host state.
+if (location.pathname === "/slimste_mens/guest.html") {
+  const card = document.querySelector("slimste-mens-tv");
+  const status = document.querySelector('[role="status"]');
+  const path = location.hash.slice(1);
+  let revision;
+  async function poll() {
+    try {
+      const response = await fetch(path, {credentials:"omit", cache:"no-store", redirect:"error"});
+      if ([401,403,404].includes(response.status)) {
+        card.remove();
+        status.hidden = false;
+        status.textContent = "Gastlink verlopen of ingetrokken. Vraag de quizmaster om een nieuwe link.";
+        return;
+      }
+      if (!response.ok) throw new Error();
+      const data = await response.json();
+      if (revision !== data.revision) {
+        card.data = data;
+        card.received = Date.now();
+        card.render();
+        card.tick();
+        revision = data.revision;
+      }
+      status.hidden = true;
+      card.style.display = "";
+    } catch {
+      card.style.display = "none";
+      status.hidden = false;
+      status.textContent = "Verbinding verbroken. Opnieuw verbinden…";
+    }
+    setTimeout(poll, status.hidden ? 1000 : 4000);
+  }
+  if (/^\/api\/slimste_mens\/guest\/[\w-]+\?authSig=[\w.-]+$/.test(path)) poll();
+  else {
+    card.remove();
+    status.textContent = "Ongeldige gastlink.";
+  }
+}

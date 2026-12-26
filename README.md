@@ -51,6 +51,10 @@ From Open deur through Collectief geheugen, the player with the least positive t
 
 ## Show the game on TV
 
+**Cast naar TV** shows the HTTPS dashboard address for testing in a browser. Use **Kopieer link** to copy it. A browser may ask you to sign in. The Cast receiver authenticates separately.
+
+After starting the game, select **Gastlink maken** and copy the guest link to open the player screen without a Home Assistant login. Anyone with this link can see names, scores and revealed media. It refreshes every second. The link expires after four hours. Select **Gastlink intrekken** to stop sharing sooner. Replacing the link, starting another game or restarting Home Assistant also stops access. Previously loaded media may remain available. This separate link does not change Google Cast authentication.
+
 Set up the [Google Cast integration](https://www.home-assistant.io/integrations/cast/) and an HTTPS URL reachable by the receiver. **Cast naar TV** lists available Google Cast `media_player` entities once per Home Assistant device, skipping hidden and audio-only players. The entity ID distinguishes TVs with identical names.
 
 Quizmaster checks the dashboard configuration before casting. It then waits up to 30 seconds for a newly connected Cast receiver to render the game. A timeout means rendering could not be confirmed. Stop any previous Cast session before retrying. Only one check runs at a time. If another Cast receiver opens the quiz during that window, it can also confirm the check.

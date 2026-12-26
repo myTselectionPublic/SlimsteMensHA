@@ -19,6 +19,7 @@ api.websocket_command.side_effect = lambda schema: lambda fn: fn
 api.require_admin.side_effect = api.async_response.side_effect = lambda fn: fn
 ha.core.callback.side_effect = lambda fn: fn
 ha.components.http.HomeAssistantView = object
+ha.helpers.network.NoURLAvailableError = ValueError
 ha.components.http.auth.async_sign_path.side_effect = lambda hass, path, ttl: path
 with patch.dict("sys.modules", {
     "homeassistant": ha,
@@ -27,9 +28,10 @@ with patch.dict("sys.modules", {
     "homeassistant.components.http.auth": ha.components.http.auth,
     "homeassistant.core": ha.core,
     "homeassistant.helpers": ha.helpers,
+    "homeassistant.helpers.network": ha.helpers.network,
     "homeassistant.helpers.storage": ha.helpers.storage,
 }):
-    from custom_components.slimste_mens import Studio, MediaView, cast, cast_ready, initial_packs, subscribe
+    from custom_components.slimste_mens import Studio, MediaView, GuestView, guest_link, cast, cast_ready, initial_packs, subscribe
     from custom_components.slimste_mens.game import Game
     from custom_components.slimste_mens.packs import load_packs
     from custom_components.slimste_mens.video import convert_video
@@ -447,9 +449,38 @@ class AdapterTest(unittest.IsolatedAsyncioTestCase):
         with self.assertRaises(HTTPNotFound):
             await handler.get(None, key)
 
+    async def test_guest_access(self):
+        hass, host = Mock(), Mock()
+        studio = Studio(hass)
+        hass.data = {"slimste_mens": studio}
+        studio.packs, studio.errors = load_packs(ROOT / "slimste_mens/games")
+        await studio.change("start", {"pack":"quizavond", "names":["A"]}, 0)
+        await studio.change("screen", {"value":"question"}, 1)
+        view = GuestView(hass)
+        with self.assertRaises(HTTPNotFound):
+            await view.get(None, "unknown")
+        guest_link(hass, host, {"id":1, "enable":True})
+        key = studio.guest_key
+        self.assertEqual(host.send_result.call_args.args[1], "/api/slimste_mens/guest/" + key)
+        data = json.loads((await view.get(None, key)).body)
+        self.assertTrue(all(a["text"] is None for a in data["answers"]))
+        self.assertNotIn("sets", data)
+        self.assertNotIn("cast_url", data)
+        guest_link(hass, host, {"id":2, "enable":False})
+        with self.assertRaises(HTTPNotFound):
+            await view.get(None, key)
+
     async def test_cast_confirmation(self):
         hass = Mock()
         studio = Studio(hass)
+        studio.packs, studio.errors = {}, []
+        with patch.dict(Studio.view.__globals__, get_url=Mock(return_value="https://quiz.test:8443/")) as scope:
+            resolve = scope["get_url"]
+            self.assertEqual(studio.view(True)["cast_url"], "https://quiz.test:8443/slimste-mens-tv/spel")
+            self.assertNotIn("cast_url", studio.view(False))
+            resolve.assert_called_once_with(hass, require_ssl=True, prefer_external=True)
+            resolve.side_effect = ValueError
+            self.assertIsNone(studio.view(True)["cast_url"])
         hass.data = {"slimste_mens": studio}
         host, tv = Mock(), Mock(subscriptions={})
         request = {"id": 1, "entity_id": "media_player.tv"}
