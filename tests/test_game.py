@@ -19,7 +19,6 @@ api.websocket_command.side_effect = lambda schema: lambda fn: fn
 api.require_admin.side_effect = api.async_response.side_effect = lambda fn: fn
 ha.core.callback.side_effect = lambda fn: fn
 ha.components.http.HomeAssistantView = object
-ha.helpers.network.NoURLAvailableError = ValueError
 ha.components.http.auth.async_sign_path.side_effect = lambda hass, path, ttl: path
 with patch.dict("sys.modules", {
     "homeassistant": ha,
@@ -28,11 +27,11 @@ with patch.dict("sys.modules", {
     "homeassistant.components.http.auth": ha.components.http.auth,
     "homeassistant.core": ha.core,
     "homeassistant.helpers": ha.helpers,
-    "homeassistant.helpers.network": ha.helpers.network,
     "homeassistant.helpers.storage": ha.helpers.storage,
 }):
-    from custom_components.slimste_mens import Studio, MediaView, GuestView, guest_link, cast, cast_ready, initial_packs, subscribe
+    from custom_components.slimste_mens import Studio, MediaView, video_ended, video_progress, cast, cast_ready, initial_packs, subscribe
     from custom_components.slimste_mens.game import Game
+    from custom_components.slimste_mens import demo_install
     from custom_components.slimste_mens.packs import load_packs
     from custom_components.slimste_mens.video import convert_video
 
@@ -44,9 +43,52 @@ class GameTest(unittest.TestCase):
     def setUp(self):
         self.packs, errors = load_packs(ROOT / "slimste_mens/games")
         self.assertFalse(errors)
-        self.timed = self.packs["quizavond"]
+        self.demo = self.packs["quizavond"]
+        # Exercise freely configured points and clocks separately from named rounds.
+        first, _, picture, video = self.demo.questions[:4]
+        puzzle = next(q for q in self.demo.questions if q.category == "Puzzel")
+        questions = [
+            replace(first, seconds=15),
+            replace(first, answers=["België", "Nederland", "Luxemburg"]),
+            picture, replace(video, points=15),
+            replace(first, clues=["koek", "moes"], answers=["Appel"]), puzzle,
+        ]
+        self.timed = replace(self.demo, start_seconds=90, questions=[
+            replace(q, category="Vrij spel") for q in questions
+        ])
         self.packs["quizavond"] = replace(self.timed, start_seconds=0)
         self.game = Game(self.packs["quizavond"], ["Mia", "Sam"])
+
+    def test_standard_demo(self):
+        self.game = Game(self.demo, ["A", "B", "C"])
+        self.assertEqual(self.game.state.scores, [60, 60, 60])
+        layout = [("3-6-9", 15, 1, 0), ("Open deur", 3, 4, 20),
+                  ("Puzzel", 3, 3, 30), ("Galerij", 30, 1, 15),
+                  ("Collectief geheugen", 3, 5, 10), ("Finale", 10, 5, -20)]
+        i = 0
+        for category, count, answers, points in layout:
+            for position in range(1, count + 1):
+                self.act("move", i)
+                self.act("screen", "question")
+                q = self.game.question
+                self.assertEqual((q.category, len(q.answers)), (category, answers))
+                bonus = category == "3-6-9" and position % 3 == 0
+                self.assertEqual(self.game.reward(), 10 if bonus else points)
+                if category in ("Open deur", "Collectief geheugen"):
+                    self.assertEqual(q.kind, "video")
+                    self.assertIsNone(self.game.state.deadline)
+                    self.assertTrue(self.game.video_ended(self.game.state.video_token, 100))
+                if category == "Puzzel":
+                    self.assertEqual([q.groups.count(n) for n in range(3)], [4, 4, 4])
+                if category == "Galerij":
+                    self.assertEqual(q.kind, "image")
+                    self.assertIsNotNone(self.game.gallery)
+                self.assertEqual(self.game.snapshot(True, 100)["running"], category != "3-6-9")
+                i += 1
+        self.assertEqual(i, len(self.demo.questions))
+        for answer in range(3):
+            self.act("award", answer)
+        self.assertTrue(self.game.snapshot(True, 100)["finished"])
 
     def standard_game(self):
         questions = []
@@ -59,12 +101,156 @@ class GameTest(unittest.TestCase):
         self.game = Game(replace(self.timed, start_seconds=60, questions=questions),
                          ["Mia", "Sam", "Evi"])
 
+    def test_video_wait_and_handoff(self):
+        for category in ("Open deur", "Collectief geheugen"):
+            q = replace(self.timed.questions[3], category=category, answers=["A", "B"])
+            pack = replace(self.timed, questions=[q])
+            self.game = Game(pack, ["A", "B", "C"])
+            self.act("screen", "question")
+            token = self.game.snapshot(False, 100)["video_token"]
+            self.assertNotIn("prompt", self.game.snapshot(False, 101))
+            self.assertEqual(self.game.snapshot(True, 101)["prompt"], q.prompt)
+            self.assertNotIn("video_token", self.game.snapshot(True, 100))
+            self.assertEqual(self.game.snapshot(True, 150)["scores"], [90, 90, 90])
+            with self.assertRaises(ValueError):
+                self.act("clock", now=150)
+            self.act("replay", now=151)
+            self.assertFalse(self.game.video_ended(token, 152))
+            token = self.game.snapshot(False, 153)["video_token"]
+            self.game = Game.restore({pack.key:pack}, self.game.save())
+            self.assertTrue(self.game.video_ended(token, 160))
+            self.assertEqual(self.game.snapshot(False, 160)["prompt"], q.prompt)
+            self.assertFalse(self.game.video_ended(token, 161))
+            self.act("pass", now=165)
+            self.assertEqual(self.game.snapshot(False, 168)["scores"], [85, 87, 90])
+            self.act("active", 2, 170)
+            self.assertEqual(self.game.snapshot(False, 173)["scores"], [85, 85, 87])
+
+    def test_switch_during_video_and_stale_end(self):
+        q = replace(self.timed.questions[3], category="Open deur")
+        for action in ("active", "pass"):
+            self.game = Game(replace(self.timed, questions=[q]), ["A", "B"])
+            self.act("screen", "question")
+            old = self.game.state.video_token
+            self.act("screen", "scores", 102)
+            self.act("screen", "question", 103)
+            self.assertFalse(self.game.video_ended(old, 104))
+            token = self.game.state.video_token
+            self.act(action, 1, 105)
+            self.assertNotIn("prompt", self.game.snapshot(False, 108))
+            self.assertTrue(self.game.video_ended(token, 109))
+            self.assertEqual(self.game.snapshot(False, 109)["prompt"], q.prompt)
+            self.assertEqual(self.game.snapshot(False, 110)["scores"], [90, 85])
+
+    def test_video_replay_hides_prompts_in_all_modes(self):
+        for pack in (self.demo, self.timed, self.packs["quizavond"]):
+            self.game = Game(pack, ["A", "B"])
+            self.act("move", 3)
+            self.act("screen", "question")
+            for now in (101, 105):
+                view = self.game.snapshot(False, now)
+                self.assertNotIn("prompt", view)
+                self.assertEqual(view["answers"], [])
+                deadline = self.game.state.deadline
+                self.assertTrue(self.game.video_ended(view["video_token"], now + 1))
+                self.assertEqual(self.game.state.deadline, deadline)
+                self.assertEqual(self.game.snapshot(False, now + 1)["prompt"], pack.questions[3].prompt)
+                self.act("replay", now=now + 2)
+
+    def test_tv_audio_is_independent_of_playback_and_clock(self):
+        self.game = Game(self.demo, ["A", "B"])
+        with self.assertRaises(ValueError):
+            self.act("video_volume", 45)
+        self.act("move", 15)
+        self.act("screen", "question")
+        self.act("video_pause")
+        token = self.game.state.video_token
+        for action, value in [("video_volume", -1), ("video_volume", 101),
+                              ("video_volume", True), ("video_mute", 2)]:
+            with self.assertRaises(ValueError):
+                self.act(action, value)
+        self.act("video_volume", 35)
+        self.act("video_mute", 1)
+        self.game = Game.restore({"quizavond":self.demo}, self.game.save())
+        tv = self.game.snapshot(False, 110)
+        self.assertTrue(tv["video_muted"])
+        self.assertTrue(tv["video_paused"])
+        self.assertEqual(tv["video_token"], token)
+        self.assertFalse(tv["running"])
+        self.act("replay", now=111)
+        self.assertTrue(self.game.snapshot(True, 112)["video_muted"])
+        self.act("video_mute", 0, 113)
+        self.assertFalse(self.game.snapshot(False, 114)["video_muted"])
+        self.assertEqual(self.game.snapshot(False, 114)["video_volume"], 35)
+        self.act("move", 16, 115)
+        self.act("screen", "question", 116)
+        self.assertEqual(self.game.snapshot(True, 117)["video_volume"], 35)
+
+    def test_video_remote_skips_to_question_and_preserves_turn(self):
+        self.game = Game(self.demo, ["A", "B"])
+        self.act("move", 15)
+        self.act("screen", "question")
+        token = self.game.state.video_token
+        self.act("video_pause", now=102)
+        self.assertTrue(self.game.snapshot(False, 110)["video_paused"])
+        self.assertNotIn("prompt", self.game.snapshot(False, 110))
+        self.assertIsNone(self.game.state.deadline)
+        self.act("video_resume", now=111)
+        self.assertEqual(self.game.state.video_token, token)
+        self.act("video_pause", now=112)
+        self.act("video_skip", now=113)
+        view = self.game.snapshot(False, 115)
+        self.assertTrue(view["video_skipped"])
+        self.assertEqual(view["prompt"], self.game.question.prompt)
+        self.assertEqual(view["scores"], [58, 60])
+        self.assertFalse(self.game.video_ended(token, 116))
+        with self.assertRaises(ValueError):
+            self.act("video_resume", now=116)
+        self.act("replay", now=117)
+        self.assertFalse(self.game.snapshot(False, 118)["video_paused"])
+        self.act("video_skip", now=119)
+        self.assertEqual(self.game.time_left(120), 53)
+
     def gallery_game(self, names):
         pictures = [replace(self.timed.questions[2], category="Galerij", round_number=1,
                             prompt=f"Test ({i % 10 + 1}/10)", answers=[f"Answer {i}"])
                     for i in range(20)]
         self.game = Game(replace(self.timed, questions=pictures), names)
         self.act("screen", "question")
+
+    def test_gallery_review_is_read_only_and_scoped_to_set(self):
+        self.gallery_game(["A", "B"])
+        for start in [0, 10]:
+            if start:
+                self.act("move", start)
+                self.act("screen", "question")
+            for i in range(10):
+                self.assertEqual(self.game.snapshot(False, 100)["prompt"], "")
+                if i == 9:
+                    with self.assertRaises(ValueError):
+                        self.act("review", 0)
+                self.act("pass" if i == 3 else "award", 0)
+            if start:
+                self.act("pass")
+            self.assertEqual(self.game.gallery_done, bool(start))
+            self.act("review", 0)
+            self.assertTrue(self.game.gallery_done)
+            scores = self.game.state.scores.copy()
+            reveals = json.dumps(self.game.state.reveals)
+            for i in [*range(10), 8, 0]:
+                self.act("review", i)
+                view = self.game.snapshot(False, 150)
+                self.assertEqual(view["prompt"], f"Answer {start+i}")
+                self.assertEqual(view["kind"], "image")
+                self.assertEqual(view["index"], start+9)
+                self.assertIsNone(self.game.state.deadline)
+            for action, value in [("award", 0), ("review", -1), ("review", 10), ("clock", None)]:
+                with self.assertRaises(ValueError):
+                    self.act(action, value)
+            self.assertEqual(self.game.state.scores, scores)
+            self.assertEqual(json.dumps(self.game.state.reveals), reveals)
+            self.act("screen", "scores")
+            self.assertNotIn("prompt", self.game.snapshot(False, 150))
 
     def test_gallery_images_then_recall(self):
         self.gallery_game(["A", "B", "C"])
@@ -82,6 +268,8 @@ class GameTest(unittest.TestCase):
         self.assertEqual(view["scores"], [199, 90, 68])
         self.assertEqual(view["active"], 2)
         self.assertTrue(view["memory"])
+        self.assertEqual(view["prompt"], "")
+        self.assertEqual(self.game.snapshot(True, 113)["prompt"], "")
         self.assertIsNone(view["kind"])
         self.assertIsNone(view["answers"][6]["text"])
         self.assertEqual(self.game.snapshot(True, 113)["answers"][6]["text"], "Answer 6")
@@ -164,6 +352,34 @@ class GameTest(unittest.TestCase):
         self.assertEqual(self.game.state.scores, [70, 170, 60])
         self.assertEqual(self.game.reward(), 30)
 
+    def test_round_overview_and_final_selection(self):
+        self.standard_game()
+        self.game.state.scores = [95, 70, 40]
+        self.act("move", 15)
+        view = self.game.snapshot(False, 100)
+        self.assertEqual((view["screen"], view["category"]), ("round", "Open deur"))
+        self.assertNotIn("prompt", view)
+        self.act("move", 19)
+        self.assertEqual(self.game.snapshot(False, 100)["finalists"], [2, 1])
+        self.act("finalists", "top")
+        self.assertEqual(self.game.state.finalists, [0, 1])
+        self.assertEqual(self.game.state.active, 1)
+        self.act("finalists", "bottom")
+        self.assertEqual(self.game.state.finalists, [2, 1])
+        for invalid in [[0, 0], [1, 3], [1], "all"]:
+            with self.assertRaises(ValueError):
+                self.act("finalists", invalid)
+        self.act("finalists", [0, 2])
+        self.assertIsNone(self.game.state.deadline)
+        self.act("screen", "question")
+        with self.assertRaises(ValueError):
+            self.act("finalists", "top")
+        self.act("award", 0)
+        self.assertEqual(self.game.state.scores, [75, 70, 40])
+        self.act("move", 20)
+        self.assertEqual(self.game.state.screen, "scores")
+        self.assertEqual(self.game.state.finalists, [0, 2])
+
     def test_final_duel(self):
         self.standard_game()
         self.game.state.scores = [100, 35, 30]
@@ -173,17 +389,36 @@ class GameTest(unittest.TestCase):
             self.act("active", 0)
         self.act("award", 0, 102)
         self.assertEqual(self.game.snapshot(False, 102)["scores"], [100, 15, 28])
+        with self.assertRaises(ValueError):
+            self.act("screen", "final_review", 102)
         self.act("award", 1, 103)
         self.assertEqual(self.game.snapshot(False, 110)["scores"], [100, 0, 27])
+        self.assertEqual(self.game.snapshot(False, 110)["screen"], "final")
+        self.assertNotIn("prompt", self.game.snapshot(False, 110))
         self.assertTrue(self.game.snapshot(True, 110)["finished"])
         with self.assertRaises(ValueError):
             self.act("pass", now=110)
         self.act("reveal", 1, 111)
+        self.assertEqual(self.game.snapshot(False, 111)["screen"], "question")
         self.act("move", 20, 112)
         self.assertEqual(self.game.state.active, 1)
         self.act("screen", "question", 113)
         self.assertTrue(self.game.snapshot(True, 128)["finished"])
+        self.assertEqual(self.game.snapshot(False, 127)["screen"], "question")
+        self.assertEqual(self.game.snapshot(False, 128)["screen"], "final")
         self.assertIsNone(self.game.snapshot(True, 128)["next_player"])
+        final = self.game.snapshot(False, 128)
+        self.act("screen", "final_review", 130)
+        for host in (False, True):
+            recap = self.game.snapshot(host, 140)
+            self.assertEqual(recap["screen"], "final_review")
+            self.assertEqual(recap["prompt"], self.game.question.prompt)
+            self.assertEqual([a["text"] for a in recap["answers"]], list(self.game.question.answers))
+            self.assertFalse(recap["running"])
+        with self.assertRaises(ValueError):
+            self.act("award", 0, 141)
+        self.act("screen", "winner", 145)
+        self.assertEqual(self.game.snapshot(False, 150), final)
 
     def test_timed_pass_and_undo(self):
         self.game = Game(self.timed, ["Mia", "Sam", "Evi"])
@@ -369,16 +604,79 @@ class GameTest(unittest.TestCase):
             path = Path(tmp) / "games"
             sets, errors = initial_packs(path)
             self.assertFalse(errors)
-            self.assertEqual(sets["quizavond"].fingerprint, self.timed.fingerprint)
+            self.assertEqual(sets["quizavond"].fingerprint, self.demo.fingerprint)
             for file in (path / "quizavond").rglob("*"):
-                if file.is_file():
+                if file.is_file() and file.name != demo_install.MARKER:
                     original = ROOT / "slimste_mens/games" / file.relative_to(path)
                     self.assertEqual(file.read_bytes(), original.read_bytes())
             game = path / "quizavond/game.json"
             data = json.loads(game.read_text(encoding="utf-8"))
             data["title"] = "Customized"
             game.write_text(json.dumps(data), encoding="utf-8")
-            self.assertEqual(initial_packs(path)[0]["quizavond"].title, "Customized")
+            for initial in (True, False):
+                packs, errors = initial_packs(path, initial)
+                self.assertFalse(errors)
+                self.assertEqual(packs["quizavond"].title, "Customized")
+                self.assertEqual(packs[".demo"].fingerprint, self.demo.fingerprint)
+
+    def test_demo_upgrade_preserves_other_games_and_media_edits(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "games"
+            custom = root / "family"
+            custom.mkdir(parents=True)
+            source = Path(tmp) / "source"
+            source.mkdir()
+            game = {"title":"Family", "rounds":[{"name":"R", "questions":[
+                {"prompt":"Q", "answers":["A"], "media":"pic.png"}]}]}
+            (custom / "game.json").write_text(json.dumps(game))
+            (custom / "pic.png").write_bytes(b"custom")
+            game["title"] = "Old"
+            (source / "game.json").write_text(json.dumps(game))
+            (source / "pic.png").write_bytes(b"original")
+            with patch.object(demo_install, "DEMO", source):
+                packs, errors = initial_packs(root)
+                self.assertFalse(errors)
+                self.assertEqual(set(packs), {"family", "quizavond"})
+                game["title"] = "New"
+                (source / "game.json").write_text(json.dumps(game))
+                (source / "pic.png").write_bytes(b"new")
+                target = root / "quizavond"
+                with patch.object(demo_install.shutil, "copytree", side_effect=OSError("disk full")):
+                    with self.assertLogs(demo_install.__name__, level="WARNING"):
+                        packs, _ = initial_packs(root)
+                    self.assertEqual(packs["quizavond"].title, "Old")
+                    self.assertEqual(packs[".demo"].title, "New (demo)")
+                rename = Path.rename
+
+                def fail_switch(path, destination):
+                    if path.name == "new":
+                        raise OSError("switch failed")
+                    return rename(path, destination)
+
+                with patch.object(Path, "rename", fail_switch):
+                    with self.assertLogs(demo_install.__name__, level="WARNING"):
+                        packs, _ = initial_packs(root)
+                    self.assertEqual(packs["quizavond"].title, "Old")
+                    self.assertEqual((target / "pic.png").read_bytes(), b"original")
+                packs, errors = initial_packs(root)
+                self.assertFalse(errors)
+                self.assertEqual(packs["quizavond"].title, "New")
+                self.assertEqual((target / "pic.png").read_bytes(), b"new")
+                self.assertEqual((custom / "pic.png").read_bytes(), b"custom")
+                self.assertEqual(packs["family"].title, "Family")
+                with patch.object(demo_install.shutil, "copytree") as copy:
+                    initial_packs(root)
+                    copy.assert_not_called()
+                (target / "pic.png").write_bytes(b"edited")
+                (source / "pic.png").write_bytes(b"later")
+                packs, errors = initial_packs(root)
+                self.assertFalse(errors)
+                self.assertEqual((target / "pic.png").read_bytes(), b"edited")
+                self.assertEqual(packs[".demo"].questions[0].media.read_bytes(), b"later")
+                (target / "pic.png").write_bytes(b"new")
+                (target / "notes.txt").write_text("keep")
+                initial_packs(root)
+                self.assertEqual((target / "notes.txt").read_text(), "keep")
 
     def test_clue_group_privacy(self):
         self.act("move", 5)
@@ -393,6 +691,94 @@ class GameTest(unittest.TestCase):
 
 
 class AdapterTest(unittest.IsolatedAsyncioTestCase):
+    async def test_video_progress_only_reaches_host_without_revision_change(self):
+        hass = Mock()
+        studio = Studio(hass)
+        hass.data = {"slimste_mens": studio}
+        studio.packs, studio.errors = load_packs(ROOT / "slimste_mens/games")
+        studio.game = Game(studio.packs["quizavond"], ["A", "B"])
+        await studio.change("move", {"value":15}, 0)
+        await studio.change("screen", {"value":"question"}, 1)
+        host, tv = Mock(subscriptions={}), Mock(subscriptions={})
+        for client, is_host in [(tv, False), (host, True)]:
+            subscribe(hass, client, {"id":1, "host":is_host})
+            client.send_event.reset_mock()
+        msg = dict(id=2, token=studio.game.state.video_token, remaining=4, duration=6, duration_ms=6000,
+                   position_ms=2250, playing=True, muted=False)
+        video_progress(hass, tv, dict(msg, token="old"))
+        video_progress(hass, tv, dict(msg, remaining=7))
+        video_progress(hass, tv, dict(msg, position_ms=6001))
+        video_progress(hass, tv, msg)
+        video_progress(hass, tv, msg)
+        tv.send_event.assert_not_called()
+        host.send_event.assert_called_once_with(1, {
+            "video_progress":{"remaining":4, "duration":6, "duration_ms":6000,
+                              "position_ms":2250, "playing":True, "muted":False},
+            "revision":2})
+        video_progress(hass, tv, dict(msg, muted=True))
+        self.assertTrue(studio.view(True)["playback"]["muted"])
+        video_progress(hass, tv, dict(msg, position_ms=2410, playing=False))
+        self.assertFalse(studio.view(True)["playback"]["playing"])
+        self.assertEqual(studio.view(True)["playback"]["position_ms"], 2410)
+        await studio.change("video_pause", {}, 2)
+        self.assertEqual(studio.view(True)["playback"]["remaining"], 4)
+        self.assertTrue(studio.view(False)["video_paused"])
+        await studio.change("replay", {}, 3)
+        video_progress(hass, tv, msg)
+        self.assertNotIn("playback", studio.view(True))
+
+    async def test_video_seek_while_playing_and_paused(self):
+        hass = Mock()
+        studio = Studio(hass)
+        hass.data = {"slimste_mens": studio}
+        studio.packs, studio.errors = load_packs(ROOT / "slimste_mens/games")
+        studio.game = Game(studio.packs["quizavond"], ["A", "B"])
+        await studio.change("move", {"value":15}, 0)
+        await studio.change("screen", {"value":"question"}, 1)
+        with self.assertRaises(ValueError):
+            await studio.change("video_seek", {"value":1000}, 2)
+        old = studio.game.state.video_token
+        studio.report_video(old, 5, 6, 1000, True, False, 5750)
+        for invalid in [-1, True, 5751, 0.1]:
+            with self.assertRaises(ValueError):
+                await studio.change("video_seek", {"value":invalid}, 2)
+        await studio.change("video_seek", {"value":4500}, 2)
+        studio.report_video(old, 4, 6, 2000, True, False, 5750)
+        await studio.video_ended(old)
+        self.assertEqual(studio.view(False)["video_position_ms"], 4500)
+        self.assertTrue(studio.view(True)["playback"]["playing"])
+        self.assertEqual(studio.view(True)["playback"]["remaining"], 2)
+        self.assertNotIn("prompt", studio.view(False))
+        await studio.change("video_pause", {}, 3)
+        await studio.change("video_seek", {"value":0}, 4)
+        self.assertTrue(studio.view(False)["video_paused"])
+        self.assertEqual(studio.view(False)["video_position_ms"], 0)
+        self.assertFalse(studio.view(True)["playback"]["playing"])
+        self.assertFalse(studio.view(True)["running"])
+        await studio.change("video_resume", {}, 5)
+        await studio.video_ended(studio.game.state.video_token)
+        self.assertTrue(studio.view(True)["running"])
+
+    async def test_video_end_published_once(self):
+        hass = Mock()
+        studio = Studio(hass)
+        hass.data = {"slimste_mens": studio}
+        studio.packs, studio.errors = load_packs(ROOT / "slimste_mens/games")
+        pack = studio.packs["quizavond"]
+        q = replace(pack.questions[3], category="Collectief geheugen")
+        studio.game = Game(replace(pack, questions=[q]), ["A", "B"])
+        await studio.change("screen", {"value":"question"}, 0)
+        listener = Mock()
+        studio.listeners.add(listener)
+        token = studio.view(False)["video_token"]
+        client = Mock()
+        await video_ended(hass, client, {"id": 1, "token": token})
+        client.send_result.assert_called_once_with(1)
+        await studio.video_ended(token)
+        listener.assert_called_once()
+        self.assertTrue(studio.view(True)["running"])
+        self.assertEqual(studio.revision, 2)
+
     async def test_gallery_revokes_last_image(self):
         hass = Mock()
         studio = Studio(hass)
@@ -411,6 +797,14 @@ class AdapterTest(unittest.IsolatedAsyncioTestCase):
             self.assertNotIn("media", studio.view(host))
         with self.assertRaises(HTTPNotFound):
             await MediaView(hass).get(None, key)
+        await studio.change("pass", {}, 11)
+        await studio.change("review", {"value":0}, 12)
+        key = studio.media_key
+        self.assertIn("media", studio.view(False))
+        self.assertEqual((await MediaView(hass).get(None, key)).status, 200)
+        await studio.change("screen", {"value":"scores"}, 13)
+        with self.assertRaises(HTTPNotFound):
+            await MediaView(hass).get(None, key)
 
     async def test_video_conversion(self):
         hass = Mock()
@@ -419,7 +813,7 @@ class AdapterTest(unittest.IsolatedAsyncioTestCase):
         hass.data = {"slimste_mens": studio}
         studio.game = Mock()
         studio.game.memory = False
-        studio.game.question.media = Path("clip.FLV")
+        studio.game.media_question.media = Path("clip.FLV")
         handler = MediaView(hass)
         key = studio.media_key
         hass.async_add_executor_job = AsyncMock(return_value=Path("converted.mp4"))
@@ -449,38 +843,9 @@ class AdapterTest(unittest.IsolatedAsyncioTestCase):
         with self.assertRaises(HTTPNotFound):
             await handler.get(None, key)
 
-    async def test_guest_access(self):
-        hass, host = Mock(), Mock()
-        studio = Studio(hass)
-        hass.data = {"slimste_mens": studio}
-        studio.packs, studio.errors = load_packs(ROOT / "slimste_mens/games")
-        await studio.change("start", {"pack":"quizavond", "names":["A"]}, 0)
-        await studio.change("screen", {"value":"question"}, 1)
-        view = GuestView(hass)
-        with self.assertRaises(HTTPNotFound):
-            await view.get(None, "unknown")
-        guest_link(hass, host, {"id":1, "enable":True})
-        key = studio.guest_key
-        self.assertEqual(host.send_result.call_args.args[1], "/api/slimste_mens/guest/" + key)
-        data = json.loads((await view.get(None, key)).body)
-        self.assertTrue(all(a["text"] is None for a in data["answers"]))
-        self.assertNotIn("sets", data)
-        self.assertNotIn("cast_url", data)
-        guest_link(hass, host, {"id":2, "enable":False})
-        with self.assertRaises(HTTPNotFound):
-            await view.get(None, key)
-
     async def test_cast_confirmation(self):
         hass = Mock()
         studio = Studio(hass)
-        studio.packs, studio.errors = {}, []
-        with patch.dict(Studio.view.__globals__, get_url=Mock(return_value="https://quiz.test:8443/")) as scope:
-            resolve = scope["get_url"]
-            self.assertEqual(studio.view(True)["cast_url"], "https://quiz.test:8443/slimste-mens-tv/spel")
-            self.assertNotIn("cast_url", studio.view(False))
-            resolve.assert_called_once_with(hass, require_ssl=True, prefer_external=True)
-            resolve.side_effect = ValueError
-            self.assertIsNone(studio.view(True)["cast_url"])
         hass.data = {"slimste_mens": studio}
         host, tv = Mock(), Mock(subscriptions={})
         request = {"id": 1, "entity_id": "media_player.tv"}

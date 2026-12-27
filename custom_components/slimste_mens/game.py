@@ -3,6 +3,7 @@
 from dataclasses import asdict, dataclass, field
 from math import ceil
 import re
+import secrets
 
 from .packs import Pack, items, label, number
 
@@ -17,12 +18,24 @@ class Session:
     remaining: float = 0
     deadline: float | None = None
     replay: int = 0
+    video_token: str | None = None
+    video_seen: bool = False
+    video_handoff: bool = False
+    video_paused: bool = False
+    video_volume: int = 100
+    video_muted: bool = False
+    video_mute_id: int = 0
+    video_skipped: bool = False
     passed: list[int] = field(default_factory=list)
     # Each entry maps an answer to a player index, or -1 for a plain reveal.
     reveals: dict[str, dict[str, int]] = field(default_factory=dict)
     # Actual score changes, including capped deductions in the final.
     awards: dict[str, dict[str, list]] = field(default_factory=dict)
     finalists: list[int] = field(default_factory=list)
+    final_mode: str = "bottom"
+    final_started: bool = False
+    final_review: bool = False
+    review_index: int = 0
     # First image index -> players in turn order. -1 closes the gallery.
     galleries: dict[str, list[int]] = field(default_factory=dict)
 
@@ -48,7 +61,7 @@ class Game:
         name = self.question.category.casefold()
         if re.fullmatch(r"3[ -]*6[ -]*9", name):
             return "369"
-        return name.removeprefix("het ")
+        return "galerij" if name == "gallerij" else name.removeprefix("het ")
 
     @property
     def round_position(self):
@@ -73,6 +86,16 @@ class Game:
     @property
     def memory(self):
         return len(self.gallery_turns) > 1
+
+    @property
+    def gallery_done(self):
+        return self.memory and (-1 in self.gallery_turns or not self._open_answers())
+
+    @property
+    def media_question(self):
+        if self.state.screen == "review":
+            return self.pack.questions[self.gallery[self.state.review_index]]
+        return self.question
 
     def _answer_slots(self):
         if self.memory:
@@ -106,8 +129,9 @@ class Game:
         eligible = sorted((i for i, score in enumerate(s.scores) if score > 0),
                           key=s.scores.__getitem__)
         if self.rule == "finale":
-            if not s.finalists:
-                s.finalists = eligible[:2]
+            if not s.final_started and s.final_mode != "custom":
+                s.finalists = sorted(eligible, key=s.scores.__getitem__,
+                                     reverse=s.final_mode == "top")[:2]
             eligible = [i for i in eligible if i in s.finalists]
         elif self.rule not in ("open deur", "puzzel", "galerij", "collectief geheugen"):
             return
@@ -141,6 +165,8 @@ class Game:
             if pack.fingerprint == saved["fingerprint"]:
                 game = cls(pack, saved["session"]["names"])
                 game.state = Session(**saved["session"])
+                if "final_started" not in saved["session"] and game.state.finalists:
+                    game.state.final_started = True
                 if game.rule == "369":
                     game.state.deadline = None
                 if game.rule == "finale" and not game.state.finalists:
@@ -168,10 +194,41 @@ class Game:
     def _start_turn(self, now):
         s = self.state
         if (self.pack.start_seconds and s.screen == "question" and self.rule != "369"
+                and not self.waiting_for_video
                 and not self._finished(now)
                 and s.deadline is None and s.scores[s.active] > 0
                 and -1 not in self.gallery_turns and self._open_answers()):
             s.deadline = now + s.scores[s.active]
+
+    @property
+    def video_intro(self):
+        return self.rule in ("open deur", "collectief geheugen") and self.question.kind == "video"
+
+    @property
+    def waiting_for_video(self):
+        """Only the opening playback can delay the first player's clock."""
+        s = self.state
+        return bool(s.video_token and self.video_intro and not s.video_seen and not s.video_handoff)
+
+    def video_ended(self, token, now, *, skipped=False):
+        s = self.state
+        if not token or token != s.video_token or s.screen != "question":
+            return False
+        start_clock = self.waiting_for_video
+        s.video_token = None
+        s.video_seen = True
+        s.video_paused = False
+        s.video_skipped = skipped
+        if start_clock:
+            self._start_turn(now)
+        return True
+
+    def _switch_player(self, player, now):
+        s = self.state
+        if s.screen == "question" and self.video_intro:
+            s.video_handoff = True
+        s.active = player
+        self._start_turn(now)
 
     def adjust(self, player, amount, now):
         s = self.state
@@ -197,7 +254,37 @@ class Game:
     def apply(self, action, args, now):
         s, q = self.state, self.question
         value = args.get("value")
-        if action == "active":
+        if action == "screen" and value in ("final_review", "winner"):
+            if not (self.rule == "finale" and s.final_started and len(s.finalists) == 2
+                    and (self._finished(now) or s.screen == "final")):
+                raise ValueError("De finale is nog bezig")
+            self.pause(now)
+            s.final_review = value == "final_review"
+            return
+        if s.final_review:
+            raise ValueError("Sluit eerst de laatste vraag")
+        if s.screen == "review" and action not in ("review", "screen", "move"):
+            raise ValueError("Sluit eerst de oplossingen")
+        if action == "review" and self.memory:
+            s.review_index = number(value, 0, len(self.gallery) - 1)
+            self.pause(now)
+            # Once the solutions are visible, remaining recall turns are closed.
+            if -1 not in self.gallery_turns:
+                self.gallery_turns.append(-1)
+            s.screen = "review"
+        elif action == "finalists" and self.rule == "finale" and not s.final_started:
+            if value in ("top", "bottom"):
+                s.final_mode = value
+            elif isinstance(value, list) and len(value) == 2:
+                pair = [number(i, 0, len(s.names) - 1) for i in value]
+                if pair[0] == pair[1] or any(s.scores[i] <= 0 for i in pair):
+                    raise ValueError("Kies twee verschillende spelers met speeltijd")
+                s.final_mode, s.finalists = "custom", pair
+            else:
+                raise ValueError("Kies twee finalisten")
+            self._select_starter()
+            s.screen = "round"
+        elif action == "active":
             player = number(value, 0, len(s.names) - 1)
             if self.gallery_turns and player != s.active:
                 raise ValueError("Gebruik Pas om de galerij door te spelen")
@@ -207,11 +294,12 @@ class Game:
                 if self.pack.start_seconds:
                     self.pause(now)
                     s.passed.clear()
-                s.active = player
-                self._start_turn(now)
+                self._switch_player(player, now)
         elif action == "adjust":
             player = number(args.get("player"), 0, len(s.names) - 1)
             self.adjust(player, number(value, -999, 999), now)
+            if self.rule == "finale" and not s.final_started:
+                self._select_starter()
             if self._finished(now):
                 self.pause(now)
         elif action == "move":
@@ -223,6 +311,10 @@ class Game:
                 if owner is not None:
                     s.active = owner if owner >= 0 else (s.active + 1) % len(s.names)
             s.index = index
+            s.video_token = None
+            s.video_seen = False
+            s.video_handoff = False
+            s.video_paused = s.video_skipped = False
             self._select_starter()
             s.passed.clear()
             turns = self.gallery_turns
@@ -232,14 +324,25 @@ class Game:
                 if self.memory:
                     s.index = self.gallery[-1]
             s.remaining, s.deadline = self.question.seconds, None
-            s.screen = "scores"
-        elif action == "screen" and value in ("title", "scores", "question", "final"):
+            new_round = q.round_number != self.question.round_number
+            choose_pair = self.rule == "finale" and not s.final_started
+            s.screen = "round" if new_round or choose_pair else "scores"
+        elif action == "screen" and value in ("title", "scores", "round", "question", "final"):
+            if value == "question" and self.rule == "finale" and not s.final_started:
+                self._select_starter()
+                if self._finished(now):
+                    raise ValueError("Kies twee finalisten met speeltijd")
+                s.final_started = True
             s.screen = value
             if value == "question":
+                if q.kind == "video" and not s.video_seen and not s.video_token:
+                    s.video_token = secrets.token_urlsafe()
                 if self.gallery:
                     s.galleries.setdefault(str(self.gallery.start), [s.active])
                 self._start_turn(now)
             else:
+                s.video_token = None
+                s.video_paused = False
                 self.pause(now)
         elif s.screen != "question":
             raise ValueError("Toon eerst de vraag")
@@ -255,8 +358,7 @@ class Game:
                 raise ValueError("Geen andere spelers meer voor deze vraag")
             self.pause(now)
             s.passed.append(s.active)
-            s.active = player
-            self._start_turn(now)
+            self._switch_player(player, now)
         elif action in ("award", "reveal"):
             slots = self._answer_slots()
             index, key = slots[number(value, 0, len(slots) - 1)]
@@ -291,7 +393,7 @@ class Game:
                 self.pause(now)
         elif action == "clock":
             if self.pack.start_seconds:
-                if self.rule == "369" or self._finished(now):
+                if self.waiting_for_video or self.rule == "369" or self._finished(now):
                     raise ValueError("Geen speeltijd in deze fase")
                 if not self.time_left(now):
                     raise ValueError("De speeltijd is op")
@@ -307,8 +409,21 @@ class Game:
                 s.remaining, s.deadline = s.deadline - now, None
         elif action == "reset_clock" and not self.pack.start_seconds:
             s.remaining, s.deadline = q.seconds, None
+        elif action == "video_volume" and s.video_token:
+            s.video_volume = number(value, 0, 100)
+        elif action == "video_mute" and s.video_token:
+            s.video_muted = bool(number(value, 0, 1))
+            # A local click or autoplay policy may have changed the TV independently.
+            s.video_mute_id += 1
+        elif action in ("video_pause", "video_resume", "video_skip") and s.video_token:
+            if action == "video_skip":
+                self.video_ended(s.video_token, now, skipped=True)
+            else:
+                s.video_paused = action == "video_pause"
         elif action == "replay" and q.kind == "video":
             s.replay += 1
+            s.video_paused = s.video_skipped = False
+            s.video_token = secrets.token_urlsafe()
         else:
             raise ValueError("Ongeldige actie")
 
@@ -330,18 +445,36 @@ class Game:
             result["pack"] = self.pack.key
             result["next_player"] = self.next_player() if self.pack.start_seconds and not self._finished(now) else None
         if self.rule == "finale":
-            result.update(finalists=s.finalists, finished=self._finished(now))
+            result.update(finalists=s.finalists, finished=self._finished(now),
+                          final_mode=s.final_mode, choose_finalists=not s.final_started)
+            if s.final_review:
+                result.update(screen="final_review", prompt=q.prompt, running=False,
+                              answers=[self._answer_view(str(s.index), str(i), True)
+                                       for i in range(len(q.answers))])
+                return result
+            # Keep the quizmaster's question available for scoring corrections.
+            if not host and s.final_started and len(s.finalists) == 2 and result["finished"]:
+                result["screen"] = "final"
+                return result
+        if s.screen == "review":
+            picture = self.media_question
+            result.update(gallery=True, gallery_done=True, gallery_start=self.gallery.start,
+                          review_index=s.review_index, kind=picture.kind, prompt=picture.answers[0],
+                          answers=[], clues=[], replay=s.replay, points=0)
+            return result
         if host or s.screen == "question":
+            if self.waiting_for_video:
+                result["waiting_video"] = True
             shown = s.reveals.get(str(s.index), {})
             if self.gallery:
                 result.update(gallery=True, memory=self.memory,
-                              gallery_done=-1 in self.gallery_turns or (self.memory and not self._open_answers()),
+                              gallery_done=self.gallery_done,
                               gallery_locked=bool(self.gallery_turns),
                               gallery_start=self.gallery.start)
                 if host and not self.memory and s.index < self.gallery[-1]:
                     result["next_player"] = None
             result.update(
-                prompt=re.sub(r"\s*\(10/10\)$", "", q.prompt) if self.memory else q.prompt,
+                prompt="" if self.memory else q.prompt,
                 kind=None if self.memory else q.kind, replay=s.replay, points=self.reward(),
                 untimed=self.rule == "369",
                 seconds=max(self.pack.start_seconds, remaining) if self.pack.start_seconds else q.seconds,
@@ -350,6 +483,19 @@ class Game:
                 groups=[group if str(group) in shown else None for group in q.groups],
                 answers=[self._answer_view(index, key, host) for index, key in self._answer_slots()],
             )
+            if s.video_token:
+                result.update(video_live=True, video_paused=s.video_paused,
+                              video_volume=s.video_volume, video_muted=s.video_muted,
+                              video_mute_id=s.video_mute_id)
+            if not host and q.kind == "video":
+                if s.video_token:
+                    result["video_token"] = s.video_token
+                    del result["prompt"]
+                    result.update(answers=[], clues=[], groups=[])
+                else:
+                    result.update(video_complete=True, video_skipped=s.video_skipped)
+            if not host and self.rule == "galerij" and q.kind == "image" and not self.memory:
+                result.update(gallery=True, prompt="")
         return result
 
     def _answer_view(self, index, key, host):

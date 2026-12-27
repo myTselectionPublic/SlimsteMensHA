@@ -5,7 +5,6 @@ from datetime import timedelta
 import logging
 from pathlib import Path
 import secrets
-import shutil
 from time import time
 
 from aiohttp import web
@@ -14,25 +13,17 @@ from homeassistant.components.http import HomeAssistantView, StaticPathConfig
 from homeassistant.components.http.auth import async_sign_path
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import config_validation as cv
-from homeassistant.helpers.network import NoURLAvailableError, get_url
 from homeassistant.helpers.storage import Store
 
+from .demo_install import initial_packs
 from .game import Game
-from .packs import VIDEO_TYPES, load_packs
+from .packs import VIDEO_TYPES, number
 from .video import convert_video
 
 DOMAIN = "slimste_mens"
 CONFIG_SCHEMA = cv.empty_config_schema(DOMAIN)
 MEDIA = "/api/slimste_mens/media"
 TV_VIEW = {"dashboard_path": "slimste-mens-tv", "view_path": "spel"}
-
-
-def initial_packs(root):
-    """Keep editable sets outside the component, including on HACS updates."""
-    root.mkdir(exist_ok=True, parents=True)
-    if not any(root.iterdir()):
-        shutil.copytree(Path(__file__).with_name("demo"), root / "quizavond")
-    return load_packs(root)
 
 
 class Studio:
@@ -45,29 +36,26 @@ class Studio:
         self.video_lock = asyncio.Lock()
         self.listeners = set()
         self.cast_check = None
-        self.guest_key = None
         self.game = None
         self.revision = 0
         self.media_key = secrets.token_urlsafe()
+        self.video_progress = None
 
     async def scan(self, *, initial=False):
         root = Path(self.hass.config.path(DOMAIN, "games"))
         self.packs, self.errors = await self.hass.async_add_executor_job(
-            initial_packs if initial else load_packs, root
+            initial_packs, root, initial
         )
 
     def view(self, host):
         data = self.game.snapshot(host, time()) if self.game else {"screen": "empty"}
         if host:
-            # Match the HTTPS base selected by cast.show_lovelace_view.
-            try:
-                base = get_url(self.hass, require_ssl=True, prefer_external=True)
-            except NoURLAvailableError:
-                data["cast_url"] = None
-            else:
-                data["cast_url"] = f"{base.rstrip('/')}/{TV_VIEW['dashboard_path']}/{TV_VIEW['view_path']}"
             data.update(sets={k: p.title for k, p in self.packs.items()},
                         errors=self.errors, revision=self.revision)
+            if data.get("video_live") and self.video_progress:
+                data["playback"] = self.video_progress
+        elif data.get("video_live") and self.video_progress:
+            data["video_position_ms"] = self.video_progress["position_ms"]
         if data.get("kind"):
             data["media"] = async_sign_path(
                 self.hass, f"{MEDIA}/{self.media_key}", timedelta(hours=4)
@@ -78,10 +66,28 @@ class Studio:
                 )
         return data
 
+    @callback
+    def report_video(self, token, remaining, duration, position_ms, playing, muted, duration_ms):
+        """Forward TV playback without saving the session or invalidating controls."""
+        if (not self.game or not token or token != self.game.state.video_token
+                or not 0 <= remaining <= duration or duration <= 0
+                or not 0 <= position_ms <= duration_ms <= duration * 1000
+                or duration_ms <= 0):
+            return
+        progress = {"remaining": remaining, "duration": duration,
+                    "position_ms": position_ms, "playing": playing, "muted": muted,
+                    "duration_ms": duration_ms}
+        if progress == self.video_progress:
+            return
+        self.video_progress = progress
+        for listener in tuple(self.listeners):
+            listener(progress)
+
     async def video_ended(self, token):
         async with self.lock:
             if (self.hass.data.get(DOMAIN) is self and self.game
                     and self.game.video_ended(token, time())):
+                self.video_progress = None
                 self._publish()
 
     def _publish(self):
@@ -97,7 +103,9 @@ class Studio:
                 raise ValueError("De quiz is niet actief")
             if revision != self.revision:
                 raise ValueError("Het spel is intussen gewijzigd. Probeer opnieuw.")
-            previous = self.game.question if self.game else None
+            previous = self.game.media_question if self.game else None
+            reviewing = self.game and self.game.state.screen == "review"
+            previous_token = self.game.state.video_token if self.game else None
             if action == "reload":
                 await self.scan()
                 if not self.game:
@@ -107,53 +115,30 @@ class Studio:
                 if not isinstance(key, str) or key not in self.packs:
                     raise ValueError("Kies een spelset")
                 self.game = Game(self.packs[key], args.get("names"))
-                self.guest_key = None
+                self.game.state.screen = "round"
+            elif action == "video_seek":
+                if not previous_token or not self.video_progress:
+                    raise ValueError("Wacht tot de video op de tv geladen is")
+                duration = self.video_progress["duration_ms"]
+                target = number(args.get("value"), 0, duration)
+                # Ignore delayed position and end events from before the seek.
+                self.game.state.video_token = secrets.token_urlsafe()
+                self.video_progress = dict(
+                    self.video_progress, position_ms=target,
+                    remaining=(duration - target + 999) // 1000,
+                    playing=not self.game.state.video_paused,
+                )
             elif self.game:
                 self.game.apply(action, args, time())
             else:
                 raise ValueError("Geen spelset geladen")
             if self.game:
-                if self.game.question is not previous or action == "start":
+                if action != "video_seek" and self.game.state.video_token != previous_token:
+                    self.video_progress = None
+                if (self.game.media_question is not previous or action == "start"
+                        or reviewing != (self.game.state.screen == "review")):
                     self.media_key = secrets.token_urlsafe()
             self._publish()
-
-
-@websocket_api.websocket_command({"type": "slimste_mens/guest", "enable": bool})
-@websocket_api.require_admin
-@callback
-def guest_link(hass, connection, msg):
-    """Grant a signed GET for the player snapshot only, replacing any earlier link."""
-    studio = hass.data[DOMAIN]
-    if msg["enable"] and not studio.game:
-        connection.send_error(msg["id"], "no_game", "Start eerst een spel.")
-        return
-    studio.guest_key = secrets.token_urlsafe() if msg["enable"] else None
-    path = None
-    if studio.guest_key:
-        path = async_sign_path(
-            hass, f"/api/slimste_mens/guest/{studio.guest_key}", timedelta(hours=4)
-        )
-    connection.send_result(msg["id"], path)
-
-
-class GuestView(HomeAssistantView):
-    """Keep normal HA authentication, including its expiring signed URLs."""
-
-    url = "/api/slimste_mens/guest/{key}"
-    name = "api:slimste_mens:guest"
-
-    def __init__(self, hass):
-        self.hass = hass
-
-    async def get(self, request, key):
-        studio = self.hass.data.get(DOMAIN)
-        if not studio or not studio.guest_key or key != studio.guest_key:
-            raise web.HTTPNotFound
-        if request is not None and (token := request.headers.get("X-Quiz-Video-Ended")):
-            await studio.video_ended(token)
-        data = studio.view(False)
-        data["revision"] = studio.revision
-        return web.json_response(data, headers={"Cache-Control": "private, no-store"})
 
 
 class MediaView(HomeAssistantView):
@@ -170,9 +155,10 @@ class MediaView(HomeAssistantView):
         game = studio.game if studio else None
         fallback = key.endswith(".mp4")
         key = key.removesuffix(".mp4")
-        if not game or key != studio.media_key or not game.question.media or game.memory:
+        if (not game or key != studio.media_key or not game.media_question.media
+                or (game.memory and game.state.screen != "review")):
             raise web.HTTPNotFound
-        path = game.question.media
+        path = game.media_question.media
         headers = {"Cache-Control": "private, no-store"}
         if fallback:
             if path.suffix.lower() not in VIDEO_TYPES:
@@ -206,8 +192,11 @@ def subscribe(hass, connection, msg):
         return
 
     @callback
-    def push():
-        connection.send_event(msg["id"], studio.view(host))
+    def push(progress=None):
+        if progress is None:
+            connection.send_event(msg["id"], studio.view(host))
+        elif host:
+            connection.send_event(msg["id"], {"video_progress": progress, "revision": studio.revision})
 
     studio.listeners.add(push)
     connection.subscriptions[msg["id"]] = lambda: studio.listeners.discard(push)
@@ -216,6 +205,19 @@ def subscribe(hass, connection, msg):
     if not host and studio.cast_check:
         initial["cast_check"] = studio.cast_check[0]
     connection.send_event(msg["id"], initial)
+
+
+@websocket_api.websocket_command({
+    "type": "slimste_mens/video_progress", "token": str, "remaining": int, "duration": int,
+    "position_ms": int, "playing": bool, "muted": bool, "duration_ms": int,
+})
+@callback
+def video_progress(hass, connection, msg):
+    studio = hass.data.get(DOMAIN)
+    if studio:
+        studio.report_video(msg["token"], msg["remaining"], msg["duration"],
+                            msg["position_ms"], msg["playing"], msg["muted"], msg["duration_ms"])
+    connection.send_result(msg["id"])
 
 
 @websocket_api.websocket_command({"type": "slimste_mens/video_ended", "token": str})
@@ -291,15 +293,14 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
     """Register routes once, independently of entry reloads."""
     await hass.http.async_register_static_paths([
         StaticPathConfig(f"/slimste_mens/{file}", str(Path(__file__).with_name(file)), False)
-        for file in ("cards.js", "title.png", "guest.html")
+        for file in ("cards.js", "title.png")
     ])
     hass.http.register_view(MediaView(hass))
-    hass.http.register_view(GuestView(hass))
-    websocket_api.async_register_command(hass, guest_link)
     websocket_api.async_register_command(hass, subscribe)
     websocket_api.async_register_command(hass, cast)
     websocket_api.async_register_command(hass, cast_ready)
     websocket_api.async_register_command(hass, video_ended)
+    websocket_api.async_register_command(hass, video_progress)
     websocket_api.async_register_command(hass, control)
     if DOMAIN in config and not hass.config_entries.async_entries(DOMAIN):
         hass.async_create_task(hass.config_entries.flow.async_init(

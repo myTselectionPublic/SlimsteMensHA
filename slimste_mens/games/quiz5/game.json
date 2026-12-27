@@ -3,6 +3,116 @@
   "start_seconds": 60,
   "rounds": [
     {
+      "name": "3-6-9",
+      "questions": [
+        {
+          "prompt": "Hoe heet de vrouw van Xavier Waterslaeghers in FC De Kampioenen?",
+          "answers": [
+            "Carmen"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "In welke stad kan je een boottochtje maken op de reien?",
+          "answers": [
+            "Brugge"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Een boer heeft zeventien schapen. Op negen na lopen ze allemaal weg. Hoeveel heeft hij er nog?",
+          "answers": [
+            "9"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welke noot zit er in het midden van een Ferrero Rocher?",
+          "answers": [
+            "Een hazelnoot"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoe heet de buurman van de familie Simpson die om de haverklap 'diddly' zegt?",
+          "answers": [
+            "Ned Flanders"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welke letter staat op de plaats van de Q als je van een qwerty- naar een azertyklavier overschakelt?",
+          "answers": [
+            "A"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoeveel minuten duurt een helft van een gewone voetbalwedstrijd zonder blessuretijd?",
+          "answers": [
+            "45 minuten"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welke Belgische zanger werd geboren als Arnold Hintjens?",
+          "answers": [
+            "Arno"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoe heet de opening in het midden van de iris van je oog?",
+          "answers": [
+            "De pupil"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welk land heeft een esdoornblad op zijn vlag?",
+          "answers": [
+            "Canada"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welke kleur heeft de trui van de leider in het puntenklassement van de Ronde van Frankrijk?",
+          "answers": [
+            "Groen"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Wat is de familienaam van de vier broers die in de strips van Lucky Luke telkens uit de gevangenis ontsnappen?",
+          "answers": [
+            "Dalton"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welke stad wordt ook wel de eeuwige stad genoemd?",
+          "answers": [
+            "Rome"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoe noem je een woord dat hetzelfde betekent als een ander woord?",
+          "answers": [
+            "Een synoniem"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoe heet het plein in Brussel waarop zowel het stadhuis als het Broodhuis staat?",
+          "answers": [
+            "De Grote Markt"
+          ],
+          "points": 10
+        }
+      ]
+    },
+    {
       "name": "Open deur",
       "questions": [
         {

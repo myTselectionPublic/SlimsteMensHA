@@ -3,6 +3,116 @@
   "start_seconds": 60,
   "rounds": [
     {
+      "name": "3-6-9",
+      "questions": [
+        {
+          "prompt": "Hoe heet het witte hondje van Kuifje?",
+          "answers": [
+            "Bobbie"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welke rivier stroomt door Antwerpen?",
+          "answers": [
+            "De Schelde"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Je haalt in een wielerwedstrijd de tweede in. Op welke plaats lig je dan?",
+          "answers": [
+            "De tweede plaats"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Wat voor dier is Flip, de gevleugelde vriend van Jommeke?",
+          "answers": [
+            "Een papegaai"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welke kleur heeft de bovenste baan van de Nederlandse vlag?",
+          "answers": [
+            "Rood"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "In welke Belgische stad staat de Sint-Romboutstoren?",
+          "answers": [
+            "Mechelen"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoeveel ogen staan er in totaal op een gewone dobbelsteen?",
+          "answers": [
+            "21"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welke acteur speelde zowel Forrest Gump als de schipbreukeling in Cast Away?",
+          "answers": [
+            "Tom Hanks"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoe heet het streepje boven de n in het Spaanse woord España?",
+          "answers": [
+            "Een tilde"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Van welke vrucht wordt guacamole gemaakt?",
+          "answers": [
+            "Avocado"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welke Belgische wielrenner kreeg de bijnaam De Kannibaal?",
+          "answers": [
+            "Eddy Merckx"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoe heet het gedeelte van een krant waarin staat wie de krant maakt en uitgeeft?",
+          "answers": [
+            "Het colofon"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "In welke sport kan je met drie pijltjes 180 punten gooien?",
+          "answers": [
+            "Darts"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welke planeet is genoemd naar de Romeinse god van de oorlog?",
+          "answers": [
+            "Mars"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welke Vlaamse schrijver schreef de roman De helaasheid der dingen?",
+          "answers": [
+            "Dimitri Verhulst"
+          ],
+          "points": 10
+        }
+      ]
+    },
+    {
       "name": "Open deur",
       "questions": [
         {

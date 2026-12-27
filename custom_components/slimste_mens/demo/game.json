@@ -1,72 +1,661 @@
 {
   "title": "Quizavond",
-  "start_seconds": 90,
+  "start_seconds": 60,
   "rounds": [
     {
-      "name": "Opwarmer",
+      "name": "3-6-9",
       "questions": [
         {
           "prompt": "Welke rivier stroomt door Parijs?",
-          "answers": ["De Seine"],
-          "seconds": 15
+          "answers": [
+            "De Seine"
+          ]
         },
         {
-          "prompt": "Welke drie landen vormen de Benelux?",
-          "answers": ["België", "Nederland", "Luxemburg"],
-          "seconds": 20
-        }
-      ]
-    },
-    {
-      "name": "Scherp gezien",
-      "questions": [
+          "prompt": "Hoe heet de hoofdstad van Portugal?",
+          "answers": [
+            "Lissabon"
+          ]
+        },
         {
           "prompt": "Welk dier zit er verstopt in deze vormen?",
-          "answers": ["Een vos"],
-          "points": 15,
+          "answers": [
+            "Een vos"
+          ],
+          "points": 10,
           "media": "media/01.png"
         },
         {
           "prompt": "Hoe vaak verschijnt er een gele ster?",
-          "answers": ["Vier keer"],
-          "seconds": 20,
-          "points": 15,
+          "answers": [
+            "Vier keer"
+          ],
           "media": "media/02.mp4"
+        },
+        {
+          "prompt": "Welke kleur krijg je als je blauwe en gele verf mengt?",
+          "answers": [
+            "Groen"
+          ]
+        },
+        {
+          "prompt": "Welk land ligt tussen Spanje en Frankrijk in de Pyreneeën?",
+          "answers": [
+            "Andorra"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoeveel zijden heeft een zeshoek?",
+          "answers": [
+            "Zes"
+          ]
+        },
+        {
+          "prompt": "Van welke vrucht maak je guacamole?",
+          "answers": [
+            "Avocado"
+          ]
+        },
+        {
+          "prompt": "Welke planeet staat bekend als de rode planeet?",
+          "answers": [
+            "Mars"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welke taal spreekt men in Brazilië als officiële taal?",
+          "answers": [
+            "Portugees"
+          ]
+        },
+        {
+          "prompt": "Hoe heet het jong van een paard?",
+          "answers": [
+            "Een veulen"
+          ]
+        },
+        {
+          "prompt": "Hoeveel minuten zitten er in drie kwartier?",
+          "answers": [
+            "45"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welk instrument heeft 88 toetsen bij de standaarduitvoering en wordt met hamertjes bespeeld?",
+          "answers": [
+            "Piano"
+          ]
+        },
+        {
+          "prompt": "In welke Belgische stad staat het Atomium?",
+          "answers": [
+            "Brussel"
+          ]
+        },
+        {
+          "prompt": "Welk getal krijg je als je alle ogen van één gewone dobbelsteen optelt?",
+          "answers": [
+            "21"
+          ],
+          "points": 10
         }
       ]
     },
     {
-      "name": "De rode draad",
+      "name": "Open deur",
       "questions": [
         {
-          "prompt": "Welk woord past vóór elk van deze woorden?",
-          "clues": ["koek", "sap", "boom", "taart", "moes", "schil"],
-          "answers": ["Appel"],
-          "points": 25
+          "prompt": "Welke vier planeten staan het dichtst bij de zon?",
+          "answers": [
+            "Mercurius",
+            "Venus",
+            "Aarde",
+            "Mars"
+          ],
+          "points": 20,
+          "media": "media/deur1.mp4"
+        },
+        {
+          "prompt": "Met welke vier landen deelt België een landgrens?",
+          "answers": [
+            "Frankrijk",
+            "Nederland",
+            "Duitsland",
+            "Luxemburg"
+          ],
+          "points": 20,
+          "media": "media/deur2.mp4"
+        },
+        {
+          "prompt": "Welke vier toernooien vormen samen de Grand Slam?",
+          "answers": [
+            "Australian Open",
+            "Roland Garros",
+            "Wimbledon",
+            "US Open"
+          ],
+          "points": 20,
+          "media": "media/deur3.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Puzzel",
+      "questions": [
+        {
+          "prompt": "Welke drie steden zoeken we?",
+          "answers": [
+            "Parijs",
+            "Londen",
+            "Rome"
+          ],
+          "points": 30,
+          "clues": [
+            "Louvre",
+            "Big Ben",
+            "Colosseum",
+            "Tiber",
+            "Montmartre",
+            "Tower Bridge",
+            "Eiffeltoren",
+            "Thames",
+            "Trevi",
+            "Buckingham Palace",
+            "Champs-Élysées",
+            "Pantheon"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            3,
+            1,
+            2,
+            1,
+            2,
+            3,
+            2,
+            1,
+            3
+          ]
         },
         {
           "prompt": "Welke drie sporten herken je?",
-          "clues": ["service", "pedaal", "vrijeslag", "keerpunt", "deuce", "peloton", "racket", "demarrage", "vlinderslag", "tijdrit", "breakpoint", "duikbril"],
-          "groups": [1, 2, 3, 3, 1, 2, 1, 2, 3, 2, 1, 3],
-          "answers": ["Tennis", "Wielrennen", "Zwemmen"],
-          "points": 15
+          "answers": [
+            "Tennis",
+            "Wielrennen",
+            "Zwemmen"
+          ],
+          "points": 30,
+          "clues": [
+            "service",
+            "pedaal",
+            "vrije slag",
+            "keerpunt",
+            "deuce",
+            "peloton",
+            "racket",
+            "demarrage",
+            "vlinderslag",
+            "tijdrit",
+            "breakpoint",
+            "duikbril"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            3,
+            1,
+            2,
+            1,
+            2,
+            3,
+            2,
+            1,
+            3
+          ]
+        },
+        {
+          "prompt": "Welk woord past telkens vóór vier andere woorden?",
+          "answers": [
+            "Appel",
+            "Regen",
+            "Fiets"
+          ],
+          "points": 30,
+          "clues": [
+            "koek",
+            "boog",
+            "bel",
+            "pad",
+            "moes",
+            "jas",
+            "boom",
+            "bui",
+            "slot",
+            "druppel",
+            "taart",
+            "pomp"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            3,
+            1,
+            2,
+            1,
+            2,
+            3,
+            2,
+            1,
+            3
+          ]
         }
       ]
     },
     {
-      "name": "De eindsprint",
+      "name": "Galerij",
       "questions": [
         {
-          "prompt": "Noem de vier planeten die het dichtst bij de zon staan.",
-          "answers": ["Mercurius", "Venus", "Aarde", "Mars"],
-          "seconds": 25,
-          "points": 15
+          "prompt": "Welk land hoort bij deze vlag? (1/10)",
+          "answers": [
+            "België"
+          ],
+          "points": 15,
+          "media": "media/reeks1-1.png"
         },
         {
+          "prompt": "Welk land hoort bij deze vlag? (2/10)",
+          "answers": [
+            "Japan"
+          ],
+          "points": 15,
+          "media": "media/reeks1-2.png"
+        },
+        {
+          "prompt": "Welk land hoort bij deze vlag? (3/10)",
+          "answers": [
+            "Italië"
+          ],
+          "points": 15,
+          "media": "media/reeks1-3.png"
+        },
+        {
+          "prompt": "Welk land hoort bij deze vlag? (4/10)",
+          "answers": [
+            "Duitsland"
+          ],
+          "points": 15,
+          "media": "media/reeks1-4.png"
+        },
+        {
+          "prompt": "Welk land hoort bij deze vlag? (5/10)",
+          "answers": [
+            "Ierland"
+          ],
+          "points": 15,
+          "media": "media/reeks1-5.png"
+        },
+        {
+          "prompt": "Welk land hoort bij deze vlag? (6/10)",
+          "answers": [
+            "Frankrijk"
+          ],
+          "points": 15,
+          "media": "media/reeks1-6.png"
+        },
+        {
+          "prompt": "Welk land hoort bij deze vlag? (7/10)",
+          "answers": [
+            "Oostenrijk"
+          ],
+          "points": 15,
+          "media": "media/reeks1-7.png"
+        },
+        {
+          "prompt": "Welk land hoort bij deze vlag? (8/10)",
+          "answers": [
+            "Zweden"
+          ],
+          "points": 15,
+          "media": "media/reeks1-8.png"
+        },
+        {
+          "prompt": "Welk land hoort bij deze vlag? (9/10)",
+          "answers": [
+            "Nederland"
+          ],
+          "points": 15,
+          "media": "media/reeks1-9.png"
+        },
+        {
+          "prompt": "Welk land hoort bij deze vlag? (10/10)",
+          "answers": [
+            "Roemenië"
+          ],
+          "points": 15,
+          "media": "media/reeks1-10.png"
+        },
+        {
+          "prompt": "Welk samengesteld woord beelden we uit? (1/10)",
+          "answers": [
+            "Zonnebril"
+          ],
+          "points": 15,
+          "media": "media/reeks2-1.png"
+        },
+        {
+          "prompt": "Welk samengesteld woord beelden we uit? (2/10)",
+          "answers": [
+            "Boekenwurm"
+          ],
+          "points": 15,
+          "media": "media/reeks2-2.png"
+        },
+        {
+          "prompt": "Welk samengesteld woord beelden we uit? (3/10)",
+          "answers": [
+            "Vuurtoren"
+          ],
+          "points": 15,
+          "media": "media/reeks2-3.png"
+        },
+        {
+          "prompt": "Welk samengesteld woord beelden we uit? (4/10)",
+          "answers": [
+            "Paardenbloem"
+          ],
+          "points": 15,
+          "media": "media/reeks2-4.png"
+        },
+        {
+          "prompt": "Welk samengesteld woord beelden we uit? (5/10)",
+          "answers": [
+            "Zeester"
+          ],
+          "points": 15,
+          "media": "media/reeks2-5.png"
+        },
+        {
+          "prompt": "Welk samengesteld woord beelden we uit? (6/10)",
+          "answers": [
+            "Sneeuwman"
+          ],
+          "points": 15,
+          "media": "media/reeks2-6.png"
+        },
+        {
+          "prompt": "Welk samengesteld woord beelden we uit? (7/10)",
+          "answers": [
+            "Oogappel"
+          ],
+          "points": 15,
+          "media": "media/reeks2-7.png"
+        },
+        {
+          "prompt": "Welk samengesteld woord beelden we uit? (8/10)",
+          "answers": [
+            "Vissoep"
+          ],
+          "points": 15,
+          "media": "media/reeks2-8.png"
+        },
+        {
+          "prompt": "Welk samengesteld woord beelden we uit? (9/10)",
+          "answers": [
+            "Kattenoog"
+          ],
+          "points": 15,
+          "media": "media/reeks2-9.png"
+        },
+        {
+          "prompt": "Welk samengesteld woord beelden we uit? (10/10)",
+          "answers": [
+            "Huisdier"
+          ],
+          "points": 15,
+          "media": "media/reeks2-10.png"
+        },
+        {
+          "prompt": "Welk scheikundig element is dit? (1/10)",
+          "answers": [
+            "Zuurstof"
+          ],
+          "points": 15,
+          "media": "media/reeks3-1.png"
+        },
+        {
+          "prompt": "Welk scheikundig element is dit? (2/10)",
+          "answers": [
+            "Goud"
+          ],
+          "points": 15,
+          "media": "media/reeks3-2.png"
+        },
+        {
+          "prompt": "Welk scheikundig element is dit? (3/10)",
+          "answers": [
+            "Zilver"
+          ],
+          "points": 15,
+          "media": "media/reeks3-3.png"
+        },
+        {
+          "prompt": "Welk scheikundig element is dit? (4/10)",
+          "answers": [
+            "IJzer"
+          ],
+          "points": 15,
+          "media": "media/reeks3-4.png"
+        },
+        {
+          "prompt": "Welk scheikundig element is dit? (5/10)",
+          "answers": [
+            "Koolstof"
+          ],
+          "points": 15,
+          "media": "media/reeks3-5.png"
+        },
+        {
+          "prompt": "Welk scheikundig element is dit? (6/10)",
+          "answers": [
+            "Helium"
+          ],
+          "points": 15,
+          "media": "media/reeks3-6.png"
+        },
+        {
+          "prompt": "Welk scheikundig element is dit? (7/10)",
+          "answers": [
+            "Koper"
+          ],
+          "points": 15,
+          "media": "media/reeks3-7.png"
+        },
+        {
+          "prompt": "Welk scheikundig element is dit? (8/10)",
+          "answers": [
+            "Waterstof"
+          ],
+          "points": 15,
+          "media": "media/reeks3-8.png"
+        },
+        {
+          "prompt": "Welk scheikundig element is dit? (9/10)",
+          "answers": [
+            "Natrium"
+          ],
+          "points": 15,
+          "media": "media/reeks3-9.png"
+        },
+        {
+          "prompt": "Welk scheikundig element is dit? (10/10)",
+          "answers": [
+            "Kwik"
+          ],
+          "points": 15,
+          "media": "media/reeks3-10.png"
+        }
+      ]
+    },
+    {
+      "name": "Collectief geheugen",
+      "questions": [
+        {
+          "prompt": "Welke vijf vervoermiddelen zag je?",
+          "answers": [
+            "Trein",
+            "Luchtballon",
+            "Fiets",
+            "Zeilboot",
+            "Helikopter"
+          ],
+          "points": 10,
+          "media": "media/geheugen1.mp4"
+        },
+        {
+          "prompt": "Welke vijf vruchten lagen in de mand?",
+          "answers": [
+            "Citroen",
+            "Kersen",
+            "Ananas",
+            "Druiven",
+            "Watermeloen"
+          ],
+          "points": 10,
+          "media": "media/geheugen2.mp4"
+        },
+        {
+          "prompt": "Welke vijf instrumenten kwamen in beeld?",
+          "answers": [
+            "Trompet",
+            "Viool",
+            "Piano",
+            "Saxofoon",
+            "Gitaar"
+          ],
+          "points": 10,
+          "media": "media/geheugen3.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Finale",
+      "questions": [
+        {
           "prompt": "Welke vijf klinkers zitten er in het woord ‘autotechniek’?",
-          "answers": ["A", "E", "I", "O", "U"],
-          "seconds": 12,
-          "points": 10
+          "answers": [
+            "A",
+            "E",
+            "I",
+            "O",
+            "U"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat zijn de vijf Vlaamse provincies?",
+          "answers": [
+            "Antwerpen",
+            "Limburg",
+            "Oost-Vlaanderen",
+            "Vlaams-Brabant",
+            "West-Vlaanderen"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Welke vijf kleuren hebben de olympische ringen?",
+          "answers": [
+            "Blauw",
+            "Geel",
+            "Zwart",
+            "Groen",
+            "Rood"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Welke vijf landen grenzen aan Zwitserland?",
+          "answers": [
+            "Duitsland",
+            "Frankrijk",
+            "Italië",
+            "Liechtenstein",
+            "Oostenrijk"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Welke vijf spelersposities zijn er in klassiek basketbal?",
+          "answers": [
+            "Point guard",
+            "Shooting guard",
+            "Small forward",
+            "Power forward",
+            "Center"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Welke vijf oceanen onderscheiden we?",
+          "answers": [
+            "Stille Oceaan",
+            "Atlantische Oceaan",
+            "Indische Oceaan",
+            "Noordelijke IJszee",
+            "Zuidelijke Oceaan"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat zijn de vijf klassieke zintuigen?",
+          "answers": [
+            "Zien",
+            "Horen",
+            "Ruiken",
+            "Proeven",
+            "Voelen"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Welke vijf landen behoren tot de Noordse landen?",
+          "answers": [
+            "Denemarken",
+            "Finland",
+            "IJsland",
+            "Noorwegen",
+            "Zweden"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Welke vijf letters komen vóór de F in het alfabet?",
+          "answers": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Welke vijf landen zijn permanent lid van de VN-Veiligheidsraad?",
+          "answers": [
+            "China",
+            "Frankrijk",
+            "Rusland",
+            "Verenigd Koninkrijk",
+            "Verenigde Staten"
+          ],
+          "points": 20
         }
       ]
     }
