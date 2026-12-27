@@ -22,7 +22,8 @@ Deze onofficiële Nederlandstalige quiz bevat de demo **Quizavond** voor drie sp
 
 Gebruik Home Assistant 2026.1 of nieuwer met de frontend en Lovelace ingeschakeld. De installatie is getest met Home Assistant 2026.12.2.
 
-1. **Via HACS** — Zodra deze versie op GitHub staat, open je **HACS → ⋮ → Aangepaste repositories**. Voeg `https://github.com/myTselectionPublic/SlimsteMensHA` toe als **Integratie** en download **De slimste mens ter wereld**. Zie ook de [HACS-handleiding](https://www.hacs.xyz/docs/faq/custom_repositories/).
+1. **Via Marketplace** — Zodra deze versie op GitHub staat, open je **Marketplace → ⋮ → Aangepaste repositories**. Voeg `https://github.com/myTselectionPublic/SlimsteMensHA` toe als **Integratie** en download **De slimste mens ter wereld**. Zie ook de [HACS-handleiding](https://www.hacs.xyz/docs/faq/custom_repositories/).
+  - [![Open Home Assistant en open laadt deze repository in Home Assistant Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg?style=flat-square)](https://my.home-assistant.io/redirect/hacs_repository/?owner=myTselectionPublic&repository=SlimsteMensHA&category=integration)
    **Via een lokaal ZIP-bestand** — Sla HACS over en kopieer alleen de map `custom_components/slimste_mens` uit het archief naar `/config/custom_components/`.
 2. Herstart Home Assistant.
 3. Ga naar **Instellingen → Apparaten & diensten → Integratie toevoegen**. Zoek **De slimste mens ter wereld** en kies **Verzend**.
@@ -37,10 +38,6 @@ Gebruik Home Assistant 2026.1 of nieuwer met de frontend en Lovelace ingeschakel
 
 Als de map met spelsets leeg is, kopieert de integratie de demo naar `/config/slimste_mens/games/quizavond`. Je spelsets staan buiten de integratiemap en blijven bij updates behouden. De integratie levert het titelscherm als `title.png`. Namen, scores en media komen uit het actieve spel.
 
-### Bijwerken
-
-- **Vanaf 1.1** — Bewaar je spelmappen. Home Assistant importeert de oude YAML-configuratie automatisch. Wil je alles via de interface beheren? Verwijder na de import alleen de oude quizconfiguratie, de bijbehorende dashboarddefinities en de handmatig toegevoegde kaartmodule. Herstart daarna Home Assistant. Heb je al een map `quizavond`, kopieer de nieuwe demo dan naar een map met een andere naam.
-- **Vanaf 1.0** — Speel eerst je huidige spel uit. Kopieer de spelsets van `/config/tijdstrijd/games/` naar `/config/slimste_mens/games/`. Verwijder de oude YAML-configuratie en dashboardmodule van de quiz en volg de installatiestappen. De nieuwe versie gebruikt een andere opslagsleutel en begint met een lege sessie.
 
 ### Een spel leiden
 
@@ -211,11 +208,6 @@ Use Home Assistant 2026.1 or later with the frontend and Lovelace enabled. The i
 [New game · choose a quiz set, language and players](docs/new-game-en.png)
 
 At startup the integration installs or updates `/config/slimste_mens/games/quizavond`, even alongside other games. It replaces only a verified, unmodified demo. Changing questions or media, adding files or removing a file preserves your copy. In that case **New game** lists the current bundled version separately as **Quiz night (demo)**. Other game folders are never updated. If you delete the demo folder, the next startup recreates it.
-
-### Upgrade
-
-- **From 1.1** — Keep your game folders. The previous YAML entry imports automatically. To switch entirely to UI management, remove only the old quiz activation, dashboard definitions and manual card resource after the import, then restart. The UI entry will manage the two panels and module.
-- **From 1.0** — Finish your game first. Copy your sets from `/config/tijdstrijd/games/` into `/config/slimste_mens/games/`. Remove the previous quiz YAML entries and dashboard resource, then follow the installation steps. The new storage key starts a fresh session.
 
 ### Play
 
