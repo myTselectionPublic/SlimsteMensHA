@@ -54,6 +54,23 @@ class Studio:
             initial_packs, root, initial, system_language(self.hass)
         )
 
+    def selected_pack(self, args):
+        """Resolve the same quiz and translation for preview and play."""
+        key = args.get("pack")
+        if not isinstance(key, str):
+            raise ValueError("Kies een spelset")
+        # Older clients may still submit the concrete translation key.
+        requested = self.packs.get(key)
+        groups = quiz_groups(self.packs, system_language(self.hass))
+        variants = groups.get(requested.quiz_key if requested else key)
+        if not variants:
+            raise ValueError("Kies een spelset")
+        default = requested.language if requested else None
+        language = args.get("player_language", default or next(iter(variants)))
+        if not isinstance(language, str) or language not in variants:
+            raise ValueError("Kies een geldige speltaal")
+        return variants[language], language
+
     def view(self, host):
         data = self.game.snapshot(host, time()) if self.game else {"screen": "empty"}
         default_language = system_language(self.hass)
@@ -137,20 +154,8 @@ class Studio:
                 if not self.game:
                     self.game = Game.restore(self.packs, await self.store.async_load())
             elif action == "start":
-                key = args.get("pack")
-                groups = quiz_groups(self.packs, system_language(self.hass))
-                if not isinstance(key, str):
-                    raise ValueError("Kies een spelset")
-                # Older clients may still submit the concrete translation key.
-                requested = self.packs.get(key)
-                variants = groups.get(requested.quiz_key if requested else key)
-                if not variants:
-                    raise ValueError("Kies een spelset")
-                default = requested.language if requested else None
-                language = args.get("player_language", default or next(iter(variants)))
-                if not isinstance(language, str) or language not in variants:
-                    raise ValueError("Kies een geldige speltaal")
-                self.game = Game(variants[language], args.get("names"))
+                pack, language = self.selected_pack(args)
+                self.game = Game(pack, args.get("names"))
                 self.game.state.player_language = language
             elif action == "video_seek":
                 if not previous_token or not self.video_progress:
@@ -216,6 +221,30 @@ class MediaView(HomeAssistantView):
         if content_type := VIDEO_TYPES.get(path.suffix.lower()):
             headers["Content-Type"] = content_type
         return web.FileResponse(path, headers=headers)
+
+
+@websocket_api.websocket_command({
+    "type": "slimste_mens/overview", "pack": str, "player_language": str,
+})
+@websocket_api.require_admin
+@callback
+def overview(hass, connection, msg):
+    """Return prompts on demand without publishing or changing the game."""
+    studio = hass.data.get(DOMAIN)
+    if not studio:
+        connection.send_error(msg["id"], "unavailable", "De quiz is niet actief")
+        return
+    try:
+        pack, _ = studio.selected_pack(msg)
+    except ValueError as err:
+        connection.send_error(msg["id"], "invalid_pack", str(err))
+        return
+    rounds = []
+    for q in pack.questions:
+        if not rounds or rounds[-1]["number"] != q.round_number:
+            rounds.append({"number": q.round_number, "name": q.category, "questions": []})
+        rounds[-1]["questions"].append({"prompt": q.prompt, "kind": q.kind})
+    connection.send_result(msg["id"], rounds)
 
 
 @websocket_api.websocket_command({"type": "slimste_mens/subscribe", "host": bool})
@@ -361,6 +390,7 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
     hass.http.register_view(MediaView(hass))
     hass.http.register_view(CreateView(hass))
     websocket_api.async_register_command(hass, subscribe)
+    websocket_api.async_register_command(hass, overview)
     websocket_api.async_register_command(hass, cast)
     websocket_api.async_register_command(hass, cast_ready)
     websocket_api.async_register_command(hass, video_ended)

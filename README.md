@@ -41,6 +41,8 @@ Als de map met spelsets leeg is, kopieert de integratie de demo naar `/config/sl
 
 ### Een spel leiden
 
+Kies in **Nieuw spel** een spelset en taal. Open **Alle vragen bekijken** om per ronde de vragen zonder antwoorden te lezen. Alleen de quizmaster ziet dit overzicht. Het lopende spel gaat gewoon door.
+
 1. Open **Smartest Quizmaster → Nieuw spel**, kies een spelset en scheid de namen van de spelers of teams met komma’s. **Start spel** vervangt de vorige sessie. De tv toont het titelscherm tot je de eerste speler kiest. Daarna verschijnt het rondeoverzicht.
 2. Bij **3-6-9** zie je alle vijftien vragen met de bonusvragen 3, 6, 9, 12 en 15 in goud. Een witte ring markeert de huidige vraag, ook op de tussenstand. Met **Toon vraag** zet je de vraag, aanwijzingen of media op de tv. Bij een spel op tijd begint de klok van de actieve speler te lopen, behalve bij 3-6-9 en tijdens de videofragmenten die hieronder staan beschreven. In de puntenmodus start je de gedeelde klok zelf.
 3. Klik op bijvoorbeeld **+10 s · Bram** om een antwoord te onthullen en de beloning toe te kennen. **Toon** onthult het antwoord zonder beloning. **Herstel** verbergt het opnieuw en draait de oorspronkelijke beloning terug, ook na een spelerswissel. Met **Score aanpassen** tel je tijd of punten op of trek je die af.
@@ -213,6 +215,8 @@ At startup the integration installs or updates `/config/slimste_mens/games/quiza
 
 ### Play
 
+In **New game**, choose a quiz and language. Open **Preview all questions** to read the questions by round without answers. Only the quizmaster sees the preview. The current game continues uninterrupted.
+
 - The TV stays on the title screen until you select the first player. Throughout **3-6-9**, both screens show questions 1 through 15 with bonus questions 3, 6, 9, 12 and 15 in gold. A white ring marks the current question, including on the standings screen.
 - Click **New game**, choose a set, and enter comma-separated names. **Start game** clears the previous session.
 - **Show question** puts the prompt, clues or media on TV and starts the active player's countdown in timed games, except during 3-6-9 and the video introductions described below. Selecting another player while the question is open transfers the countdown immediately. Use **Pause** and **Start timer** to pause and resume. The clock stops when all answers are revealed. In points mode, start the shared timer manually.
@@ -358,6 +362,8 @@ Jouez à **La Personne la Plus Intelligente du Monde** de un à six joueurs ou �
 [Écran titre](docs/title-fr.png) · [Galerie](docs/picture-fr.png) · [Mémoire collective](docs/tv-fr.png) · [Scores](docs/scores-fr.png) · [Finale](docs/final-fr.png)
 
 [Nouvelle partie · choisir le quiz, la langue et les joueurs](docs/new-game-fr.png)
+
+Dans **Nouvelle partie**, choisissez le quiz et la langue. Ouvrez **Voir toutes les questions** pour lire les questions par manche, sans les réponses. Seul le maître du jeu voit cet aperçu. La partie en cours continue.
 
 Une bonne réponse déclenche un bref son ascendant. **Faux** en 3-6-9 déclenche un son grave. Le son est joué sur l’écran des joueurs ou, si aucun écran n’est connecté, sur l’appareil de l’animateur. Cliquez une fois sur l’écran des joueurs si le navigateur bloque le son.
 

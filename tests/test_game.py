@@ -1022,6 +1022,27 @@ class AdapterTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(await studio.change("award", {"value": 1}, studio.revision),
                          {"answer_cue": "correct"})
 
+    def test_quiz_overview(self):
+        hass = Mock()
+        hass.config.language = "nl"
+        studio = Studio(hass)
+        hass.data = {"slimste_mens": studio}
+        studio.packs, studio.errors = load_packs(ROOT / "slimste_mens/games")
+        studio.game = Game(studio.packs["quiz1"], ["A", "B"])
+        before = studio.game.save()
+        client = Mock()
+        msg = {"id": 2, "pack": "quiz1", "player_language": "fr"}
+        slimste_mens.overview(hass, client, msg)
+        rounds = client.send_result.call_args.args[1]
+        questions = studio.packs[".fr.quiz1"].questions
+        self.assertEqual([r["number"] for r in rounds],
+                         list(dict.fromkeys(q.round_number for q in questions)))
+        self.assertEqual([item for r in rounds for item in r["questions"]],
+                         [{"prompt": q.prompt, "kind": q.kind} for q in questions])
+        slimste_mens.overview(hass, client, dict(msg, pack="missing"))
+        client.send_error.assert_called_once()
+        self.assertEqual(studio.game.save(), before)
+
     async def test_player_language_override(self):
         hass = Mock()
         hass.config.language = "en"

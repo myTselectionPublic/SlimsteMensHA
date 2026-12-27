@@ -24,6 +24,10 @@ const messages = {
   memoryRound: ["Collectief geheugen","Collective memory","Mémoire collective"],
   finalRound: ["Finale","Final","Finale"],
   questionCount: ["Aantal vragen","Question count","Nombre de questions"],
+  overview: ["Alle vragen bekijken","Preview all questions","Voir toutes les questions"],
+  loadingQuestions: ["Vragen laden…","Loading questions…","Chargement des questions…"],
+  questionsFailed: ["Kan de vragen niet laden.","Could not load questions.","Impossible de charger les questions."],
+  videoLabel: ["Video","Video","Vidéo"],
   perQuestion: ["Antwoorden per vraag","Answers per question","Réponses par question"],
   oneAnswer: ["Antwoord","Answer","Réponse"],
   fourClues: ["4 aanwijzingen","4 clues","4 indices"],
@@ -1097,6 +1101,14 @@ const deskCSS = `
   .editor fieldset:only-child [data-action="remove-round"],.entry:only-child [data-action="remove-question"]{display:none}
   dialog::backdrop{background:#080511cc}
   dialog h2{margin-bottom:16px}
+  .overview{border:1px solid #ffffff24;border-radius:12px;background:#15121f}
+  .overview summary{cursor:pointer;padding:12px 14px;font-weight:600;color:var(--gold)}
+  .overview-list{max-height:34vh;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;padding:0 12px 10px}
+  .overview-list h3{margin:0;padding:9px 0;position:sticky;top:0;background:#15121f;color:var(--gold);font-size:.94em}
+  .overview-list ol{padding-left:2.5em;margin:0}
+  .overview-list li{padding:7px 0;border-top:1px solid #ffffff14}
+  .overview-list li::marker{color:var(--muted);font-variant-numeric:tabular-nums}
+  .overview-list small{display:inline-block;margin:0 6px 0 0;padding:2px 6px;background:#353247;border-radius:5px}
   nav .lit{border-color:var(--gold);color:var(--gold)}
   .light-players{display:flex;flex-wrap:wrap;gap:6px 15px;margin-top:12px}
   .light-players span:before{content:"";display:inline-block;width:.8em;height:.8em;margin-right:.4em;
@@ -1580,6 +1592,43 @@ class Host extends QuizCard {
     if (pair) pair.onchange = () => this.send("finalists", {value:pair.value.split(",").map(Number)});
   }
 
+  setupOverview(form) {
+    const t = this.labels;
+    const panel = form.querySelector(".overview");
+    const list = panel.querySelector(".overview-list");
+    let request = 0;
+    const refresh = async () => {
+      const current = ++request;
+      const pack = form.elements.pack.value;
+      const player_language = form.elements.player_language.value;
+      panel.hidden = !pack || !player_language;
+      panel.querySelector("summary").textContent = t.overview;
+      list.replaceChildren();
+      if (!panel.open || panel.hidden) return;
+      list.textContent = t.loadingQuestions;
+      try {
+        const rounds = await this.ha.callWS({type:"slimste_mens/overview", pack, player_language});
+        if (current !== request || !panel.isConnected) return;
+        let count = 0;
+        list.innerHTML = rounds.map(round => {
+          const first = count + 1;
+          count += round.questions.length;
+          return `<h3>${t.round} ${round.number} · ${escapeHTML(round.name)}</h3>
+            <ol start="${first}">${round.questions.map(({prompt,kind}) => {
+              const label = kind === "video" ? t.videoLabel : kind === "image" ? t.galleryPhoto : "";
+              return `<li>${label ? `<small>${label}</small>` : ""}${escapeHTML(prompt)}</li>`;
+            }).join("")}</ol>`;
+        }).join("");
+        list.scrollTop = 0;
+        panel.querySelector("summary").textContent = `${t.overview} (${count})`;
+      } catch (error) {
+        if (current === request) list.textContent = this.message(error.message) || t.questionsFailed;
+      }
+    };
+    panel.ontoggle = refresh;
+    return refresh;
+  }
+
   showDialog(title, fields, action, confirm) {
     const t = this.labels;
     const dialog = this.shadowRoot.querySelector("dialog");
@@ -1686,15 +1735,21 @@ class Host extends QuizCard {
           <div class="row">${button("create",t.createPack,"","gold")}${button("reload",t.reloadSets)}</div>
           <p><label>${t.gameLanguage}<select name="player_language" required></select></label>
           <small>${t.languageHint}</small></p>
+          <details class="overview"><summary>${t.overview}</summary>
+            <div class="overview-list" tabindex="0" aria-label="${t.overview}"></div>
+          </details>
           <p><label>${t.names}
           <input required name="names" value="${escapeHTML(d.names?.join(", "))}"></label></p>
           <small>${t.resetHint}</small>`, "start", t.start);
-        const fields = this.shadowRoot.querySelector("dialog form").elements;
+        const form = this.shadowRoot.querySelector("dialog form");
+        const fields = form.elements;
+        const refreshOverview = this.setupOverview(form);
         const updateTitles = () => {
           for (const option of fields.pack.options) {
             const title = d.set_variants?.[option.value]?.[fields.player_language.value];
             option.textContent = quizTitle(title || d.sets[option.value]);
           }
+          refreshOverview();
         };
         const useSetLanguage = () => {
           const key = fields.pack.value;

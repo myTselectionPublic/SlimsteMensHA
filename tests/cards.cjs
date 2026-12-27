@@ -401,13 +401,34 @@ const path = require("node:path");
       set_languages:{quizavond:"nl",junior1:"nl",english:"en"}, pack:"junior1",
       set_variants:{quizavond:{nl:"Quizavond",en:"Quiz night",fr:"Soirée quiz"},
         junior1:{nl:"Junior 1 · Dieren (NL)",fr:"Junior 1 · Animaux (FR)"},english:{en:"Quiz night"}}});
+    await page.evaluate(() => {
+      window.overviews = [];
+      document.querySelector("slimste-mens-host").ha.callWS = async msg => {
+        overviews.push(msg);
+        return [{number:1,name:"Intro",questions:[{prompt:msg.pack+" "+msg.player_language+" <b>safe</b>"}]},
+          {number:2,name:"Media",questions:[{prompt:"A",kind:"image"},{prompt:"B",kind:"video"}]}];
+      };
+    });
     await page.locator('[data-action="setup"]').click();
     const playerLanguage = page.locator("select[name=player_language]");
     const quizPicker = page.locator("select[name=pack]");
     assert.deepEqual(await quizPicker.locator("option").allTextContents(), ["Quizavond","Junior 1 · Dieren","Quiz night"]);
     assert.deepEqual(await playerLanguage.locator("option").allTextContents(), ["Nederlands","Français"]);
     assert.equal(await playerLanguage.inputValue(), "nl");
+    assert.equal(await page.evaluate(() => overviews.length),0);
+    const preview = page.locator("dialog .overview");
+    await preview.locator("summary").click();
+    await preview.locator("li").first().waitFor();
+    assert.equal(await preview.locator("li").first().textContent(),"junior1 nl <b>safe</b>");
+    assert.equal(await preview.locator("li small").count(),2);
+    assert.equal(await preview.locator("ol").last().getAttribute("start"),"2");
+    assert.match(await preview.locator("summary").textContent(),/\(3\)/);
+    await quizPicker.selectOption("english");
+    assert.equal(await preview.locator("li").first().textContent(),"english en <b>safe</b>");
+    await quizPicker.selectOption("junior1");
     await playerLanguage.selectOption("fr");
+    assert.equal(await preview.locator("li").first().textContent(),"junior1 fr <b>safe</b>");
+    await preview.locator("summary").click();
     assert.equal(await quizPicker.locator("option:checked").textContent(), "Junior 1 · Animaux");
     await page.locator('dialog button[type=submit]').click();
     assert.deepEqual(await page.evaluate(() => sent.pop().args), {pack:"junior1",player_language:"fr",names:data.names});
