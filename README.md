@@ -4,15 +4,19 @@
 
 ## Nederlands
 
-Bij **Nieuw spel** staat **Taal voor quizmaster en spelers** standaard op de taal van de gekozen spelset. Kies eerst de spelset en pas daarna de taal aan. De keuze geldt voor het quizmasterscherm en alle spelersschermen, ook via Cast, en blijft bewaard bij een herstart. De vragen en antwoorden blijven in de taal van de spelset. De oorspronkelijke Quiz 1–7 gebruiken Nederlands. Voor eigen spelsets kun je in `game.json` de taal instellen met `"language": "nl"`, `"en"` of `"fr"`. Zonder taalinstelling geldt de systeemtaal. Die bepaalt ook de dashboardnamen en de taal van de ingebouwde quiz. Herlaad de integratie na een wijziging van de systeemtaal.
+Bij **Nieuw spel** staat **Taal voor quizmaster en spelers** standaard op de taal van de gekozen spelset. Kies eerst de spelset en pas daarna de taal aan. De keuze geldt voor het quizmasterscherm en alle spelersschermen, ook via Cast, en blijft bewaard bij een herstart. De vragen en antwoorden blijven in de taal van de spelset. De oorspronkelijke Quiz 1–7 gebruiken Nederlands. Voor eigen spelsets kun je in `game.json` de taal instellen met `"language": "nl"`, `"en"` of `"fr"`. Zonder taalinstelling geldt de systeemtaal. Die bepaalt ook de taal van de ingebouwde quiz. Herlaad de integratie na een wijziging van de systeemtaal.
 
 Speel **De slimste mens ter wereld** met één tot zes spelers of teams via Home Assistant. De quizmaster bedient het spel op een eigen scherm. Op de tv zien de spelers de vragen, de tussenstand en de antwoorden die de quizmaster onthult.
 
 Deze onofficiële Nederlandstalige quiz bevat de demo **Quizavond** voor drie spelers. Iedereen begint met 60 seconden. De demo telt 15 openingsvragen, drie filmpjes voor Open deur, drie puzzels, drie reeksen van tien foto’s, drie filmpjes voor Collectief geheugen en tien finalevragen.
 
-![Spelersscherm met een puzzel](docs/clues.png)
+![Puzzel op tv met twee onthulde sportverbanden](docs/clues.png)
 
-[Quizmaster](docs/live-host.png) · [Antwoorden](docs/tv.png) · [Fotovraag](docs/picture.png) · [Tussenstand](docs/scores.png) · [Titelscherm](docs/title.png)
+| Quizmaster | 3-6-9 |
+| --- | --- |
+| [![Quizmaster](docs/live-host.png)](docs/live-host.png) | [![3-6-9](docs/opening.png)](docs/opening.png) |
+
+[Titelscherm](docs/title.png) · [Galerij](docs/picture.png) · [Collectief geheugen](docs/tv.png) · [Tussenstand](docs/scores.png) · [Finale](docs/final.png)
 
 ### Installatie
 
@@ -26,10 +30,10 @@ Gebruik Home Assistant 2026.1 of nieuwer met de frontend en Lovelace ingeschakel
 
 | In de zijbalk | Voor wie | Adres |
 | --- | --- | --- |
-| Quizmaster | Beheerders | `/slimste-mens-host/regie` |
-| De slimste mens ter wereld TV | Spelers | `/slimste-mens-tv/spel` |
+| Smartest Quizmaster | Beheerders | `/slimste-mens-host/regie` |
+| Smartest TV Quiz | Spelers | `/slimste-mens-tv/spel` |
 
-[Bekijk het installatievenster](docs/install.png)
+[Nieuw spel · spelset, taal en spelers kiezen](docs/new-game.png)
 
 Als de map met spelsets leeg is, kopieert de integratie de demo naar `/config/slimste_mens/games/quizavond`. Je spelsets staan buiten de integratiemap en blijven bij updates behouden. De integratie levert het titelscherm als `title.png`. Namen, scores en media komen uit het actieve spel.
 
@@ -40,7 +44,7 @@ Als de map met spelsets leeg is, kopieert de integratie de demo naar `/config/sl
 
 ### Een spel leiden
 
-1. Open **Quizmaster → Nieuw spel**, kies een spelset en scheid de namen van de spelers of teams met komma’s. **Start spel** vervangt de vorige sessie. De tv toont het titelscherm tot je de eerste speler kiest. Daarna verschijnt het rondeoverzicht.
+1. Open **Smartest Quizmaster → Nieuw spel**, kies een spelset en scheid de namen van de spelers of teams met komma’s. **Start spel** vervangt de vorige sessie. De tv toont het titelscherm tot je de eerste speler kiest. Daarna verschijnt het rondeoverzicht.
 2. Bij **3-6-9** zie je alle vijftien vragen met de bonusvragen 3, 6, 9, 12 en 15 in goud. Een witte ring markeert de huidige vraag, ook op de tussenstand. Met **Toon vraag** zet je de vraag, aanwijzingen of media op de tv. Bij een spel op tijd begint de klok van de actieve speler te lopen, behalve bij 3-6-9 en tijdens de videofragmenten die hieronder staan beschreven. In de puntenmodus start je de gedeelde klok zelf.
 3. Klik op bijvoorbeeld **+10 s · Bram** om een antwoord te onthullen en de beloning toe te kennen. **Toon** onthult het antwoord zonder beloning. **Herstel** verbergt het opnieuw en draait de oorspronkelijke beloning terug, ook na een spelerswissel. Met **Score aanpassen** tel je tijd of punten op of trek je die af.
 4. Met **Pauze** en **Start klok** onderbreek en hervat je de klok. Kies je een andere speler terwijl de vraag openstaat, dan gaat de beurt meteen over. Als alle antwoorden zichtbaar zijn, stopt de klok.
@@ -58,7 +62,7 @@ Iedere speler begint met 60 seconden. Bestaande spelsets behouden hun eigen `sta
 
 | Ronde | Beurten en beloning |
 | --- | --- |
-| 3-6-9 | Selecteer eerst de nieuwkomer. De klok loopt niet. Met **Fout** krijgt de volgende speler in zitvolgorde dezelfde vraag. Het antwoord verschijnt pas als iemand juist antwoordt of iedereen heeft geprobeerd. Wie juist antwoordt, blijft aan de beurt. Alleen vraag 3, 6, 9, 12 en 15 leveren 10 seconden op. |
+| 3-6-9 | Selecteer eerst de nieuwkomer. De klok loopt niet. Lees de vraag voor en gebruik **Fout**, **Goed** of **+10 s** terwijl de tv het rondeoverzicht of de tussenstand toont. Vraag en antwoord blijven verborgen. Kies **Toon vraag** om bijvoorbeeld een foto te tonen. Met **Fout** krijgt de volgende speler in zitvolgorde dezelfde vraag. Wie juist antwoordt, blijft aan de beurt. Alleen vraag 3, 6, 9, 12 en 15 leveren 10 seconden op. |
 | Open deur | Elk juist antwoord levert 20 seconden op. Bij een videovraag start de klok van de eerste speler na het filmpje. |
 | Puzzel | Elk juist verband levert 30 seconden op. |
 | Galerij | Eén speler krijgt tien foto’s. Een juist antwoord levert 15 seconden op. Met **Pas** sla je de foto over zonder het antwoord te tonen. In beide gevallen verschijnt meteen de volgende foto en loopt de klok door. Na foto tien beantwoordt de volgende speler de overgebleven vragen uit het hoofd, in willekeurige volgorde. Beide schermen verbergen de foto’s. **Pas** geeft nu de beurt door. |
@@ -83,7 +87,7 @@ Van Open deur tot en met Collectief geheugen begint de speler met de minste tijd
 
 ### Het spel op tv tonen
 
-Stel [Google Cast](https://www.home-assistant.io/integrations/cast/) in en zorg dat de tv het HTTPS-adres van Home Assistant kan bereiken. Open **Quizmaster → Cast naar TV**, selecteer je scherm en klik op **Cast naar TV**. De browser onthoudt je laatste keuze. Quizmaster wacht maximaal 30 seconden op bevestiging dat het spel geladen is.
+Stel [Google Cast](https://www.home-assistant.io/integrations/cast/) in en zorg dat de tv het HTTPS-adres van Home Assistant kan bereiken. Open **Smartest Quizmaster → Cast naar TV**, selecteer je scherm en gebruik ▶ om te starten of ■ om te stoppen. **Open TV** opent Smartest TV Quiz in een nieuw tabblad. Bij sommige apparaten sluit de uitknop alleen de Cast-app. De browser onthoudt je laatste keuze. Quizmaster wacht maximaal 30 seconden op bevestiging dat het spel geladen is.
 
 **Zwart scherm of ontbrekende aangepaste kaarten?** Ga in Home Assistant 2026.8 of nieuwer naar **Instellingen → Systeem → Netwerk → HTTP-server**. Voeg `https://cast.home-assistant.io` toe aan de toegestane CORS-origins als het adres ontbreekt. Laat bestaande vermeldingen staan. Sla op, bevestig de instellingen na de herstart en start een nieuwe Cast-sessie. Zie de [Cast-FAQ over aangepaste kaarten en CORS](https://cast.home-assistant.io/faq.html#:~:text=Why%20do%20some%20custom%20cards%20not%20work) en de [HTTP-serverinstellingen](https://www.home-assistant.io/integrations/http/).
 
@@ -176,11 +180,15 @@ Open voor een praktijktest beide dashboards. Ken een antwoord toe, wissel van sp
 
 **The smartest in the world** for Home Assistant supports one to six players or teams. The Quiz night demo is designed for three players, each starting with 60 seconds. It includes 15 opening questions, three Open deur clips, three puzzles, three galleries of ten pictures, three Collectief geheugen clips and ten questions for the final duel.
 
-![Player screen](docs/clues.png)
+![TV puzzle with two sports revealed](docs/clues-en.png)
 
-[Quizmaster](docs/live-host.png) · [Answers](docs/tv.png) · [Picture round](docs/picture.png) · [Scores](docs/scores.png) · [Title screen](docs/title.png)
+| Quizmaster | 3-6-9 |
+| --- | --- |
+| [![Quizmaster](docs/live-host-en.png)](docs/live-host-en.png) | [![3-6-9](docs/opening-en.png)](docs/opening-en.png) |
 
-In **New game**, **Language for quizmaster and players** defaults to the language of the selected quiz. Choose the set first, then change the language if needed. The selection applies to the quizmaster and all player screens, including Cast, and survives a restart. Questions and answers stay in the language of the set. The original Quiz 1–7 use Dutch. New sets created in the editor inherit the creator’s profile language. For custom sets, add `"language": "nl"`, `"en"` or `"fr"` to `game.json` to set the default language for both screens. Untagged single-language sets, dashboard names and the built-in demo use the system language. Reload the integration after changing the system language. Unsupported languages fall back to English.
+[Title screen](docs/title-en.png) · [Gallery](docs/picture-en.png) · [Collective memory](docs/tv-en.png) · [Scores](docs/scores-en.png) · [Final](docs/final-en.png)
+
+In **New game**, **Language for quizmaster and players** defaults to the language of the selected quiz. Choose the set first, then change the language if needed. The selection applies to the quizmaster and all player screens, including Cast, and survives a restart. Questions and answers stay in the language of the set. The original Quiz 1–7 use Dutch. New sets created in the editor inherit the creator’s profile language. For custom sets, add `"language": "nl"`, `"en"` or `"fr"` to `game.json` to set the default language for both screens. Untagged single-language sets and the built-in demo use the system language. Reload the integration after changing the system language. Unsupported languages fall back to English.
 
 ### Install from the UI
 
@@ -190,9 +198,9 @@ Use Home Assistant 2026.1 or later with the frontend and Lovelace enabled. The i
   - [![Open your Home Assistant instance and open the repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg?style=flat-square)](https://my.home-assistant.io/redirect/hacs_repository/?owner=myTselectionPublic&repository=SlimsteMensHA&category=integration)
 3. In Marketplace, download **The smartest in the world** and restart Home Assistant. For a local ZIP install, skip HACS and copy just the included `custom_components/slimste_mens` folder into `/config/custom_components/` before restarting.
 3. Go to **Settings → Devices & services → Add integration** and search for **The smartest in the world**. Confirm with **Submit**. In Dutch, use **Instellingen → Apparaten & diensten → Integratie toevoegen** and **Verzend**.
-5. Refresh the browser. The sidebar now contains **Quizmaster** at `/slimste-mens-host/regie` for administrators and **The smartest in the world TV** at `/slimste-mens-tv/spel` for players. The integration registers the JavaScript module and both views automatically. No YAML edits are needed.
+5. Refresh the browser. The sidebar now contains **Smartest Quizmaster** at `/slimste-mens-host/regie` for administrators and **Smartest TV Quiz** at `/slimste-mens-tv/spel` for players. The integration registers the JavaScript module and both views automatically. No YAML edits are needed.
 
-[View the setup dialog](docs/install.png)
+[New game · choose a quiz set, language and players](docs/new-game-en.png)
 
 At startup the integration installs or updates `/config/slimste_mens/games/quizavond`, even alongside other games. It replaces only a verified, unmodified demo. Changing questions or media, adding files or removing a file preserves your copy. In that case **New game** lists the current bundled version separately as **Quiz night (demo)**. Other game folders are never updated. If you delete the demo folder, the next startup recreates it.
 
@@ -219,7 +227,7 @@ These sets start at 60 seconds per player. Existing installations keep their own
 
 | Round | Scoring and turns |
 |---|---|
-| 3-6-9 | Select the newcomer first. No countdown. **Wrong** passes the same question to the next player in seating order. The answer appears once someone gets it right or everyone has tried. A correct answer retains the turn. Only questions 3, 6, 9, 12 and 15 earn 10 seconds. |
+| 3-6-9 | Select the newcomer first. No countdown. Read the question aloud and use **Wrong**, **Correct** or **+10 s** while the TV shows the round overview or scores. The question and answer stay hidden. Use **Show question** to display a picture or prompt. **Wrong** passes the same question to the next player in seating order. A correct answer retains the turn. Only questions 3, 6, 9, 12 and 15 earn 10 seconds. |
 | Open door / Open deur / Porte ouverte | 20 seconds per correct answer. For video questions the first player’s clock starts when playback ends. |
 | Puzzle / Puzzel | 30 seconds per correct connection. |
 | Gallery / Galerij / Galerie | Each set of ten pictures stays with one player. **Pass** skips a picture without revealing its answer. A correct answer earns 15 seconds. Both actions immediately show the next picture while the clock runs. After picture ten, the next eligible player answers any remaining items from memory in any order. **Pass** now hands over to the next player. Neither screen shows pictures during recall. |
@@ -240,7 +248,7 @@ From Open deur through Collectief geheugen, the player with the least positive t
 
 ### Show the game on TV
 
-Set up [Google Cast](https://www.home-assistant.io/integrations/cast/) and an HTTPS address reachable by the TV. In **Quizmaster → Cast to TV**, select your screen and press **Cast to TV**. The browser remembers your last selection. Quizmaster waits up to 30 seconds for the TV to confirm that the game loaded.
+Set up [Google Cast](https://www.home-assistant.io/integrations/cast/) and an HTTPS address reachable by the TV. In **Smartest Quizmaster → Cast to TV**, select your screen. Use ▶ to start casting and ■ to stop. **Open TV** opens Smartest TV Quiz in another tab. The power controls use a compatible TV entity on the same device when available. With Cast alone, turning off may only close the receiver app. The browser remembers your last selection. Quizmaster waits up to 30 seconds for the TV to confirm that the game loaded.
 
 **Black screen or missing custom cards?** In Home Assistant 2026.8 and later, open **Settings → System → Network → HTTP server → CORS allowed origins**. Keep existing entries and add `https://cast.home-assistant.io` if missing. Save, confirm the settings after the restart and start a fresh Cast session. See the [Home Assistant Cast FAQ on custom cards and CORS](https://cast.home-assistant.io/faq.html#:~:text=Why%20do%20some%20custom%20cards%20not%20work) and [HTTP server settings](https://www.home-assistant.io/integrations/http/).
 
@@ -329,15 +337,27 @@ For a live check, open both dashboards, reveal a single answer, change players, 
 
 ## Français
 
+![Puzzle sur la télévision avec deux sports révélés](docs/clues-fr.png)
+
+| Écran de l’animateur | 3-6-9 |
+| --- | --- |
+| [![Écran de l’animateur](docs/live-host-fr.png)](docs/live-host-fr.png) | [![3-6-9](docs/opening-fr.png)](docs/opening-fr.png) |
+
+[Écran titre](docs/title-fr.png) · [Galerie](docs/picture-fr.png) · [Mémoire collective](docs/tv-fr.png) · [Scores](docs/scores-fr.png) · [Finale](docs/final-fr.png)
+
+[Nouvelle partie · choisir le quiz, la langue et les joueurs](docs/new-game-fr.png)
+
+Pendant la manche **3-6-9**, vous pouvez lire la question à voix haute et utiliser **Faux**, **Correct** ou **+10 s** sans afficher la question ni la réponse. Utilisez **Afficher la question** pour montrer une photo ou le texte de la question.
+
 Dans **Nouvelle partie → Créer un jeu**, choisissez le **Type de manche** et ajustez le nombre de questions. Les valeurs par défaut suivent Quizavond. Pour la Galerie, ajoutez des séries de dix photos. Pour le Puzzle, saisissez quatre indices par réponse. Le jeu les mélange à l’enregistrement. Avec **Manche libre**, choisissez un nom et saisissez une à six réponses par question, une par ligne. Indiquez zéro seconde pour jouer aux points ou une valeur positive pour le chronomètre de chaque joueur. **Enregistrer le jeu** crée un dossier et sélectionne le jeu. La partie en cours continue jusqu’au clic sur **Commencer**. La limite est de 512 Mo par jeu, parfois moins selon le serveur.
 
 Les quiz 1 à 7 existent en trois versions. Dans **Nouvelle partie**, choisissez le titre d’origine pour le néerlandais ou la version marquée **English** ou **Français**. Placez `game.json`, `game.en.json` et `game.fr.json` dans le même dossier que le répertoire `media` de chaque quiz. Cliquez ensuite sur **Recharger les quiz**. Les trois versions utilisent les mêmes images et extraits d’origine.
 
 **Le plus malin du monde** se joue de un à six joueurs ou équipes. Après l’installation, ouvrez **Paramètres → Appareils et services → Ajouter une intégration**. Recherchez **Le plus malin du monde**, validez et actualisez le navigateur.
 
-Dans **Nouvelle partie**, la **Langue de l’animateur et des joueurs** reprend par défaut celle du quiz. Choisissez d’abord le quiz, puis modifiez la langue si nécessaire. Ce choix s’applique à l’écran de l’animateur et à tous les écrans des joueurs, y compris Chromecast, et reste enregistré après un redémarrage. Les questions et les réponses restent dans la langue du quiz. Les quiz 1 à 7 d’origine utilisent le néerlandais. Pour vos propres quiz, indiquez `"language": "fr"`, `"nl"` ou `"en"` dans `game.json`. Par défaut, la langue du système détermine les libellés, les titres partagés et la langue du quiz de démonstration. Après un changement de langue du système, rechargez l’intégration.
+Dans **Nouvelle partie**, la **Langue de l’animateur et des joueurs** reprend par défaut celle du quiz. Choisissez d’abord le quiz, puis modifiez la langue si nécessaire. Ce choix s’applique à l’écran de l’animateur et à tous les écrans des joueurs, y compris Chromecast, et reste enregistré après un redémarrage. Les questions et les réponses restent dans la langue du quiz. Les quiz 1 à 7 d’origine utilisent le néerlandais. Pour vos propres quiz, indiquez `"language": "fr"`, `"nl"` ou `"en"` dans `game.json`. Par défaut, la langue du système détermine les libellés et la langue du quiz de démonstration. Après un changement de langue du système, rechargez l’intégration.
 
-1. Ouvrez **Animateur** avec un compte administrateur. Sélectionnez **Nouvelle partie**, puis **Soirée quiz**. Saisissez les noms séparés par des virgules et cliquez sur **Commencer**.
-2. Sur l’écran des joueurs, ouvrez `/slimste-mens-tv/spel` ou choisissez **Caster sur la TV** dans le tableau de bord de l’animateur.
+1. Ouvrez **Smartest Quizmaster** avec un compte administrateur. Sélectionnez **Nouvelle partie**, puis **Soirée quiz**. Saisissez les noms séparés par des virgules et cliquez sur **Commencer**.
+2. Sur l’écran des joueurs, ouvrez `/slimste-mens-tv/spel` ou choisissez **Caster sur la TV** dans Smartest Quizmaster. Utilisez ▶ pour démarrer ou ■ pour arrêter la diffusion. **Ouvrir la TV** ouvre Smartest TV Quiz dans un nouvel onglet. Sur certains appareils, éteindre ferme uniquement l’application Cast.
 3. Choisissez le premier joueur et cliquez sur **Afficher la question**. Pour chaque réponse, attribuez le bonus au joueur ou choisissez **Révéler**. **Passer** donne la main au joueur suivant.
 4. Les manches chronométrées reconnaissent les noms **3-6-9**, **Porte ouverte**, **Puzzle**, **Galerie**, **Mémoire collective** et **Finale**. Le tableau des règles en anglais détaille les bonus de chaque manche.
