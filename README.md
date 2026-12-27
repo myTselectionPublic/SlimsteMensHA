@@ -4,9 +4,9 @@
 
 ## Nederlands
 
-Bij **Nieuw spel** staat elke quiz één keer in de lijst. Kies eerst de **Spelset** en daarna de **Speltaal**. Je ziet alleen de beschikbare talen. De keuze geldt voor de vragen, antwoorden en beide schermen, ook via Cast, en blijft bewaard bij een herstart.
-
 Speel **De slimste mens ter wereld** met één tot zes spelers of teams via Home Assistant. De quizmaster bedient het spel op een eigen scherm. Op de tv zien de spelers de vragen, de tussenstand en de antwoorden die de quizmaster onthult.
+
+Bij **Nieuw spel** staat elke quiz één keer in de lijst. Kies eerst de **Spelset** en daarna de **Speltaal**. Je ziet alleen de beschikbare talen. De keuze geldt voor de vragen, antwoorden en beide schermen, ook via Cast, en blijft bewaard bij een herstart.
 
 Deze onofficiële Nederlandstalige quiz bevat de demo **Quizavond** voor drie spelers. Iedereen begint met 60 seconden. De demo telt 15 openingsvragen, drie filmpjes voor Open deur, drie puzzels, drie reeksen van tien foto’s, drie filmpjes voor Collectief geheugen en tien finalevragen.
 
@@ -183,7 +183,9 @@ Open voor een praktijktest beide dashboards. Ken een antwoord toe, wissel van sp
 
 ## English
 
-**The smartest in the world** for Home Assistant supports one to six players or teams. The Quiz night demo is designed for three players, each starting with 60 seconds. It includes 15 opening questions, three Open deur clips, three puzzles, three galleries of ten pictures, three Collectief geheugen clips and ten questions for the final duel.
+Play **The Smartest Person in the World** with one to six players or teams via Home Assistant. The quizmaster controls the game from a separate screen. On the TV, the players can see the questions, the current scores, and the answers as they are revealed by the quizmaster.
+
+**The smartest in the world** for Home Assistant supports one to six players or teams. The quiz is based on a very popuplar quiz shown on Belgian television: 'De Slimiste Mens ter Wereld' (The smartest person in the world) The Quiz night demo is designed for three players, each starting with 60 seconds. It includes 15 opening questions, three Open deur clips, three puzzles, three galleries of ten pictures, three Collectief geheugen clips and ten questions for the final duel.
 
 ![TV puzzle with two sports revealed](docs/clues-en.png)
 
@@ -344,6 +346,8 @@ For a live check, open both dashboards, reveal a single answer, change players, 
 [Back to English](#english) · [Nederlands](#nederlands)
 
 ## Français
+
+Jouez à **La Personne la Plus Intelligente du Monde** de un à six joueurs ou équipes via Home Assistant. Le maître du jeu contrôle la partie sur son propre écran. Sur le téléviseur, les joueurs voient les questions, le score actuel et les réponses révélées par le maître du jeu.
 
 ![Puzzle sur la télévision avec deux sports révélés](docs/clues-fr.png)
 
