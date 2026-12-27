@@ -55,7 +55,8 @@ const messages = {
   videoTime: ["Videotijd","Video time","Temps de lecture"],
   remaining: ["Resterend","Remaining","Temps restant"],
   duration: ["Videoduur","Duration","Durée"],
-  exit: ["Sluit scherm","Close screen","Fermer l’écran"],
+  exit: ["Toon Home Assistant","Show Home Assistant","Afficher Home Assistant"],
+  expand: ["Volledig scherm","Full screen","Plein écran"],
   titleScreen: ["Titelscherm","Title screen","Écran titre"],
   round: ["Ronde","Round","Manche"],
   lastQuestion: ["Laatste vraag","Last question","Dernière question"],
@@ -78,7 +79,36 @@ const messages = {
   of: [" van "," of "," sur "],
   openTV: ["Open TV ↗","Open TV ↗","Ouvrir la TV ↗"],
   cast: ["Cast naar TV","Cast to TV","Caster sur la TV"],
+  startCast: ["Cast starten","Start casting","Démarrer la diffusion"],
+  retryCast: ["Quiz opnieuw casten","Cast quiz again","Rediffuser le quiz"],
+  logoHint: ["Druk op ▶ om de quiz te starten. De aan-knop toont alleen het logo.","Press ▶ to start the quiz. The power button only shows the logo.","Appuyez sur ▶ pour lancer le quiz. Le bouton d’alimentation affiche seulement le logo."],
+  stopCast: ["Cast stoppen","Stop casting","Arrêter la diffusion"],
+  powerOn: ["TV aanzetten","Turn TV on","Allumer la TV"],
+  powerOff: ["TV uitzetten","Turn TV off","Éteindre la TV"],
+  power: ["TV aan / uit","TV power","Alimentation TV"],
+  tvOn: ["Aan","On","Allumée"],
+  tvOff: ["Uit","Off","Éteinte"],
+  castingActive: ["Actief","Active","Active"],
+  castingIdle: ["Niet actief","Inactive","Inactive"],
+  deviceUnavailable: ["Niet beschikbaar","Unavailable","Indisponible"],
+  closePanel: ["Sluiten","Close","Fermer"],
+  commandSent: ["Opdracht verzonden","Command sent","Commande envoyée"],
+  castPower: ["Bij sommige Cast-apparaten sluit uitzetten alleen de Cast-app.","On some Cast devices, power off only closes the Cast app.","Sur certains appareils, éteindre ferme uniquement l’application Cast."],
   newGame: ["Nieuw spel","New game","Nouvelle partie"],
+  lights: ["Lampen","Lights","Éclairage"],
+  lightHint: [
+    "Geselecteerde lampen gaan aan en volgen het spel. Elke speler heeft een eigen kleur.",
+    "Selected lights turn on and follow the game. Each player has a color.",
+    "Les lampes sélectionnées s’allument et suivent la partie. Chaque joueur a sa couleur."
+  ],
+  noLights: ["Geen kleurenlampen beschikbaar.","No color lights available.","Aucune lampe couleur disponible."],
+  restoreLights: ["Lampen herstellen","Restore lights","Rétablir l’éclairage"],
+  searchLights: ["Zoek een lamp","Find a light","Rechercher une lampe"],
+  lightLegend: [
+    "Groen bij een goed antwoord, oranje in de laatste 5 seconden en goud voor de winnaar.",
+    "Green for a correct answer, amber for the last 5 seconds and gold for the winner.",
+    "Vert pour une bonne réponse, orange pour les 5 dernières secondes et or pour le gagnant."
+  ],
   reload: ["Opnieuw inlezen","Reload","Recharger"],
   onTV: ["Video op TV","Video on TV","Vidéo sur la TV"],
   paused: [" · Gepauzeerd"," · Paused"," · En pause"],
@@ -126,6 +156,7 @@ const messages = {
   showQuestion: ["Toon vraag","Show question","Afficher la question"],
   revealHint: ["Toon onthult zonder beloning.","Reveal shows the answer without awarding points.","« Révéler » affiche la réponse sans récompense."],
   privateHint: ["Alleen de quizmaster ziet deze vraag.","Only the quizmaster can see this question.","Seul l’animateur voit cette question."],
+  oralHint: ["Lees de vraag voor of kies ‘Toon vraag’ om ze op tv te tonen.","Read the question aloud or select “Show question” to display it on TV.","Lisez la question à voix haute ou choisissez « Afficher la question » pour la montrer à l’écran."],
   showLast: ["Toon laatste vraag en antwoorden","Show last question and answers","Afficher la dernière question et les réponses"],
   finalists: ["Finalisten","Finalists","Finalistes"],
   players: ["Spelers","Players","Joueurs"],
@@ -180,6 +211,7 @@ function language(ha) {
 // WebSocket errors and pack validation messages originate on the server.
 // Keep the original file names, question numbers and unknown HA errors.
 const serverErrors = {
+  "Kies beschikbare kleurenlampen.": ["Choose available color lights.","Choisissez des lampes couleur disponibles."],
   "De quiz is niet actief": ["The quiz is inactive","Le quiz est inactif"],
   "Het spel is intussen gewijzigd. Probeer opnieuw.": ["The game has changed. Try again.","La partie a changé. Réessayez."],
   "Kies een spelset": ["Choose a question set","Choisissez un quiz"],
@@ -247,6 +279,25 @@ function castPlayers(ha) {
   }
   return [...devices.values()].sort((a,b) => a.name.localeCompare(b.name, language(ha)));
 }
+
+function linkedTV(ha, id) {
+  // Cast turn_off quits the receiver. Prefer a TV on the same HA device for power.
+  const device = ha.entities[id]?.device_id;
+  const matches = device ? Object.values(ha.states).filter(state => {
+    const entry = ha.entities[state.entity_id];
+    return state.entity_id.startsWith("media_player.") && entry?.device_id === device &&
+      entry.platform !== "cast" && !entry.hidden && !entry.hidden_by &&
+      state.attributes.device_class === "tv" &&
+      !["unknown","unavailable"].includes(state.state);
+  }) : [];
+  return matches.length === 1 ? matches[0] : null;
+}
+
+function powerTarget(ha, id, service) {
+  const tv = linkedTV(ha,id);
+  const feature = service === "turn_on" ? 128 : 256;
+  return tv?.attributes.supported_features & feature ? tv.entity_id : id;
+}
 const mark = t => `<div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true">
   <g stroke="currentColor" fill="none" stroke-width="4">
     <circle cx="23" cy="27" r="17"/><path d="M17 4h12M23 4v6M36 15l5-5"/>
@@ -287,6 +338,42 @@ class QuizCard extends HTMLElement {
   constructor() {
     super();
     this.attachShadow({mode: "open"});
+    // A browser may require a local gesture before it allows sound.
+    this.addEventListener("pointerdown", () => this.prepareAudio());
+    this.addEventListener("keydown", () => this.prepareAudio());
+  }
+
+  prepareAudio() {
+    try {
+      if (!window.AudioContext) return;
+      this.audio ??= new AudioContext();
+      if (this.audio.state === "suspended") this.audio.resume().catch(() => {});
+      return this.audio;
+    } catch {
+      // Some TV browsers do not provide Web Audio.
+    }
+  }
+
+  playAnswer(cue) {
+    if (!this.isConnected || (cue !== "correct" && cue !== "wrong")) return;
+    const audio = this.prepareAudio();
+    if (!audio || audio.state !== "running") return;
+    // A bright upward ping and a low descending buzz. Fade both ends to avoid clicks.
+    const correct = cue === "correct";
+    const start = audio.currentTime;
+    const end = start + (correct ? 0.32 : 0.26);
+    const tone = audio.createOscillator();
+    const level = audio.createGain();
+    tone.type = correct ? "sine" : "sawtooth";
+    tone.frequency.setValueAtTime(correct ? 680 : 160, start);
+    tone.frequency.exponentialRampToValueAtTime(correct ? 1180 : 86, start + (correct ? 0.09 : 0.23));
+    level.gain.setValueAtTime(0, start);
+    level.gain.linearRampToValueAtTime(correct ? 0.15 : 0.085, start + 0.012);
+    level.gain.exponentialRampToValueAtTime(correct ? 0.06 : 0.065, start + 0.16);
+    level.gain.exponentialRampToValueAtTime(0.0001, end);
+    tone.connect(level).connect(audio.destination);
+    tone.start(start);
+    tone.stop(end);
   }
 
   setConfig(config) {
@@ -295,6 +382,7 @@ class QuizCard extends HTMLElement {
 
   set hass(hass) {
     this.ha = hass;
+    if (this.formAction === "cast") this.refreshCast();
     if (this.updateLanguage() && this.data) {
       this.render();
       this.tick();
@@ -325,6 +413,8 @@ class QuizCard extends HTMLElement {
 
   disconnectedCallback() {
     clearInterval(this.interval);
+    this.audio?.close().catch(() => {});
+    this.audio = null;
     this.disconnect();
   }
 
@@ -350,12 +440,12 @@ class QuizCard extends HTMLElement {
         return;
       }
       this.data = data;
+      if (!this.hostMode) this.playAnswer(data.answer_cue);
       this.updateLanguage();
       this.received = Date.now();
       this.render();
       this.tick();
-      if (data.cast_check && this instanceof TV &&
-          (location.hostname === "cast.home-assistant.io" || /CrKey/.test(navigator.userAgent))) {
+      if (data.cast_check && this instanceof TV && isCastReceiver) {
         requestAnimationFrame(() => {
           if (this.connection !== connection || !this.shadowRoot.querySelector("main")?.offsetHeight) return;
           const splash = this.shadowRoot.querySelector(".splash");
@@ -413,7 +503,7 @@ class QuizCard extends HTMLElement {
       if (current && d.screen === "question" && !d.finished) current.textContent = seconds;
       if (toggle && !seconds) toggle.disabled = true;
       for (const award of this.shadowRoot.querySelectorAll('[data-action="award"]')) {
-        award.disabled = d.finished || d.gallery_done || !seconds || d.screen !== "question";
+        award.disabled = d.finished || d.gallery_done || !seconds || !canMarkAnswer(d);
       }
     }
   }
@@ -573,8 +663,12 @@ class QuizCard extends HTMLElement {
   }
 }
 
+const isCastReceiver = location.hostname === "cast.home-assistant.io" || /CrKey/.test(navigator.userAgent);
 const stageCSS = `
   :host{position:fixed;inset:0;margin:0!important;z-index:10;background:#180405;overflow:hidden}
+  :host([embedded]){position:relative;inset:auto;z-index:auto;width:100%;
+    height:calc(100vh - var(--header-height,56px) - 24px);
+    height:calc(100dvh - var(--header-height,56px) - 24px)}
   main{position:absolute;inset:0;display:grid;grid-template-columns:58fr 42fr;grid-template-rows:59% 41%;
     font:600 min(1.7vw,3vh)/1.13 "Arial Narrow","Roboto Condensed","Segoe UI",sans-serif;
     color:#fff5e3;text-shadow:0 .09em .14em #360205ae}
@@ -680,9 +774,11 @@ const stageCSS = `
     background:radial-gradient(ellipse at 30% 75%,#c03918,#930000 55%,#5a0506);
     color:#fff5e3;text-align:center;text-transform:uppercase;font:bold italic min(10vw,16vh)/1.04 "Arial Narrow",sans-serif}
   .translated-title strong{transform:rotate(-5deg)}
-  .exit{position:fixed;right:5px;top:5px;opacity:0;border:0;border-radius:50%;background:#230212;color:white;
-    font-size:24px;width:42px;height:42px;z-index:2}
-  .exit:hover,.exit:focus-visible{opacity:1}
+  .exit{position:absolute;right:env(safe-area-inset-right,0px);top:env(safe-area-inset-top,0px);
+    display:grid;place-items:center;width:44px;height:44px;padding:0;z-index:3;
+    background:transparent;border:0;color:white;opacity:.5;touch-action:manipulation}
+  .exit svg{width:17px;height:17px;filter:drop-shadow(0 1px 2px #000)}
+  .exit:hover,.exit:focus-visible,.exit:active{opacity:1}
   .playback{display:none}
   main.media{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto}
   .media .studio{grid-row:1}
@@ -742,6 +838,10 @@ function playerIndices(d, duel) {
   return duel ? seats.filter(i => d.finalists.includes(i)) : seats;
 }
 
+function canMarkAnswer(d) {
+  return d.screen === "question" || (d.untimed && ["round", "scores"].includes(d.screen));
+}
+
 function inDuel(d) {
   return d.finalists?.length === 2 && !d.choose_finalists;
 }
@@ -767,6 +867,16 @@ function questionNumber(d, t) {
 }
 
 class TV extends QuizCard {
+  setEmbedded(embedded) {
+    this.toggleAttribute("embedded",embedded);
+    const toggle = this.shadowRoot.querySelector(".exit");
+    toggle.title = embedded ? this.labels.expand : this.labels.exit;
+    toggle.setAttribute("aria-label",toggle.title);
+    toggle.querySelector("path").setAttribute("d", embedded
+      ? "M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"
+      : "M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5");
+  }
+
   render() {
     const t = this.labels;
     const root = this.shadowRoot;
@@ -782,16 +892,22 @@ class TV extends QuizCard {
           </div></footer>
         <img hidden class="splash" alt="${t.title}">
         <div hidden class="translated-title"><strong>${t.first}<br>${t.last}</strong></div>
-        <button class="exit" aria-label="${t.exit}">×</button></main>`;
+        <button type="button" class="exit" ${isCastReceiver ? "hidden" : ""}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path/></svg>
+        </button></main>`;
       const splash = root.querySelector(".splash");
       splash.onerror = () => { splash.hidden = true; };
       if (this.lang === "nl") splash.src = assetUrl("/slimste_mens/title.png");
+      this.setEmbedded(this.hasAttribute("embedded"));
       root.querySelector(".exit").onclick = () => {
-        if (document.fullscreenElement) document.exitFullscreen();
-        else if (history.length > 1) history.back();
-        else location.assign("/");
+        const embedded = !this.hasAttribute("embedded");
+        if (embedded && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+        this.setEmbedded(embedded);
       };
-      root.querySelector("main").ondblclick = () => {
+      root.querySelector("main").ondblclick = event => {
+        if (event.target.closest(".exit")) return;
+        this.setEmbedded(false);
         if (!document.fullscreenElement) this.requestFullscreen?.().catch(() => {});
       };
       if (window.ResizeObserver) {
@@ -876,6 +992,7 @@ class TV extends QuizCard {
 
   disconnectedCallback() {
     super.disconnectedCallback();
+    this.removeAttribute("embedded");
     this.resize?.disconnect();
     this.shadowRoot.replaceChildren();
   }
@@ -903,7 +1020,14 @@ const deskCSS = `
   input,select{background:#15121f;width:100%;margin:7px 0 14px}
   .layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(340px,1fr);gap:18px;align-items:start}
   section,dialog{background:var(--panel);border:1px solid #ffffff12;border-radius:20px;padding:22px}
-  section+section{margin-top:16px}
+  .turn-controls:not([hidden])+.roster{margin-top:16px}
+  .turn-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:10px;align-items:center}
+  .turn-controls .eyebrow{overflow-wrap:anywhere;grid-column:1/-1}
+  .turn-controls time{line-height:1.1}
+  .clock-buttons{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .clock-buttons button{flex:1}
+  .turn-controls button{overflow-wrap:anywhere;min-height:50px}
+  .turn-controls>button{grid-column:1/-1}
   small,.note{color:var(--muted)}
   small{display:block;font-size:.86em;margin-top:6px}
   .badge{background:#393449;border-radius:30px;font-weight:700;font-size:.83em;padding:6px 12px}
@@ -919,7 +1043,10 @@ const deskCSS = `
   .tv-audio label{display:flex;align-items:center;gap:10px;flex:1;min-width:145px}
   .tv-audio input{flex:1;min-width:60px;margin:0;padding:0;accent-color:var(--gold);cursor:pointer}
   .tv-audio output{font-variant-numeric:tabular-nums;min-width:4ch;text-align:right}
-  .tv-audio button{min-width:8em}
+  .media-button{display:grid;place-items:center;min-width:48px;min-height:48px;padding:8px}
+  .media-button svg{width:24px;height:24px;pointer-events:none}
+  .media-button[aria-pressed="false"] .silent,.media-button[aria-pressed="true"] .sound{display:none}
+  .turn-controls>.media-button{justify-self:end}
   .asset>*{height:100%;width:100%;border-radius:10px;background:#100e18}
   .answer,.player{margin-top:12px;padding:9px 10px 9px 15px;border-radius:13px;
     background:#171421;border:1px solid #ffffff0f}
@@ -960,9 +1087,42 @@ const deskCSS = `
   .editor fieldset:only-child [data-action="remove-round"],.entry:only-child [data-action="remove-question"]{display:none}
   dialog::backdrop{background:#080511cc}
   dialog h2{margin-bottom:16px}
+  nav .lit{border-color:var(--gold);color:var(--gold)}
+  .light-players{display:flex;flex-wrap:wrap;gap:6px 15px;margin-top:12px}
+  .light-players span:before{content:"";display:inline-block;width:.8em;height:.8em;margin-right:.4em;
+    background:var(--light);border-radius:50%;box-shadow:0 0 8px var(--light)}
+  .light-list{max-height:36vh;overflow:auto;margin:12px 0}
+  .light-list label{display:flex;align-items:center;gap:12px;cursor:pointer;padding:10px;border-radius:10px;overflow-wrap:anywhere}
+  .light-list label:hover{background:#ffffff0b}
+  .light-list label:has(:checked){background:#ffcf5617;color:var(--gold)}
+  .light-list input{width:20px;height:20px;min-height:0;flex:none;margin:0;accent-color:var(--gold)}
+  .light-list small{margin:2px 0 0}
+  .light-list label[hidden]{display:none}
+  .light-list + small{line-height:1.5;margin:10px 0}
   dialog .cast-help{padding:0;border:0;background:none;color:var(--gold);text-decoration:underline}
+  .cast-row{display:grid;grid-template-columns:1fr 54px 54px;gap:10px;align-items:center;margin-bottom:10px}
+  .cast-row [data-action="turn_on"]{color:#86e6ad}
+  .cast-row [data-action="turn_off"]{color:#ff8585}
+  .cast-row button:disabled{cursor:not-allowed;opacity:.32}
+  .cast-state{display:block;color:var(--muted);font-size:.9em;font-weight:600;margin-top:3px}
+  .cast-state::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:currentColor}
+  .cast-state.enabled{color:#86e6ad}
+  dialog .open-tv{display:inline-flex;align-items:center}
   dialog .row{margin-top:12px}
-  @media(max-width:850px){.layout{grid-template-columns:100%}main{padding:14px}section{padding:15px}}
+  @media(max-width:850px){
+    .layout{grid-template-columns:100%;gap:12px}
+    main{padding:14px}section{padding:15px}
+    aside{display:contents}
+    .turn-controls:not([hidden])+.roster{margin-top:0}
+    .turn-controls{order:-1;gap:6px 10px;padding:10px 12px}
+    .turn-controls.live{position:sticky;top:0;z-index:2;box-shadow:0 6px 14px #0005}
+    .turn-controls .eyebrow{grid-column:1/2;font-size:.85em;letter-spacing:.04em}
+    .turn-controls time{text-align:right;font-size:2em}
+    .clock-buttons{grid-column:1/-1}
+    .turn-controls:has(>[data-action="pass"]) .clock-buttons{grid-column:1/2}
+    .turn-controls>[data-action="pass"]{grid-column:2;align-self:stretch;font-size:1.1em}
+    .turn-controls button{padding:8px}
+  }
   @media(max-width:500px){
     :host{font-size:14px}button,a{padding:9px}
     .answer{flex-wrap:wrap}.answer div{flex-basis:100%}
@@ -973,6 +1133,24 @@ const deskCSS = `
 const button = (action, text, value = "", style = "", disabled = false) =>
   `<button type="button" class="${style}" data-action="${action}" data-value="${value}"
     ${disabled ? "disabled" : ""}>${escapeHTML(text)}</button>`;
+
+const mediaIcons = {
+  turn_on:'<path d="M12 3v9M6.5 6a9 9 0 1 0 11 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+  turn_off:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/>',
+  start_cast:'<path d="M6 3.5v17L20 12z"/>',
+  stop_cast:'<rect x="4" y="4" width="16" height="16" rx="2"/>',
+  video_pause:'<rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/>',
+  video_resume:'<path d="M6 3.5v17L20 12z"/>',
+  video_skip:'<path d="M4 4v16l12-8z"/><rect x="17" y="4" width="3" height="16" rx="1"/>',
+  video_mute:'<path d="M2 9h4l6-5v16l-6-5H2z"/><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">' +
+    '<path class="sound" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="silent" d="m16 9 6 6m0-6-6 6"/></g>',
+  replay:'<path fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" d="M4 4v6h6M4 10a8.5 8.5 0 1 1 .6 6"/>'
+};
+
+const mediaButton = (action, label, style = "", disabled = false) =>
+  `<button ${action === "start_cast" ? 'type="submit"' : `type="button" data-action="${action}"`} class="media-button ${style}" data-value=""
+    aria-label="${escapeHTML(label)}" title="${escapeHTML(label)}" ${disabled ? "disabled" : ""}>
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${mediaIcons[action]}</svg></button>`;
 
 // The game engine recognizes these localized round names. Defaults follow Quizavond.
 const roundTypes = t => ({
@@ -1209,7 +1387,8 @@ class Host extends QuizCard {
     const mute = this.shadowRoot.querySelector('[data-action="video_mute"]');
     const muted = sample?.muted ?? this.data.video_muted;
     mute.dataset.value = muted ? "0" : "1";
-    mute.textContent = muted ? t.unmute : t.mute;
+    mute.title = muted ? t.unmute : t.mute;
+    mute.setAttribute("aria-label", mute.title);
     mute.setAttribute("aria-pressed", String(!!muted));
   }
 
@@ -1236,8 +1415,8 @@ class Host extends QuizCard {
     const root = this.shadowRoot;
     if (!root.querySelector("main")) {
       root.innerHTML = `<style>${shared}${deskCSS}</style><main>
-        <header>${mark(t)}<nav><a target="_blank" rel="noopener" href="/slimste-mens-tv/spel">${t.openTV}</a>
-        ${button("cast", t.cast)}${button("setup", t.newGame, "", "primary")}</nav></header>
+        <header>${mark(t)}<nav>
+        ${button("lights", t.lights)}${button("cast", t.cast)}${button("setup", t.newGame, "", "primary")}</nav></header>
         <div role="alert" class="error" hidden></div>
         <div id="cast-status" role="status" hidden></div>
         <div id="issues" class="error" hidden></div>
@@ -1257,6 +1436,9 @@ class Host extends QuizCard {
     const live = d.screen === "question";
     const final = d.screen === "final";
     const issues = root.querySelector("#issues");
+    const lightButton = root.querySelector('[data-action="lights"]');
+    lightButton.textContent = d.lights?.length ? t.lights + " · " + d.lights.length : t.lights;
+    lightButton.classList.toggle("lit", !!d.lights?.length);
     issues.hidden = !d.errors.length;
     issues.innerHTML = escapeHTML(d.errors.map(error => this.message(error)).join("\n")) + " " + button("reload", t.reload);
     root.querySelector(".layout").hidden = !d.total;
@@ -1269,8 +1451,8 @@ class Host extends QuizCard {
       <div><span class="eyebrow">${t.onTV}${d.video_paused ? t.paused : ""}</span>
         <b id="tv-remaining"></b></div>
       <div class="transport">
-        ${d.video_paused ? button("video_resume",t.resume,"","gold") : button("video_pause",t.pauseVideo,"","gold")}
-        ${button("video_skip",t.skip)}
+        ${d.video_paused ? mediaButton("video_resume",t.resume,"gold") : mediaButton("video_pause",t.pauseVideo,"gold")}
+        ${mediaButton("video_skip",t.skip)}
       </div>
       <label class="tv-seek row"><output>00:00</output>
         <input type="range" min="0" step="1" value="0" disabled aria-label="${t.position}">
@@ -1278,7 +1460,7 @@ class Host extends QuizCard {
       <div class="tv-audio row">
         <label>Volume <input type="range" min="0" max="100" value="${d.video_volume ?? 100}" aria-label="${t.volume}">
           <output>${d.video_volume ?? 100}%</output></label>
-        ${button("video_mute",t.mute,1)}
+        ${mediaButton("video_mute",t.mute)}
       </div>` : "";
     if (d.video_live) {
       const seek = controls.querySelector(".tv-seek input");
@@ -1329,6 +1511,7 @@ class Host extends QuizCard {
       <div class="row"><span class="eyebrow">${escapeHTML(d.category)}${questionNumber(d, t)}</span>
       <span class="badge ${live ? "on" : ""}">${live ? t.live : final ? t.finalTV : d.screen === "round" ? t.roundTV : t.preview}</span></div>
       ${roundSequence(d, t)}${d.memory || (d.gallery && d.kind === "image") ? "" : `<h1>${escapeHTML(d.prompt)}</h1>`}${clues(d)}`;
+    const canMark = canMarkAnswer(d);
     const opponent = d.finalists?.find(i => i !== d.active);
     const reward = d.finalists || (d.untimed && !d.points) ? t.correct : "+" + d.points + (d.timed ? " s" : "");
     const miss = d.next_attempt == null ? t.miss
@@ -1345,17 +1528,26 @@ class Host extends QuizCard {
         const who = a.owner >= 0 ? escapeHTML(d.names[a.owner]) : t.revealed;
         return `<div class="answer ${shown ? "done" : ""}"><div><strong>${escapeHTML(a.text)}</strong>
           ${shown ? `<small>${who}</small>` : ""}</div>
-          ${shown ? button("reveal", t.undo, i, "", !live)
+          ${shown ? button("reveal", t.undo, i, "", !canMark)
           : (d.gallery && !d.memory ? button("pass",t.pass,i,"",!live)
-            : button("reveal", d.untimed ? t.wrong : t.show, i, "", !live)) +
-            button("award", reward + " · " + d.names[d.active], i, "gold", !live)}</div>`;
+            : button("reveal", d.untimed ? t.wrong : t.show, i, "", !canMark)) +
+            button("award", reward + " · " + d.names[d.active], i, "gold", !canMark)}</div>`;
       }).join("")}
       ${ended ? "" : `<div class="transport">${button("move",t.previous,(d.gallery_start ?? d.index)-1,"",!(d.gallery_start ?? d.index))}
       ${button("screen",live ? t.showScores : d.choose_finalists ? t.startFinal : t.showQuestion,live ? "scores" : "question","primary",d.choose_finalists && d.finished)}
       ${d.gallery && !d.memory ? "" : d.index+1 < d.total && !d.finished ? button("move",t.next,d.index+1)
         : button("screen",t.finalScore,"final","",final)}</div>
-      <small>${escapeHTML(d.category)} · ${t.round} ${d.round} · ${live ? (d.untimed ? escapeHTML(miss) : t.revealHint) : t.privateHint}</small>`}`;
-    root.querySelector("aside").innerHTML = `<section>
+      <small>${escapeHTML(d.category)} · ${t.round} ${d.round} · ${live ? (d.untimed ? escapeHTML(miss) : t.revealHint) : canMark ? t.oralHint : t.privateHint}</small>`}`;
+    root.querySelector("aside").innerHTML = `
+      <section class="turn-controls${live ? " live" : ""}" ${winner != null ? "hidden" : ""}><div class="eyebrow">${t.time}${d.timed ? " · " + escapeHTML(d.names[d.active]) : ""}</div><time></time>
+        <div class="clock-buttons">${d.timed ? "" : button("reset_clock",t.reset,"","",!live)}
+        ${d.untimed ? t.untimed : button("clock",t.startClock,"","gold",!live || d.waiting_video || d.finished || d.gallery_done || (d.timed && d.answers.every(a => a.owner != null)))}</div>
+        ${d.gallery && !d.memory ? (d.answers.every(a => a.owner != null) ? button("pass",t.nextImage,"","primary",!live) : "")
+          : d.gallery && !d.gallery_done && d.next_player == null ? button("pass",t.endGallery,"","primary",!live)
+          : d.timed && !d.gallery_done && d.next_player != null ? button("pass",t.passTo + d.names[d.next_player],"","primary",!live) : ""}
+        ${d.kind === "video" ? mediaButton("replay",t.replay,"",!live) : ""}
+      </section>
+      <section class="roster">
       ${ended ? button("screen",t.showLast,"final_review","primary") : ""}
       ${this.finalistControls(d)}
       <div class="row"><h2>${duel ? t.finalists : t.players}</h2>${button("score",t.adjust)}</div>
@@ -1366,15 +1558,7 @@ class Host extends QuizCard {
         : d.gallery ? t.galleryHint : t.playerHint}</small>
       ${playerIndices(d, duel).map(i => `<div class="player ${d.choose_finalists ? (d.finalists.includes(i) ? "finalist" : "") : i === (winner ?? d.active) ? "active" : ""}">
         ${button("active",d.names[i],i,"",d.choose_finalists || d.gallery_locked || (duel && d.finished))}<b class="${d.timed ? "seconds" : ""}">${d.scores[i]}</b>
-        ${button("minus","−1",i)}${button("plus","+1",i)}</div>`).join("")}</section>
-      <section ${winner != null ? "hidden" : ""}><div class="eyebrow">${t.time}${d.timed ? " · " + escapeHTML(d.names[d.active]) : ""}</div><div class="row"><time></time>
-        <div class="row">${d.timed ? "" : button("reset_clock",t.reset,"","",!live)}
-        ${d.untimed ? t.untimed : button("clock",t.startClock,"","gold",!live || d.waiting_video || d.finished || d.gallery_done || (d.timed && d.answers.every(a => a.owner != null)))}</div></div>
-        ${d.gallery && !d.memory ? (d.answers.every(a => a.owner != null) ? button("pass",t.nextImage,"","",!live) : "")
-          : d.gallery && !d.gallery_done && d.next_player == null ? button("pass",t.endGallery,"","",!live)
-          : d.timed && !d.gallery_done && d.next_player != null ? button("pass",t.passTo + d.names[d.next_player],"","",!live) : ""}
-        ${d.kind === "video" ? button("replay",t.replay,"","",!live) : ""}
-      </section>`;
+        ${button("minus","−1",i)}${button("plus","+1",i)}</div>`).join("")}</section>`;
     const pair = root.querySelector("#final-pair");
     if (pair) pair.onchange = () => this.send("finalists", {value:pair.value.split(",").map(Number)});
   }
@@ -1386,7 +1570,9 @@ class Host extends QuizCard {
     dialog.classList.toggle("editor", action === "create");
     dialog.querySelector("form").innerHTML = `<h2>${title}</h2>${fields}
       <div class="error" role="alert" hidden></div>
-      <div class="row">${button("close",t.cancel)}<button class="primary" type="submit">${confirm}</button></div>`;
+      <div class="row">${action === "cast"
+        ? `<a class="open-tv" target="_blank" rel="noopener" href="/slimste-mens-tv/spel">${t.openTV}</a>${button("close",t.closePanel)}`
+        : `${button("close",t.cancel)}<button class="primary" type="submit">${confirm}</button>`}</div>`;
     if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
   }
@@ -1398,6 +1584,40 @@ class Host extends QuizCard {
     switch (action) {
       case "finalists": this.send(action, {value}); break;
       case "close": this.shadowRoot.querySelector("dialog").close(); break;
+      case "restore-lights": this.send("lights", {entities:[]}); break;
+      case "lights": {
+        const selected = new Set(d.lights || []);
+        const choices = new Map([...selected].map(id => [id, id]));
+        for (const [id, state] of Object.entries(this.ha.states)) {
+          if (!id.startsWith("light.")) continue;
+          const entry = this.ha.entities?.[id];
+          if (!selected.has(id) && (entry?.hidden || entry?.hidden_by ||
+              !["on","off"].includes(state.state) ||
+              !state.attributes.supported_color_modes?.some(mode =>
+                ["rgb","rgbw","rgbww","hs","xy"].includes(mode)))) continue;
+          choices.set(id, state.attributes.friendly_name || id);
+        }
+        const options = [...choices].sort((a,b) => a[1].localeCompare(b[1], this.lang));
+        this.showDialog(t.lights, `
+          <small>${options.length ? t.lightHint : t.noLights}</small>
+          ${options.length && d.player_colors && d.names ? `<div class="light-players">${d.names.map((name,i) =>
+            `<span style="--light:rgb(${d.player_colors[i].join(",")})">${escapeHTML(name)}</span>`).join("")}</div>` : ""}
+          ${options.length > 6 ? `<input type="search" aria-label="${t.searchLights}" placeholder="${t.searchLights}">` : ""}
+          <div class="light-list">${options.map(([id,name]) =>
+            `<label><input type="checkbox" name="light" value="${escapeHTML(id)}" ${selected.has(id) ? "checked" : ""}>
+              <span>${escapeHTML(name)}${name === id ? "" : `<small>${escapeHTML(id)}</small>`}</span></label>`
+          ).join("")}</div>
+          ${options.length ? `<small>${t.lightLegend}</small>` : ""}
+          ${selected.size ? button("restore-lights",t.restoreLights) : ""}`, "lights", t.apply);
+        const form = this.shadowRoot.querySelector("dialog form");
+        form.querySelector('[type="submit"]').disabled = !options.length;
+        const search = form.querySelector('[type="search"]');
+        if (search) search.oninput = () => {
+          for (const row of form.querySelectorAll(".light-list label"))
+            row.hidden = !row.textContent.toLowerCase().includes(search.value.trim().toLowerCase());
+        };
+        break;
+      }
       case "create": {
         this.draftNames = target.form.elements.names.value;
         this.showDialog(t.createPack, `
@@ -1461,6 +1681,9 @@ class Host extends QuizCard {
           </select></label><label>${d.timed ? t.seconds : t.points}<input required type="number" min="-999" max="999"
           name="value" value="${Math.abs(d.points) || 1}"></label>`, "adjust", t.apply);
         break;
+      case "turn_on": case "turn_off": case "stop_cast":
+        this.controlTV(target.form,action);
+        break;
       case "cast": {
         const players = castPlayers(this.ha);
         let last;
@@ -1470,9 +1693,24 @@ class Host extends QuizCard {
           ${players.map(({id,name}) => `<option value="${escapeHTML(id)}"${id === last ? " selected" : ""}>${escapeHTML(name === id ? id : name + " · " + id)}</option>`).join("")}
           </select></label>` : `<p>${t.noDevice}</p>`;
         this.showDialog(t.cast, `${picker}
+          <div class="cast-row"><div><strong>${t.power}</strong><span class="cast-state" id="power-state" role="status"></span></div>
+            ${mediaButton("turn_on",t.powerOn,"",!players.length)}
+            ${mediaButton("turn_off",t.powerOff,"",!players.length)}</div>
+          <div class="cast-row"><div><strong>${t.cast}</strong><span class="cast-state" id="casting-state" role="status"></span></div>
+            ${mediaButton("start_cast",t.startCast,"primary",!players.length)}
+            ${mediaButton("stop_cast",t.stopCast,"",!players.length)}</div>
+          <div role="status" class="device-status"></div>
+          <small class="logo-hint" hidden>${t.logoHint}</small>
+          <small>${t.castPower}</small>
           <small>${t.black} <a class="cast-help" href="https://cast.home-assistant.io/faq.html#:~:text=Why%20do%20some%20custom%20cards%20not%20work" target="_blank" rel="noopener noreferrer">${t.cors}</a></small>`,
-          "cast", t.cast);
-        this.shadowRoot.querySelector("dialog button[type=submit]").disabled = !players.length;
+          "cast");
+        const select = this.shadowRoot.querySelector('select[name="entity"]');
+        if (select) select.onchange = () => {
+          select.form.querySelector(".device-status").textContent = "";
+          select.form.querySelector(".device-status").classList.remove("error");
+          this.refreshCast();
+        };
+        this.refreshCast();
         break;
       }
       case "plus": case "minus":
@@ -1485,12 +1723,83 @@ class Host extends QuizCard {
   submit(form) {
     const action = this.formAction;
     if (action === "create") return this.savePack();
+    if (action === "lights") return this.send(action, {entities:form.getAll("light")});
     if (action === "start") this.send(action, {
       pack:form.get("pack"), player_language:form.get("player_language"),
       names:form.get("names").split(",").map(n => n.trim()).filter(Boolean)
     });
     if (action === "adjust") this.send(action, {player:Number(form.get("player")), value:Number(form.get("value"))});
-    if (action === "cast" && form.get("entity")) this.cast(form.get("entity"));
+    if (action === "cast" && form.get("entity") && !this.shadowRoot.querySelector("dialog [type=submit]").disabled)
+      this.cast(form.get("entity"));
+  }
+
+  refreshCast() {
+    const form = this.shadowRoot.querySelector("dialog[open] form");
+    if (!form || this.formAction !== "cast") return;
+    const t = this.labels;
+    const picker = form.elements.entity;
+    const id = picker?.value;
+    const receiver = this.ha.states[id];
+    const available = receiver && this.ha.entities?.[id]?.platform === "cast" &&
+      !["unknown","unavailable"].includes(receiver.state);
+    const power = available && (linkedTV(this.ha,id) || receiver);
+    const on = available && !["off","standby"].includes(power.state);
+    // A dashboard can be loaded even when no media stream is playing.
+    const dashboard = available && !["off","standby"].includes(receiver.state) &&
+      (receiver.attributes.app_id === "A078F6B0" || /^Home Assistant( Cast)?$/i.test(receiver.attributes.app_name));
+    // media_player.turn_on plays this static image through the default receiver.
+    const splash = available && !dashboard && receiver.state !== "off" &&
+      receiver.attributes.media_content_id === "https://www.home-assistant.io/images/cast/splash.png";
+    form.querySelector(".logo-hint").hidden = !splash;
+    const active = dashboard || (available && !splash && ["playing","paused","buffering"].includes(receiver.state));
+    const display = (selector, enabled, yes, no) => {
+      const el = form.querySelector(selector);
+      const text = available ? (enabled ? yes : no) : t.deviceUnavailable;
+      if (el.textContent !== text) el.textContent = text;
+      el.classList.toggle("enabled",!!enabled);
+    };
+    display("#power-state",on,t.tvOn,t.tvOff);
+    display("#casting-state",active,t.castingActive,t.castingIdle);
+    const disabled = !available || picker.disabled;
+    form.querySelector('[data-action="turn_on"]').disabled = disabled || on;
+    form.querySelector('[data-action="turn_off"]').disabled = disabled || !on;
+    // Cast can wake an idle receiver. Playback alone doesn't identify the quiz.
+    const start = form.querySelector('[type="submit"]');
+    start.disabled = disabled;
+    const label = dashboard ? t.retryCast : t.startCast;
+    if (start.title !== label) {
+      start.title = label;
+      start.setAttribute("aria-label",label);
+      start.querySelector("svg").innerHTML = dashboard ? mediaIcons.replay : mediaIcons.start_cast;
+    }
+    form.querySelector('[data-action="stop_cast"]').disabled = disabled || !active;
+  }
+
+  async controlTV(form, action) {
+    const t = this.labels;
+    const picker = form.elements.entity;
+    if (!picker || picker.disabled) return;
+    const id = picker.value;
+    const status = form.querySelector(".device-status");
+    picker.disabled = true;
+    this.refreshCast();
+    status.textContent = "";
+    status.classList.remove("error");
+    try {
+      if (!castPlayers(this.ha).some(p => p.id === id)) throw new Error(t.gone);
+      const stop = action === "stop_cast";
+      const entity_id = stop ? id : powerTarget(this.ha,id,action);
+      await this.ha.callService("media_player",stop ? "turn_off" : action,{entity_id});
+      const label = {turn_on:t.powerOn, turn_off:t.powerOff, stop_cast:t.stopCast}[action];
+      status.textContent = label + " · " + t.commandSent;
+      if (action !== "turn_on") this.shadowRoot.querySelector("#cast-status").hidden = true;
+    } catch (e) {
+      status.classList.add("error");
+      status.textContent = this.message(e.message) || t.castFailed;
+    } finally {
+      picker.disabled = false;
+      this.refreshCast();
+    }
   }
 
   async cast(entity_id) {
@@ -1530,9 +1839,10 @@ class Host extends QuizCard {
     const error = (dialog.open ? dialog : this.shadowRoot).querySelector('[role="alert"]');
     error.hidden = true;
     try {
-      await this.ha.connection.sendMessagePromise({
+      const result = await this.ha.connection.sendMessagePromise({
         type:"slimste_mens/control", action, args, revision:this.data.revision
       });
+      this.playAnswer(result?.answer_cue);
       if (dialog.open) dialog.close();
     } catch (e) {
       error.textContent = this.message(e.message) || String(e);

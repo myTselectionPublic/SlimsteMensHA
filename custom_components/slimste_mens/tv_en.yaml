@@ -1,5 +1,5 @@
 views:
-  - title: The smartest in the world
+  - title: Smartest TV Quiz
     path: spel
     cards:
       - type: custom:slimste-mens-tv

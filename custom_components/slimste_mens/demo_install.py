@@ -148,9 +148,21 @@ def initial_packs(root, initial=True, language="nl"):
     key = "quizavond" if installed else ".demo"
     if key in packs:
         packs[key] = replace(packs[key], language="nl")
-    if key in packs and language in ("en", "fr"):
-        try:
-            packs[key] = _translate_demo(packs[key], language)
-        except (OSError, KeyError, ValueError) as err:
-            logging.getLogger(__name__).warning("Cannot translate Quizavond: %s", err)
+    if key in packs and packs[key].title in ("Quizavond", "Quizavond (demo)"):
+        dutch = packs[key]
+        variants = {"nl": dutch}
+        for code in ("en", "fr"):
+            try:
+                variants[code] = _translate_demo(dutch, code)
+            except (OSError, KeyError, ValueError) as err:
+                logging.getLogger(__name__).warning("Cannot translate Quizavond to %s: %s", code, err)
+        # Preserve the system-language key for existing sessions.
+        packs[key] = variants.get(language, dutch)
+        for code, variant in variants.items():
+            if variant is packs[key] or f".{code}.quizavond" in packs:
+                continue
+            if key == ".demo" and code == "nl" and "quizavond" in packs:
+                continue
+            alias = f".{code}.{key.lstrip('.')}"
+            packs[alias] = replace(variant, key=alias)
     return packs, errors

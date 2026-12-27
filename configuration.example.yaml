@@ -4,14 +4,14 @@ lovelace:
   dashboards:
     slimste-mens-host:
       mode: yaml
-      title: Quizmaster
+      title: Smartest Quizmaster
       icon: mdi:microphone
       require_admin: true
       show_in_sidebar: true
       filename: custom_components/slimste_mens/host.yaml
     slimste-mens-tv:
       mode: yaml
-      title: De slimste mens ter wereld TV
+      title: Smartest TV Quiz
       icon: mdi:television-play
       show_in_sidebar: true
       filename: custom_components/slimste_mens/tv.yaml

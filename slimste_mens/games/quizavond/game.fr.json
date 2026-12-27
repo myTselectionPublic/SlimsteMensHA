@@ -1,0 +1,663 @@
+{
+  "title": "Soirée quiz",
+  "start_seconds": 60,
+  "rounds": [
+    {
+      "name": "3-6-9",
+      "questions": [
+        {
+          "prompt": "Quel fleuve traverse Paris ?",
+          "answers": [
+            "La Seine"
+          ]
+        },
+        {
+          "prompt": "Quelle est la capitale du Portugal ?",
+          "answers": [
+            "Lisbonne"
+          ]
+        },
+        {
+          "prompt": "Quel animal se cache dans ces formes ?",
+          "answers": [
+            "Un renard"
+          ],
+          "points": 10,
+          "media": "media/01.png"
+        },
+        {
+          "prompt": "Combien de fois une étoile jaune apparaît-elle ?",
+          "answers": [
+            "Quatre fois"
+          ],
+          "media": "media/02.mp4"
+        },
+        {
+          "prompt": "Quelle couleur obtient-on en mélangeant de la peinture bleue et jaune ?",
+          "answers": [
+            "Vert"
+          ]
+        },
+        {
+          "prompt": "Quel pays se situe dans les Pyrénées entre l’Espagne et la France ?",
+          "answers": [
+            "Andorre"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Combien de côtés a un hexagone ?",
+          "answers": [
+            "Six"
+          ]
+        },
+        {
+          "prompt": "Avec quel fruit prépare-t-on le guacamole ?",
+          "answers": [
+            "L’avocat"
+          ]
+        },
+        {
+          "prompt": "Quelle planète surnomme-t-on la planète rouge ?",
+          "answers": [
+            "Mars"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quelle est la langue officielle du Brésil ?",
+          "answers": [
+            "Le portugais"
+          ]
+        },
+        {
+          "prompt": "Comment appelle-t-on le petit du cheval ?",
+          "answers": [
+            "Un poulain"
+          ]
+        },
+        {
+          "prompt": "Combien de minutes y a-t-il dans trois quarts d’heure ?",
+          "answers": [
+            "45"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quel instrument possède généralement 88 touches et des marteaux qui frappent des cordes ?",
+          "answers": [
+            "Piano"
+          ]
+        },
+        {
+          "prompt": "Dans quelle ville belge se trouve l’Atomium ?",
+          "answers": [
+            "Bruxelles"
+          ]
+        },
+        {
+          "prompt": "Combien de points compte un dé classique sur l’ensemble de ses faces ?",
+          "answers": [
+            "21"
+          ],
+          "points": 10
+        }
+      ]
+    },
+    {
+      "name": "Porte ouverte",
+      "questions": [
+        {
+          "prompt": "Quelles sont les quatre planètes les plus proches du Soleil ?",
+          "answers": [
+            "Mercure",
+            "Vénus",
+            "Terre",
+            "Mars"
+          ],
+          "points": 20,
+          "media": "media/fr-deur1.mp4"
+        },
+        {
+          "prompt": "Quels sont les quatre pays frontaliers de la Belgique ?",
+          "answers": [
+            "France",
+            "Pays-Bas",
+            "Allemagne",
+            "Luxembourg"
+          ],
+          "points": 20,
+          "media": "media/fr-deur2.mp4"
+        },
+        {
+          "prompt": "Quels sont les quatre tournois du Grand Chelem de tennis ?",
+          "answers": [
+            "Open d’Australie",
+            "Roland-Garros",
+            "Wimbledon",
+            "US Open"
+          ],
+          "points": 20,
+          "media": "media/fr-deur3.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Puzzle",
+      "questions": [
+        {
+          "prompt": "Quelles sont les trois villes à trouver ?",
+          "answers": [
+            "Paris",
+            "Londres",
+            "Rome"
+          ],
+          "points": 30,
+          "clues": [
+            "Louvre",
+            "Big Ben",
+            "Colisée",
+            "Tibre",
+            "Montmartre",
+            "Tower Bridge",
+            "tour Eiffel",
+            "Tamise",
+            "Trevi",
+            "palais de Buckingham",
+            "Champs-Élysées",
+            "Panthéon"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            3,
+            1,
+            2,
+            1,
+            2,
+            3,
+            2,
+            1,
+            3
+          ]
+        },
+        {
+          "prompt": "Quels sont les trois sports à reconnaître ?",
+          "answers": [
+            "Tennis",
+            "Cyclisme",
+            "Natation"
+          ],
+          "points": 30,
+          "clues": [
+            "service",
+            "pédale",
+            "nage libre",
+            "virage",
+            "égalité",
+            "peloton",
+            "raquette",
+            "échappée",
+            "papillon",
+            "contre-la-montre",
+            "balle de break",
+            "lunettes de nage"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            3,
+            1,
+            2,
+            1,
+            2,
+            3,
+            2,
+            1,
+            3
+          ]
+        },
+        {
+          "prompt": "Quels sont les trois mots associés chacun à quatre indices ?",
+          "answers": [
+            "Pomme",
+            "Pluie",
+            "Vélo"
+          ],
+          "points": 30,
+          "clues": [
+            "tarte",
+            "arc-en-ciel",
+            "sonnette",
+            "piste cyclable",
+            "compote",
+            "imperméable",
+            "verger",
+            "averse",
+            "antivol",
+            "goutte",
+            "cidre",
+            "pompe"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            3,
+            1,
+            2,
+            1,
+            2,
+            3,
+            2,
+            1,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Galerie",
+      "questions": [
+        {
+          "prompt": "À quel pays appartient ce drapeau ? (1/10)",
+          "answers": [
+            "Belgique"
+          ],
+          "points": 15,
+          "media": "media/reeks1-1.png"
+        },
+        {
+          "prompt": "À quel pays appartient ce drapeau ? (2/10)",
+          "answers": [
+            "Japon"
+          ],
+          "points": 15,
+          "media": "media/reeks1-2.png"
+        },
+        {
+          "prompt": "À quel pays appartient ce drapeau ? (3/10)",
+          "answers": [
+            "Italie"
+          ],
+          "points": 15,
+          "media": "media/reeks1-3.png"
+        },
+        {
+          "prompt": "À quel pays appartient ce drapeau ? (4/10)",
+          "answers": [
+            "Allemagne"
+          ],
+          "points": 15,
+          "media": "media/reeks1-4.png"
+        },
+        {
+          "prompt": "À quel pays appartient ce drapeau ? (5/10)",
+          "answers": [
+            "Irlande"
+          ],
+          "points": 15,
+          "media": "media/reeks1-5.png"
+        },
+        {
+          "prompt": "À quel pays appartient ce drapeau ? (6/10)",
+          "answers": [
+            "France"
+          ],
+          "points": 15,
+          "media": "media/reeks1-6.png"
+        },
+        {
+          "prompt": "À quel pays appartient ce drapeau ? (7/10)",
+          "answers": [
+            "Autriche"
+          ],
+          "points": 15,
+          "media": "media/reeks1-7.png"
+        },
+        {
+          "prompt": "À quel pays appartient ce drapeau ? (8/10)",
+          "answers": [
+            "Suède"
+          ],
+          "points": 15,
+          "media": "media/reeks1-8.png"
+        },
+        {
+          "prompt": "À quel pays appartient ce drapeau ? (9/10)",
+          "answers": [
+            "Pays-Bas"
+          ],
+          "points": 15,
+          "media": "media/reeks1-9.png"
+        },
+        {
+          "prompt": "À quel pays appartient ce drapeau ? (10/10)",
+          "answers": [
+            "Roumanie"
+          ],
+          "points": 15,
+          "media": "media/reeks1-10.png"
+        },
+        {
+          "prompt": "Quelle expression ou quel mot ces images évoquent-elles ? (1/10)",
+          "answers": [
+            "Lunettes de soleil"
+          ],
+          "points": 15,
+          "media": "media/reeks2-1.png"
+        },
+        {
+          "prompt": "Quelle expression ou quel mot ces images évoquent-elles ? (2/10)",
+          "answers": [
+            "Rat de bibliothèque"
+          ],
+          "points": 15,
+          "media": "media/reeks2-2.png"
+        },
+        {
+          "prompt": "Quelle expression ou quel mot ces images évoquent-elles ? (3/10)",
+          "answers": [
+            "Voile"
+          ],
+          "points": 15,
+          "media": "media/intl-reeks2-3.png"
+        },
+        {
+          "prompt": "Quelle expression ou quel mot ces images évoquent-elles ? (4/10)",
+          "answers": [
+            "Clair de lune"
+          ],
+          "points": 15,
+          "media": "media/intl-reeks2-4.png"
+        },
+        {
+          "prompt": "Quelle expression ou quel mot ces images évoquent-elles ? (5/10)",
+          "answers": [
+            "Étoile de mer"
+          ],
+          "points": 15,
+          "media": "media/reeks2-5.png"
+        },
+        {
+          "prompt": "Quelle expression ou quel mot ces images évoquent-elles ? (6/10)",
+          "answers": [
+            "Bonhomme de neige"
+          ],
+          "points": 15,
+          "media": "media/reeks2-6.png"
+        },
+        {
+          "prompt": "Quelle expression ou quel mot ces images évoquent-elles ? (7/10)",
+          "answers": [
+            "Fée des dents"
+          ],
+          "points": 15,
+          "media": "media/intl-reeks2-7.png"
+        },
+        {
+          "prompt": "Quelle expression ou quel mot ces images évoquent-elles ? (8/10)",
+          "answers": [
+            "Soupe de poisson"
+          ],
+          "points": 15,
+          "media": "media/reeks2-8.png"
+        },
+        {
+          "prompt": "Quelle expression ou quel mot ces images évoquent-elles ? (9/10)",
+          "answers": [
+            "Œil de chat"
+          ],
+          "points": 15,
+          "media": "media/reeks2-9.png"
+        },
+        {
+          "prompt": "Quelle expression ou quel mot ces images évoquent-elles ? (10/10)",
+          "answers": [
+            "Fête d’anniversaire"
+          ],
+          "points": 15,
+          "media": "media/intl-reeks2-10.png"
+        },
+        {
+          "prompt": "Quel est cet élément chimique ? (1/10)",
+          "answers": [
+            "Oxygène"
+          ],
+          "points": 15,
+          "media": "media/reeks3-1.png"
+        },
+        {
+          "prompt": "Quel est cet élément chimique ? (2/10)",
+          "answers": [
+            "Or"
+          ],
+          "points": 15,
+          "media": "media/reeks3-2.png"
+        },
+        {
+          "prompt": "Quel est cet élément chimique ? (3/10)",
+          "answers": [
+            "Argent"
+          ],
+          "points": 15,
+          "media": "media/reeks3-3.png"
+        },
+        {
+          "prompt": "Quel est cet élément chimique ? (4/10)",
+          "answers": [
+            "Fer"
+          ],
+          "points": 15,
+          "media": "media/reeks3-4.png"
+        },
+        {
+          "prompt": "Quel est cet élément chimique ? (5/10)",
+          "answers": [
+            "Carbone"
+          ],
+          "points": 15,
+          "media": "media/reeks3-5.png"
+        },
+        {
+          "prompt": "Quel est cet élément chimique ? (6/10)",
+          "answers": [
+            "Hélium"
+          ],
+          "points": 15,
+          "media": "media/reeks3-6.png"
+        },
+        {
+          "prompt": "Quel est cet élément chimique ? (7/10)",
+          "answers": [
+            "Cuivre"
+          ],
+          "points": 15,
+          "media": "media/reeks3-7.png"
+        },
+        {
+          "prompt": "Quel est cet élément chimique ? (8/10)",
+          "answers": [
+            "Hydrogène"
+          ],
+          "points": 15,
+          "media": "media/reeks3-8.png"
+        },
+        {
+          "prompt": "Quel est cet élément chimique ? (9/10)",
+          "answers": [
+            "Sodium"
+          ],
+          "points": 15,
+          "media": "media/reeks3-9.png"
+        },
+        {
+          "prompt": "Quel est cet élément chimique ? (10/10)",
+          "answers": [
+            "Mercure"
+          ],
+          "points": 15,
+          "media": "media/reeks3-10.png"
+        }
+      ]
+    },
+    {
+      "name": "Mémoire collective",
+      "questions": [
+        {
+          "prompt": "Quels sont les cinq moyens de transport que vous avez vus ?",
+          "answers": [
+            "Train",
+            "Montgolfière",
+            "Vélo",
+            "Voilier",
+            "Hélicoptère"
+          ],
+          "points": 10,
+          "media": "media/fr-geheugen1.mp4"
+        },
+        {
+          "prompt": "Quels étaient les cinq fruits dans le panier ?",
+          "answers": [
+            "Citron",
+            "Cerises",
+            "Ananas",
+            "Raisin",
+            "Pastèque"
+          ],
+          "points": 10,
+          "media": "media/fr-geheugen2.mp4"
+        },
+        {
+          "prompt": "Quels sont les cinq instruments apparus à l’écran ?",
+          "answers": [
+            "Trompette",
+            "Violon",
+            "Piano",
+            "Saxophone",
+            "Guitare"
+          ],
+          "points": 10,
+          "media": "media/fr-geheugen3.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Finale",
+      "questions": [
+        {
+          "prompt": "Quelles sont les cinq voyelles du mot « oiseau » ?",
+          "answers": [
+            "A",
+            "E",
+            "I",
+            "O",
+            "U"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Quelles sont les cinq provinces flamandes ?",
+          "answers": [
+            "Anvers",
+            "Limbourg",
+            "Flandre-Orientale",
+            "Brabant flamand",
+            "Flandre-Occidentale"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Quelles sont les cinq couleurs des anneaux olympiques ?",
+          "answers": [
+            "Bleu",
+            "Jaune",
+            "Noir",
+            "Vert",
+            "Rouge"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Quels sont les cinq pays frontaliers de la Suisse ?",
+          "answers": [
+            "Allemagne",
+            "France",
+            "Italie",
+            "Liechtenstein",
+            "Autriche"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Quels sont les cinq postes traditionnels au basket-ball ?",
+          "answers": [
+            "Meneur",
+            "Arrière",
+            "Ailier",
+            "Ailier fort",
+            "Pivot"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Quels sont les cinq océans ?",
+          "answers": [
+            "Océan Pacifique",
+            "Océan Atlantique",
+            "Océan Indien",
+            "Océan Arctique",
+            "Océan Austral"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Quels sont les cinq sens traditionnels ?",
+          "answers": [
+            "Vue",
+            "Ouïe",
+            "Odorat",
+            "Goût",
+            "Toucher"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Quels sont les cinq pays nordiques ?",
+          "answers": [
+            "Danemark",
+            "Finlande",
+            "Islande",
+            "Norvège",
+            "Suède"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Quelles sont les cinq lettres qui précèdent le F dans l’alphabet ?",
+          "answers": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Quels sont les cinq membres permanents du Conseil de sécurité de l’ONU ?",
+          "answers": [
+            "Chine",
+            "France",
+            "Russie",
+            "Royaume-Uni",
+            "États-Unis"
+          ],
+          "points": 20
+        }
+      ]
+    }
+  ]
+}

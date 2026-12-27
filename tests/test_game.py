@@ -27,14 +27,18 @@ with patch.dict("sys.modules", {
     "homeassistant.components": ha.components,
     "homeassistant.components.http": ha.components.http,
     "homeassistant.components.http.auth": ha.components.http.auth,
+    "homeassistant.const": ha.const,
     "homeassistant.core": ha.core,
     "homeassistant.helpers": ha.helpers,
+    "homeassistant.helpers.state": ha.helpers.state,
     "homeassistant.helpers.storage": ha.helpers.storage,
 }):
     from custom_components.slimste_mens import Studio, MediaView, video_ended, video_progress, cast, cast_ready, initial_packs, subscribe
+    from custom_components import slimste_mens
     from custom_components.slimste_mens.game import Game
     from custom_components.slimste_mens.creator import CreateView, KEY_HASS_USER
     from custom_components.slimste_mens import demo_install
+    from custom_components.slimste_mens import lighting
     from custom_components.slimste_mens.language import TITLES, system_language
     from custom_components.slimste_mens.packs import load_packs
     from custom_components.slimste_mens.video import convert_video
@@ -315,6 +319,43 @@ class GameTest(unittest.TestCase):
             self.assertEqual(view["round_size"], 15)
             self.assertEqual(view["bonus_questions"], [3, 6, 9, 12, 15])
             self.assertIsNone(self.game.state.deadline)
+
+    def test_read_opening_aloud(self):
+        self.game = Game(self.demo, ["A", "B", "C"])
+        self.act("active", 0)
+        self.act("reveal", 0)
+        self.assertEqual(self.game.state.active, 1)
+        self.act("award", 0)
+        self.assertEqual(self.game.snapshot(False, 100)["screen"], "round")
+        self.assertEqual(self.game.state.scores, [60, 60, 60])
+        self.act("move", 1)
+        for _ in range(3):
+            self.act("reveal", 0)
+        self.assertEqual(self.game.snapshot(True, 100)["answers"][0]["owner"], -1)
+        self.assertNotIn("answers", self.game.snapshot(False, 100))
+        self.act("move", 2)
+        self.assertEqual(self.game.state.active, 1)
+        self.act("award", 0)
+        tv = self.game.snapshot(False, 100)
+        self.assertEqual((tv["screen"], tv["scores"]), ("scores", [60, 70, 60]))
+        for field in ("prompt", "answers", "kind", "media"):
+            self.assertNotIn(field, tv)
+        self.act("reveal", 0)
+        self.assertEqual(self.game.state.scores, [60, 60, 60])
+        self.act("screen", "question")
+        self.assertEqual(self.game.snapshot(False, 100)["kind"], "image")
+        self.act("award", 0)
+        self.assertEqual(self.game.state.scores, [60, 70, 60])
+
+    def test_hidden_marking_only_during_opening(self):
+        self.standard_game()
+        for screen in ("title", "final", "round", "scores"):
+            if screen == "round":
+                self.act("move", 15)
+            self.act("screen", screen)
+            for action in ("award", "reveal"):
+                with self.assertRaises(ValueError):
+                    self.act(action, 0)
 
     def test_opening_bonus_and_turns(self):
         self.standard_game()
@@ -680,6 +721,8 @@ class GameTest(unittest.TestCase):
             item = config["lovelace"]["dashboards"]["slimste-mens-" + key]
             view = yaml.safe_load((ROOT / item["filename"]).read_text())["views"][0]
             self.assertEqual(view["path"], path)
+            self.assertEqual(item["title"], "Smartest Quizmaster" if key == "host" else "Smartest TV Quiz")
+            self.assertEqual(view["title"], item["title"])
             self.assertEqual(view["cards"][0]["type"], "custom:slimste-mens-" + key)
             self.assertEqual(item.get("require_admin", False), key == "host")
 
@@ -713,6 +756,16 @@ class GameTest(unittest.TestCase):
                 self.assertFalse(errors)
                 self.assertEqual(packs["quizavond"].title, title)
                 self.assertEqual(packs["quizavond"].language, language)
+                self.assertEqual({p.language for p in packs.values()}, {"nl", "en", "fr"})
+                for key, variant in packs.items():
+                    self.assertEqual(variant.key, key)
+                    portable = (self.demo if variant.language == "nl"
+                                else self.packs[f".{variant.language}.quizavond"])
+                    self.assertEqual(variant.title, portable.title)
+                    for bundled, standalone in zip(variant.questions, portable.questions, strict=True):
+                        self.assertEqual(bundled, replace(standalone, media=bundled.media))
+                        if bundled.media:
+                            self.assertEqual(bundled.media.read_bytes(), standalone.media.read_bytes())
                 restored = Game.restore(packs, original.save())
                 self.assertEqual(restored.pack.questions[0].answers, [first])
                 self.assertEqual(len(restored.pack.questions), len(self.demo.questions))
@@ -836,7 +889,136 @@ class GameTest(unittest.TestCase):
         self.assertNotIn("answers", self.game.snapshot(False, 102))
 
 
+class LightingTest(unittest.IsolatedAsyncioTestCase):
+    def setUp(self):
+        self.hass = Mock()
+        self.hass.async_create_task = asyncio.create_task
+        self.hass.services.async_call = AsyncMock()
+        self.states = {
+            "light.blue": Mock(state="off", attributes={"supported_color_modes": ["rgb"]}),
+            "light.red": Mock(state="on", attributes={"supported_color_modes": ["xy"], "brightness": 93}),
+            "light.white": Mock(state="on", attributes={"supported_color_modes": ["color_temp"]}),
+            "light.lost": Mock(state="unavailable", attributes={"supported_color_modes": ["rgbw"]}),
+        }
+        self.hass.states.get.side_effect = self.states.get
+        self.studio = Studio(self.hass)
+        self.hass.data = {"slimste_mens": self.studio}
+        self.studio.packs, self.studio.errors = {}, []
+        self.game = Game(demo_install.parse_pack(demo_install.DEMO.resolve()), ["A", "B"])
+        self.studio.game = self.game
+        self.lights = self.studio.lights
+        self.restore = self.enterContext(patch.object(lighting, "async_reproduce_state", new_callable=AsyncMock))
+
+    async def change(self, action, **args):
+        await self.studio.change(action, args, self.studio.revision)
+        if self.lights.worker:
+            await self.lights.worker
+
+    async def asyncTearDown(self):
+        await self.lights.stop()
+
+    async def test_opt_in_and_restore(self):
+        await self.change("screen", value="title")
+        self.hass.services.async_call.assert_not_called()
+        for invalid in ("light.white", "light.lost", "switch.test", "light.unknown"):
+            with self.assertRaises(ValueError):
+                await self.change("lights", entities=["light.blue", invalid])
+            self.assertFalse(self.lights.original)
+        await self.change("lights", entities=["light.red", "light.blue", "light.red"])
+        self.assertNotIn("lights", self.studio.view(False))
+        self.assertEqual(self.studio.view(True)["lights"], ["light.red", "light.blue"])
+        call = self.hass.services.async_call.call_args.args
+        self.assertEqual(call[:2], ("light", "turn_on"))
+        self.assertEqual(call[2]["entity_id"], ["light.red", "light.blue"])
+        await self.change("lights", entities=["light.red"])
+        self.restore.assert_awaited_once_with(self.hass, [self.states["light.blue"]])
+        await self.change("lights", entities=[])
+        self.restore.assert_awaited_with(self.hass, [self.states["light.red"]])
+        self.assertFalse(self.lights.original)
+        self.hass.services.async_call.reset_mock()
+        await self.change("screen", value="question")
+        self.hass.services.async_call.assert_not_called()
+
+    async def test_feedback_and_deadlines(self):
+        await self.change("lights", entities=["light.blue"])
+        await self.change("screen", value="question")
+        self.assertEqual(self.lights.target[1], lighting.PLAYERS[0])
+        await self.change("reveal", value=0)
+        self.assertEqual(self.lights.target[1], lighting.RED)
+        await self.change("award", value=0)
+        self.assertEqual(self.lights.target[1], lighting.GREEN)
+        pending = self.lights.timer
+        await self.change("award", value=0)
+        self.assertTrue(pending.cancelled())
+        self.assertEqual(self.lights.target[1], lighting.PLAYERS[1])
+        await self.change("move", value=18)
+        await self.change("screen", value="question")
+        end = self.game.state.deadline
+        self.assertEqual(lighting.cue(self.game, end-10)[2], 5)
+        self.assertEqual(lighting.cue(self.game, end-5), (lighting.AMBER, 65, 5))
+        self.assertEqual(lighting.cue(self.game, end)[0], lighting.RED)
+        pending = self.lights.timer
+        await self.change("clock")
+        self.assertTrue(pending.cancelled())
+        self.assertIsNone(self.lights.timer)
+        await self.change("screen", value="final")
+        self.assertEqual(self.lights.target[1], lighting.GOLD)
+
+    async def test_stop_during_slow_service(self):
+        started, release = asyncio.Event(), asyncio.Event()
+
+        async def slow_call(*args, **kwargs):
+            started.set()
+            await release.wait()
+
+        self.hass.services.async_call.side_effect = slow_call
+        await self.studio.change("lights", {"entities":["light.blue"]}, 0)
+        await asyncio.wait_for(started.wait(), 1)
+        await self.studio.change("screen", {"value":"question"}, 1)
+        await self.studio.change("lights", {"entities":[]}, 2)
+        release.set()
+        await self.lights.worker
+        self.restore.assert_awaited_once_with(self.hass, [self.states["light.blue"]])
+        self.hass.services.async_call.assert_awaited_once()
+
+
 class AdapterTest(unittest.IsolatedAsyncioTestCase):
+    async def test_answer_cues_are_live_and_do_not_require_lights(self):
+        hass = Mock()
+        studio = Studio(hass)
+        hass.data = {"slimste_mens": studio}
+        studio.packs, studio.errors = {}, []
+        studio.game = Game(demo_install.parse_pack(demo_install.DEMO.resolve()), ["A", "B"])
+        tv, host = Mock(subscriptions={}), Mock(subscriptions={})
+        host.user.is_admin = True
+        subscribe(hass, host, {"id": 1, "host": True})
+        subscribe(hass, tv, {"id": 2, "host": False})
+
+        async def change(action, value, expected=None):
+            result = await studio.change(action, {"value": value}, studio.revision)
+            self.assertIsNone(result)
+            self.assertEqual(tv.send_event.call_args.args[1].get("answer_cue"), expected)
+            self.assertNotIn("answer_cue", host.send_event.call_args.args[1])
+            self.assertNotIn("answer_cue", studio.view(False))
+
+        await change("screen", "round")
+        await change("reveal", 0, "wrong")  # pass the same question to B
+        await change("reveal", 0, "wrong")  # last attempt
+        await change("reveal", 0)  # undo
+        await change("award", 0, "correct")  # even on a zero-bonus question
+        tv.subscriptions[2]()
+        subscribe(hass, tv, {"id": 3, "host": False})
+        self.assertNotIn("answer_cue", tv.send_event.call_args.args[1])
+        await change("move", 18)
+        await change("screen", "question")
+        await change("reveal", 0)  # free reveal
+        await change("award", 1, "correct")
+        await change("reveal", 1)  # undo scored answer
+        await change("pass", None)
+        tv.subscriptions[3]()
+        self.assertEqual(await studio.change("award", {"value": 1}, studio.revision),
+                         {"answer_cue": "correct"})
+
     async def test_player_language_override(self):
         hass = Mock()
         hass.config.language = "en"
@@ -1104,6 +1286,29 @@ class AdapterTest(unittest.IsolatedAsyncioTestCase):
         await cast(hass, host, request)
         host.send_result.assert_called_once_with(1)
         self.assertIsNone(studio.cast_check)
+        # A cold receiver can reach the HA logo before it accepts the view.
+        hass.states.get.return_value = Mock(state="playing", attributes={"app_id":"A078F6B0"})
+        calls = []
+
+        async def cold_launch(*args, **kwargs):
+            calls.append(args)
+            if len(calls) == 2:
+                await launch(*args, **kwargs)
+
+        hass.services.async_call = cold_launch
+        with patch.object(slimste_mens, "CAST_VIEW_RETRY_SECONDS", 0.01):
+            await cast(hass, host, request)
+        self.assertEqual(calls, [calls[0], calls[0]])
+        self.assertEqual(host.send_result.call_count, 2)
+        for state, app_id in [("off", "A078F6B0"), ("playing", "another-app")]:
+            hass.states.get.return_value = Mock(state=state, attributes={"app_id":app_id})
+            hass.services.async_call = AsyncMock()
+            with patch.object(slimste_mens, "CAST_VIEW_RETRY_SECONDS", 0.01):
+                task = asyncio.create_task(cast(hass, host, request))
+                await asyncio.sleep(0.06)
+                studio.cast_check[1].set()
+                await task
+            hass.services.async_call.assert_awaited_once()
         hass.services.async_call = AsyncMock()
         with patch("asyncio.timeout", return_value=asyncio.timeout(0)):
             await cast(hass, host, request)

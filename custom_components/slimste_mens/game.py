@@ -268,6 +268,7 @@ class Game:
         return min(candidates, key=s.scores.__getitem__, default=None)
 
     def apply(self, action, args, now):
+        """Apply an action and report a verdict only for a newly judged answer."""
         s, q = self.state, self.question
         value = args.get("value")
         if action == "screen" and value in ("final_review", "winner"):
@@ -362,7 +363,10 @@ class Game:
                 s.video_token = None
                 s.video_paused = False
                 self.pause(now)
-        elif s.screen != "question":
+        elif s.screen != "question" and not (
+            self.rule == "369" and s.screen in ("round", "scores")
+            and action in ("award", "reveal")
+        ):
             raise ValueError("Toon eerst de vraag")
         elif action == "pass" and self.pack.start_seconds:
             if self.gallery:
@@ -393,7 +397,7 @@ class Game:
                 # Fout passes this question around the table before revealing it.
                 s.passed.append(s.active)
                 self._switch_player(player, now)
-                return
+                return "wrong"
             elif action == "award":
                 if -1 in self.gallery_turns:
                     raise ValueError("De galerij is afgelopen")
@@ -414,6 +418,11 @@ class Game:
                 self._advance_gallery(now)
             elif self.pack.start_seconds and (not self._open_answers() or self._finished(now)):
                 self.pause(now)
+            if not undo:
+                if action == "award":
+                    return "correct"
+                if self.rule == "369":
+                    return "wrong"
         elif action == "clock":
             if self.pack.start_seconds:
                 if self.waiting_for_video or self.rule == "369" or self._finished(now):

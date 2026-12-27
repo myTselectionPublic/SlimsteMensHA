@@ -11,6 +11,7 @@ from aiohttp import web
 from homeassistant.components import websocket_api
 from homeassistant.components.http import HomeAssistantView, StaticPathConfig
 from homeassistant.components.http.auth import async_sign_path
+from homeassistant.const import EVENT_HOMEASSISTANT_STOP
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.storage import Store
@@ -19,6 +20,7 @@ from .creator import CreateView
 from .demo_install import initial_packs
 from .game import Game
 from .language import TITLES, system_language
+from .lighting import GameLights, GREEN, PLAYERS, RED
 from .packs import VIDEO_TYPES, number
 from .video import convert_video
 
@@ -26,6 +28,7 @@ DOMAIN = "slimste_mens"
 CONFIG_SCHEMA = cv.empty_config_schema(DOMAIN)
 MEDIA = "/api/slimste_mens/media"
 TV_VIEW = {"dashboard_path": "slimste-mens-tv", "view_path": "spel"}
+CAST_VIEW_RETRY_SECONDS = 8
 
 
 class Studio:
@@ -36,7 +39,9 @@ class Studio:
         self.store = Store(hass, 1, DOMAIN)
         self.lock = asyncio.Lock()
         self.video_lock = asyncio.Lock()
+        self.lights = GameLights(hass)
         self.listeners = set()
+        self.player_screens = set()
         self.cast_check = None
         self.game = None
         self.revision = 0
@@ -62,7 +67,8 @@ class Studio:
         if host:
             data.update(sets={k: p.title for k, p in self.packs.items()},
                         set_languages={k: p.language or default_language for k, p in self.packs.items()},
-                        errors=self.errors, revision=self.revision)
+                        errors=self.errors, revision=self.revision, lights=list(self.lights.selected),
+                        player_colors=PLAYERS)
             if data.get("video_live") and self.video_progress:
                 data["playback"] = self.video_progress
         elif data.get("video_live") and self.video_progress:
@@ -101,12 +107,13 @@ class Studio:
                 self.video_progress = None
                 self._publish()
 
-    def _publish(self):
+    def _publish(self, answer=None):
+        self.lights.update(self.game, {"correct": GREEN, "wrong": RED}.get(answer))
         if self.game:
             self.store.async_delay_save(self.game.save, 1)
         self.revision += 1
         for listener in tuple(self.listeners):
-            listener()
+            listener(answer=answer)
 
     async def change(self, action, args, revision):
         async with self.lock:
@@ -117,7 +124,10 @@ class Studio:
             previous = self.game.media_question if self.game else None
             reviewing = self.game and self.game.state.screen == "review"
             previous_token = self.game.state.video_token if self.game else None
-            if action == "reload":
+            answer = None
+            if action == "lights":
+                self.lights.select(args.get("entities"))
+            elif action == "reload":
                 await self.scan()
                 if not self.game:
                     self.game = Game.restore(self.packs, await self.store.async_load())
@@ -144,7 +154,7 @@ class Studio:
                     playing=not self.game.state.video_paused,
                 )
             elif self.game:
-                self.game.apply(action, args, time())
+                answer = self.game.apply(action, args, time())
             else:
                 raise ValueError("Geen spelset geladen")
             if self.game:
@@ -153,7 +163,10 @@ class Studio:
                 if (self.game.media_question is not previous or action == "start"
                         or reviewing != (self.game.state.screen == "review")):
                     self.media_key = secrets.token_urlsafe()
-            self._publish()
+            self._publish(answer)
+            # Only the controlling quizmaster plays the cue when no TV is connected.
+            if answer and not self.player_screens:
+                return {"answer_cue": answer}
 
 
 class MediaView(HomeAssistantView):
@@ -207,14 +220,24 @@ def subscribe(hass, connection, msg):
         return
 
     @callback
-    def push(progress=None):
+    def push(progress=None, *, answer=None):
         if progress is None:
-            connection.send_event(msg["id"], studio.view(host))
+            data = studio.view(host)
+            if answer and not host:
+                data["answer_cue"] = answer
+            connection.send_event(msg["id"], data)
         elif host:
             connection.send_event(msg["id"], {"video_progress": progress, "revision": studio.revision})
 
+    @callback
+    def unsubscribe():
+        studio.listeners.discard(push)
+        studio.player_screens.discard(push)
+
     studio.listeners.add(push)
-    connection.subscriptions[msg["id"]] = lambda: studio.listeners.discard(push)
+    if not host:
+        studio.player_screens.add(push)
+    connection.subscriptions[msg["id"]] = unsubscribe
     connection.send_result(msg["id"])
     initial = studio.view(host)
     if not host and studio.cast_check:
@@ -269,14 +292,28 @@ async def cast(hass, connection, msg):
         return
     ready = asyncio.Event()
     studio.cast_check = (secrets.token_urlsafe(), ready)
+
+    async def show_view():
+        await hass.services.async_call(
+            "cast", "show_lovelace_view",
+            {"entity_id": player, **TV_VIEW},
+            blocking=True, context=connection.context(msg),
+        )
+
     try:
         async with asyncio.timeout(30):
-            await hass.services.async_call(
-                "cast", "show_lovelace_view",
-                {"entity_id": player, **TV_VIEW},
-                blocking=True, context=connection.context(msg),
-            )
-            await ready.wait()
+            await show_view()
+            try:
+                await asyncio.wait_for(ready.wait(), CAST_VIEW_RETRY_SECONDS)
+            except TimeoutError:
+                # The receiver may have launched before it could accept a view.
+                # Only resend to the still-running HA app, never wake a stopped TV.
+                state = hass.states.get(player)
+                if (not ready.is_set() and hass.data.get(DOMAIN) is studio and state
+                        and state.state in ("on", "idle", "playing", "paused", "buffering")
+                        and state.attributes.get("app_id") == "A078F6B0"):
+                    await show_view()
+                await ready.wait()
     except TimeoutError:
         connection.send_error(
             msg["id"], "cast_timeout",
@@ -297,11 +334,11 @@ async def cast(hass, connection, msg):
 @websocket_api.async_response
 async def control(hass, connection, msg):
     try:
-        await hass.data[DOMAIN].change(msg["action"], msg["args"], msg["revision"])
+        result = await hass.data[DOMAIN].change(msg["action"], msg["args"], msg["revision"])
     except (ValueError, KeyError) as err:
         connection.send_error(msg["id"], "invalid_action", str(err))
         return
-    connection.send_result(msg["id"])
+    connection.send_result(msg["id"], result)
 
 
 async def async_setup(hass: HomeAssistant, config: dict) -> bool:
@@ -341,6 +378,11 @@ async def async_setup_entry(hass: HomeAssistant, entry) -> bool:
         await studio.dashboards.unregister()
         raise
     hass.data[DOMAIN] = studio
+
+    async def restore_lights(event):
+        await studio.lights.stop()
+
+    entry.async_on_unload(hass.bus.async_listen_once(EVENT_HOMEASSISTANT_STOP, restore_lights))
     return True
 
 
@@ -348,9 +390,11 @@ async def async_unload_entry(hass: HomeAssistant, entry) -> bool:
     """Release our panels and flush pending changes before reload."""
     studio = hass.data[DOMAIN]
     async with studio.lock:
+        await studio.lights.stop()
         if studio.game:
             await studio.store.async_save(studio.game.save())
         await studio.dashboards.unregister()
         studio.listeners.clear()
+        studio.player_screens.clear()
         hass.data.pop(DOMAIN)
     return True

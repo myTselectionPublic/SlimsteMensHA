@@ -85,6 +85,14 @@ Bij **Wacht op video** wacht het spel tot het filmpje op een tv of Cast-ontvange
 
 Van Open deur tot en met Collectief geheugen begint de speler met de minste tijd boven nul aan elke ronde. Daarna kiest de quizmaster wie begint en bewaakt die de afspeel- en bedenktijd. Bij gelijke scores geldt de zitvolgorde. Je kunt zelf de finalisten kiezen zonder scores te wijzigen. Speel je alleen, dan kun je vóór de finale stoppen. Andere rondenamen gebruiken de ingestelde beloning. In de puntenmodus bedien je de klok handmatig.
 
+Een goed antwoord klinkt als een korte, stijgende toon. Bij **Fout** in 3-6-9 hoor je een lage zoemer. Het geluid speelt op het spelersscherm of, als dat niet verbonden is, bij de quizmaster. Klik één keer op het spelersscherm als de browser geluid blokkeert.
+
+### Kleurenlampen
+
+Open [**Lampen**](docs/lights.png) in Smartest Quizmaster. Vink één of meer kleurenlampen aan en kies **Pas toe**. De geselecteerde lampen gaan aan. De kleur naast elke naam geeft aan wie aan de beurt is. Tijdens een filmpje dimmen de lampen. Een goed antwoord kleurt de kamer kort groen. In de laatste vijf seconden wordt het licht oranje, bij het verstrijken van de tijd rood en voor de winnaar goud.
+
+De lampen blijven ook bij een nieuw spel geselecteerd. Kies **Lampen herstellen** om de oorspronkelijke instellingen terug te zetten, of vink één lamp uit en kies **Pas toe**. Bij het herladen van de integratie of een normale afsluiting van Home Assistant probeert de quiz de lampen te herstellen. Na een herstart is de selectie leeg.
+
 ### Het spel op tv tonen
 
 Stel [Google Cast](https://www.home-assistant.io/integrations/cast/) in en zorg dat de tv het HTTPS-adres van Home Assistant kan bereiken. Open **Smartest Quizmaster → Cast naar TV**, selecteer je scherm en gebruik ▶ om te starten of ■ om te stoppen. **Open TV** opent Smartest TV Quiz in een nieuw tabblad. Bij sommige apparaten sluit de uitknop alleen de Cast-app. De browser onthoudt je laatste keuze. Quizmaster wacht maximaal 30 seconden op bevestiging dat het spel geladen is.
@@ -101,7 +109,7 @@ data:
   view_path: spel
 ```
 
-Het tv-dashboard gebruikt een aangepaste kaart die het hele scherm vult. Controleer bij laadproblemen ook het adres van de kaartmodule en het HTTPS-certificaat. Meer uitleg vind je in de [Cast-FAQ](https://cast.home-assistant.io/faq.html). Je kunt het spelersscherm ook in een browser openen en het tabblad casten of een HDMI-kabel gebruiken. Dubbelklik op het spel voor volledig scherm. Beweeg de aanwijzer naar rechtsboven om de sluitknop te tonen.
+Het tv-dashboard gebruikt een aangepaste kaart die het hele scherm vult. Controleer bij laadproblemen ook het adres van de kaartmodule en het HTTPS-certificaat. Meer uitleg vind je in de [Cast-FAQ](https://cast.home-assistant.io/faq.html). Je kunt het spelersscherm ook in een browser openen en het tabblad casten of een HDMI-kabel gebruiken. Dubbelklik op het spel voor volledig scherm. Tik rechtsboven op het kleine pictogram om de navigatie van Home Assistant te tonen. Tik opnieuw voor volledig scherm. Bij Google Cast blijft het pictogram verborgen.
 
 Gebruik bij voorkeur korte MP4-fragmenten met H.264. De tv probeert eerst met geluid af te spelen en daarna zonder geluid als de browser dit blokkeert. Klik op de video op het spelersscherm om het geluid aan of uit te zetten. Vóór de vraag kan de quizmaster het filmpje zonder geluid bekijken. **Herhaal video op TV** start het filmpje opnieuw op beide schermen. Test beeld en geluid op de ontvanger vóór de quiz.
 
@@ -246,6 +254,14 @@ In Open deur and Collectief geheugen, **Waiting for video** means the game is wa
 
 From Open deur through Collectief geheugen, the player with the least positive time starts each round. The host selects subsequent starters and controls media playback and thinking limits. Ties default to seating order. You can select finalists without changing scores. A solo player can finish before Finale. Other round names use the configured reward. Points mode keeps its manual timer.
 
+A correct answer plays a short rising chime. **Wrong** in 3-6-9 plays a low buzz. The sound plays on the player screen or, when no player screen is connected, on the quizmaster’s device. Click the player screen once if the browser blocks audio.
+
+### Color lights
+
+Open [**Lights**](docs/lights-en.png) in Smartest Quizmaster, select one or more color lights and choose **Apply**. The selected lights turn on. The color beside each name shows whose turn it is. Lights dim for videos, turn briefly green for correct answers, glow amber for the last five seconds and turn red when time runs out. The winner gets gold.
+
+The selection stays active across games. Choose **Restore lights** to return all selected lights to their original settings, or uncheck one light and click **Apply** to restore just that light. The quiz also attempts to restore lights when the integration unloads or Home Assistant shuts down normally. After a restart, no lights are selected.
+
 ### Show the game on TV
 
 Set up [Google Cast](https://www.home-assistant.io/integrations/cast/) and an HTTPS address reachable by the TV. In **Smartest Quizmaster → Cast to TV**, select your screen. Use ▶ to start casting and ■ to stop. **Open TV** opens Smartest TV Quiz in another tab. The power controls use a compatible TV entity on the same device when available. With Cast alone, turning off may only close the receiver app. The browser remembers your last selection. Quizmaster waits up to 30 seconds for the TV to confirm that the game loaded.
@@ -262,7 +278,7 @@ data:
   view_path: spel
 ```
 
-The TV uses a standard dashboard view with a full-screen custom card. If the card fails to load on Cast, check the resource URL, HTTPS certificate and any custom CORS settings against the [Cast FAQ](https://cast.home-assistant.io/faq.html). As a fallback, open the player URL and cast that browser tab or use HDMI. Double-click the stage for browser full screen. Move the pointer to the top right to find the exit button.
+The TV uses a standard dashboard view with a full-screen custom card. If the card fails to load on Cast, check the resource URL, HTTPS certificate and any custom CORS settings against the [Cast FAQ](https://cast.home-assistant.io/faq.html). As a fallback, open the player URL and cast that browser tab or use HDMI. Double-click the stage for browser full screen. Tap the small icon in the top-right corner to reveal Home Assistant navigation. Tap again to restore full screen. Google Cast hides this icon.
 
 Use short MP4 clips encoded in H.264 for broad compatibility. The TV tries to play with sound, then retries muted if the browser blocks audio. Click the video on the player screen to toggle sound. The host can preview the clip silently before showing the question. **Replay video on TV** restarts the clip on both screens. Test codecs and sound on your receiver before game night.
 
@@ -346,6 +362,12 @@ For a live check, open both dashboards, reveal a single answer, change players, 
 [Écran titre](docs/title-fr.png) · [Galerie](docs/picture-fr.png) · [Mémoire collective](docs/tv-fr.png) · [Scores](docs/scores-fr.png) · [Finale](docs/final-fr.png)
 
 [Nouvelle partie · choisir le quiz, la langue et les joueurs](docs/new-game-fr.png)
+
+Une bonne réponse déclenche un bref son ascendant. **Faux** en 3-6-9 déclenche un son grave. Le son est joué sur l’écran des joueurs ou, si aucun écran n’est connecté, sur l’appareil de l’animateur. Cliquez une fois sur l’écran des joueurs si le navigateur bloque le son.
+
+Dans Smartest Quizmaster, ouvrez [**Éclairage**](docs/lights-fr.png), cochez une ou plusieurs lampes couleur et cliquez sur **Appliquer**. Les lampes s’allument et prennent la couleur du joueur actif. Elles diminuent d’intensité pendant les vidéos, passent brièvement au vert pour une bonne réponse, puis à l’orange pendant les cinq dernières secondes et au rouge quand le temps est écoulé. La victoire se fête en lumière dorée.
+
+La sélection reste active entre les parties. Choisissez **Rétablir l’éclairage** pour restaurer les réglages initiaux, ou décochez une lampe et cliquez sur **Appliquer**. Le quiz tente aussi de rétablir l’éclairage lors du déchargement de l’intégration ou d’un arrêt normal de Home Assistant. La sélection est vide après un redémarrage.
 
 Pendant la manche **3-6-9**, vous pouvez lire la question à voix haute et utiliser **Faux**, **Correct** ou **+10 s** sans afficher la question ni la réponse. Utilisez **Afficher la question** pour montrer une photo ou le texte de la question.
 

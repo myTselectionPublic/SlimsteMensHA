@@ -1,0 +1,663 @@
+{
+  "title": "Quiz night",
+  "start_seconds": 60,
+  "rounds": [
+    {
+      "name": "3-6-9",
+      "questions": [
+        {
+          "prompt": "Which river flows through Paris?",
+          "answers": [
+            "The Seine"
+          ]
+        },
+        {
+          "prompt": "What is the capital of Portugal?",
+          "answers": [
+            "Lisbon"
+          ]
+        },
+        {
+          "prompt": "Which animal is hidden in these shapes?",
+          "answers": [
+            "A fox"
+          ],
+          "points": 10,
+          "media": "media/01.png"
+        },
+        {
+          "prompt": "How many times does a yellow star appear?",
+          "answers": [
+            "Four times"
+          ],
+          "media": "media/02.mp4"
+        },
+        {
+          "prompt": "Which colour do you get by mixing blue and yellow paint?",
+          "answers": [
+            "Green"
+          ]
+        },
+        {
+          "prompt": "Which country lies in the Pyrenees between Spain and France?",
+          "answers": [
+            "Andorra"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "How many sides does a hexagon have?",
+          "answers": [
+            "Six"
+          ]
+        },
+        {
+          "prompt": "Which fruit is used to make guacamole?",
+          "answers": [
+            "Avocado"
+          ]
+        },
+        {
+          "prompt": "Which planet is known as the red planet?",
+          "answers": [
+            "Mars"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What is the official language of Brazil?",
+          "answers": [
+            "Portuguese"
+          ]
+        },
+        {
+          "prompt": "What do you call a young horse?",
+          "answers": [
+            "A foal"
+          ]
+        },
+        {
+          "prompt": "How many minutes are in three quarters of an hour?",
+          "answers": [
+            "45"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which instrument normally has 88 keys and uses hammers to strike strings?",
+          "answers": [
+            "Piano"
+          ]
+        },
+        {
+          "prompt": "In which Belgian city is the Atomium?",
+          "answers": [
+            "Brussels"
+          ]
+        },
+        {
+          "prompt": "What is the sum of all the dots on a standard die?",
+          "answers": [
+            "21"
+          ],
+          "points": 10
+        }
+      ]
+    },
+    {
+      "name": "Open door",
+      "questions": [
+        {
+          "prompt": "Which four planets are closest to the Sun?",
+          "answers": [
+            "Mercury",
+            "Venus",
+            "Earth",
+            "Mars"
+          ],
+          "points": 20,
+          "media": "media/en-deur1.mp4"
+        },
+        {
+          "prompt": "Which four countries share a land border with Belgium?",
+          "answers": [
+            "France",
+            "The Netherlands",
+            "Germany",
+            "Luxembourg"
+          ],
+          "points": 20,
+          "media": "media/en-deur2.mp4"
+        },
+        {
+          "prompt": "Which four tournaments make up the tennis Grand Slam?",
+          "answers": [
+            "Australian Open",
+            "French Open",
+            "Wimbledon",
+            "US Open"
+          ],
+          "points": 20,
+          "media": "media/en-deur3.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Puzzle",
+      "questions": [
+        {
+          "prompt": "Which three cities are we looking for?",
+          "answers": [
+            "Paris",
+            "London",
+            "Rome"
+          ],
+          "points": 30,
+          "clues": [
+            "Louvre",
+            "Big Ben",
+            "Colosseum",
+            "Tiber",
+            "Montmartre",
+            "Tower Bridge",
+            "Eiffel Tower",
+            "Thames",
+            "Trevi",
+            "Buckingham Palace",
+            "Champs-Élysées",
+            "Pantheon"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            3,
+            1,
+            2,
+            1,
+            2,
+            3,
+            2,
+            1,
+            3
+          ]
+        },
+        {
+          "prompt": "Which three sports do you recognise?",
+          "answers": [
+            "Tennis",
+            "Cycling",
+            "Swimming"
+          ],
+          "points": 30,
+          "clues": [
+            "serve",
+            "pedal",
+            "freestyle",
+            "turn",
+            "deuce",
+            "peloton",
+            "racket",
+            "breakaway",
+            "butterfly",
+            "time trial",
+            "break point",
+            "goggles"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            3,
+            1,
+            2,
+            1,
+            2,
+            3,
+            2,
+            1,
+            3
+          ]
+        },
+        {
+          "prompt": "Which three words each go with four of these clues?",
+          "answers": [
+            "Apple",
+            "Rain",
+            "Bicycle"
+          ],
+          "points": 30,
+          "clues": [
+            "pie",
+            "bow",
+            "bell",
+            "path",
+            "sauce",
+            "coat",
+            "tree",
+            "shower",
+            "lock",
+            "drop",
+            "juice",
+            "pump"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            3,
+            1,
+            2,
+            1,
+            2,
+            3,
+            2,
+            1,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Gallery",
+      "questions": [
+        {
+          "prompt": "Which country does this flag belong to? (1/10)",
+          "answers": [
+            "Belgium"
+          ],
+          "points": 15,
+          "media": "media/reeks1-1.png"
+        },
+        {
+          "prompt": "Which country does this flag belong to? (2/10)",
+          "answers": [
+            "Japan"
+          ],
+          "points": 15,
+          "media": "media/reeks1-2.png"
+        },
+        {
+          "prompt": "Which country does this flag belong to? (3/10)",
+          "answers": [
+            "Italy"
+          ],
+          "points": 15,
+          "media": "media/reeks1-3.png"
+        },
+        {
+          "prompt": "Which country does this flag belong to? (4/10)",
+          "answers": [
+            "Germany"
+          ],
+          "points": 15,
+          "media": "media/reeks1-4.png"
+        },
+        {
+          "prompt": "Which country does this flag belong to? (5/10)",
+          "answers": [
+            "Ireland"
+          ],
+          "points": 15,
+          "media": "media/reeks1-5.png"
+        },
+        {
+          "prompt": "Which country does this flag belong to? (6/10)",
+          "answers": [
+            "France"
+          ],
+          "points": 15,
+          "media": "media/reeks1-6.png"
+        },
+        {
+          "prompt": "Which country does this flag belong to? (7/10)",
+          "answers": [
+            "Austria"
+          ],
+          "points": 15,
+          "media": "media/reeks1-7.png"
+        },
+        {
+          "prompt": "Which country does this flag belong to? (8/10)",
+          "answers": [
+            "Sweden"
+          ],
+          "points": 15,
+          "media": "media/reeks1-8.png"
+        },
+        {
+          "prompt": "Which country does this flag belong to? (9/10)",
+          "answers": [
+            "The Netherlands"
+          ],
+          "points": 15,
+          "media": "media/reeks1-9.png"
+        },
+        {
+          "prompt": "Which country does this flag belong to? (10/10)",
+          "answers": [
+            "Romania"
+          ],
+          "points": 15,
+          "media": "media/reeks1-10.png"
+        },
+        {
+          "prompt": "Which word or phrase do these pictures suggest? (1/10)",
+          "answers": [
+            "Sunglasses"
+          ],
+          "points": 15,
+          "media": "media/reeks2-1.png"
+        },
+        {
+          "prompt": "Which word or phrase do these pictures suggest? (2/10)",
+          "answers": [
+            "Bookworm"
+          ],
+          "points": 15,
+          "media": "media/reeks2-2.png"
+        },
+        {
+          "prompt": "Which word or phrase do these pictures suggest? (3/10)",
+          "answers": [
+            "Sailing"
+          ],
+          "points": 15,
+          "media": "media/intl-reeks2-3.png"
+        },
+        {
+          "prompt": "Which word or phrase do these pictures suggest? (4/10)",
+          "answers": [
+            "Moonlight"
+          ],
+          "points": 15,
+          "media": "media/intl-reeks2-4.png"
+        },
+        {
+          "prompt": "Which word or phrase do these pictures suggest? (5/10)",
+          "answers": [
+            "Starfish"
+          ],
+          "points": 15,
+          "media": "media/reeks2-5.png"
+        },
+        {
+          "prompt": "Which word or phrase do these pictures suggest? (6/10)",
+          "answers": [
+            "Snowman"
+          ],
+          "points": 15,
+          "media": "media/reeks2-6.png"
+        },
+        {
+          "prompt": "Which word or phrase do these pictures suggest? (7/10)",
+          "answers": [
+            "Tooth fairy"
+          ],
+          "points": 15,
+          "media": "media/intl-reeks2-7.png"
+        },
+        {
+          "prompt": "Which word or phrase do these pictures suggest? (8/10)",
+          "answers": [
+            "Fish soup"
+          ],
+          "points": 15,
+          "media": "media/reeks2-8.png"
+        },
+        {
+          "prompt": "Which word or phrase do these pictures suggest? (9/10)",
+          "answers": [
+            "Cat’s eye"
+          ],
+          "points": 15,
+          "media": "media/reeks2-9.png"
+        },
+        {
+          "prompt": "Which word or phrase do these pictures suggest? (10/10)",
+          "answers": [
+            "Birthday party"
+          ],
+          "points": 15,
+          "media": "media/intl-reeks2-10.png"
+        },
+        {
+          "prompt": "Which chemical element is this? (1/10)",
+          "answers": [
+            "Oxygen"
+          ],
+          "points": 15,
+          "media": "media/reeks3-1.png"
+        },
+        {
+          "prompt": "Which chemical element is this? (2/10)",
+          "answers": [
+            "Gold"
+          ],
+          "points": 15,
+          "media": "media/reeks3-2.png"
+        },
+        {
+          "prompt": "Which chemical element is this? (3/10)",
+          "answers": [
+            "Silver"
+          ],
+          "points": 15,
+          "media": "media/reeks3-3.png"
+        },
+        {
+          "prompt": "Which chemical element is this? (4/10)",
+          "answers": [
+            "Iron"
+          ],
+          "points": 15,
+          "media": "media/reeks3-4.png"
+        },
+        {
+          "prompt": "Which chemical element is this? (5/10)",
+          "answers": [
+            "Carbon"
+          ],
+          "points": 15,
+          "media": "media/reeks3-5.png"
+        },
+        {
+          "prompt": "Which chemical element is this? (6/10)",
+          "answers": [
+            "Helium"
+          ],
+          "points": 15,
+          "media": "media/reeks3-6.png"
+        },
+        {
+          "prompt": "Which chemical element is this? (7/10)",
+          "answers": [
+            "Copper"
+          ],
+          "points": 15,
+          "media": "media/reeks3-7.png"
+        },
+        {
+          "prompt": "Which chemical element is this? (8/10)",
+          "answers": [
+            "Hydrogen"
+          ],
+          "points": 15,
+          "media": "media/reeks3-8.png"
+        },
+        {
+          "prompt": "Which chemical element is this? (9/10)",
+          "answers": [
+            "Sodium"
+          ],
+          "points": 15,
+          "media": "media/reeks3-9.png"
+        },
+        {
+          "prompt": "Which chemical element is this? (10/10)",
+          "answers": [
+            "Mercury"
+          ],
+          "points": 15,
+          "media": "media/reeks3-10.png"
+        }
+      ]
+    },
+    {
+      "name": "Collective memory",
+      "questions": [
+        {
+          "prompt": "Which five modes of transport did you see?",
+          "answers": [
+            "Train",
+            "Hot-air balloon",
+            "Bicycle",
+            "Sailboat",
+            "Helicopter"
+          ],
+          "points": 10,
+          "media": "media/en-geheugen1.mp4"
+        },
+        {
+          "prompt": "Which five fruits were in the basket?",
+          "answers": [
+            "Lemon",
+            "Cherries",
+            "Pineapple",
+            "Grapes",
+            "Watermelon"
+          ],
+          "points": 10,
+          "media": "media/en-geheugen2.mp4"
+        },
+        {
+          "prompt": "Which five instruments appeared on screen?",
+          "answers": [
+            "Trumpet",
+            "Violin",
+            "Piano",
+            "Saxophone",
+            "Guitar"
+          ],
+          "points": 10,
+          "media": "media/en-geheugen3.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Final",
+      "questions": [
+        {
+          "prompt": "Which five vowels appear in the word ‘education’?",
+          "answers": [
+            "A",
+            "E",
+            "I",
+            "O",
+            "U"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Name the five Flemish provinces.",
+          "answers": [
+            "Antwerp",
+            "Limburg",
+            "East Flanders",
+            "Flemish Brabant",
+            "West Flanders"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What are the five colours of the Olympic rings?",
+          "answers": [
+            "Blue",
+            "Yellow",
+            "Black",
+            "Green",
+            "Red"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Which five countries border Switzerland?",
+          "answers": [
+            "Germany",
+            "France",
+            "Italy",
+            "Liechtenstein",
+            "Austria"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What are the five traditional basketball positions?",
+          "answers": [
+            "Point guard",
+            "Shooting guard",
+            "Small forward",
+            "Power forward",
+            "Center"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Name the five oceans.",
+          "answers": [
+            "Pacific Ocean",
+            "Atlantic Ocean",
+            "Indian Ocean",
+            "Arctic Ocean",
+            "Southern Ocean"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What are the five traditional senses?",
+          "answers": [
+            "Sight",
+            "Hearing",
+            "Smell",
+            "Taste",
+            "Touch"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Name the five Nordic countries.",
+          "answers": [
+            "Denmark",
+            "Finland",
+            "Iceland",
+            "Norway",
+            "Sweden"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Which five letters precede F in the alphabet?",
+          "answers": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Which five countries are permanent members of the UN Security Council?",
+          "answers": [
+            "China",
+            "France",
+            "Russia",
+            "United Kingdom",
+            "United States"
+          ],
+          "points": 20
+        }
+      ]
+    }
+  ]
+}

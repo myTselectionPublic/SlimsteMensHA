@@ -4,10 +4,10 @@ from homeassistant.components import frontend
 from homeassistant.components.lovelace.const import LOVELACE_DATA
 from homeassistant.components.lovelace.dashboard import LovelaceYAML
 
-from .language import TITLES, system_language
+from .language import system_language
 
 RESOURCE = "/slimste_mens/cards.js"
-MODULE = RESOURCE + "?v=2.0.5&source=slimste_mens"
+MODULE = RESOURCE + "?v=2.1.2&source=slimste_mens"
 
 
 class Dashboards:
@@ -42,8 +42,8 @@ class Dashboards:
 
         language = system_language(self.hass)
         panels = {
-            "host": ("Animateur" if language == "fr" else "Quizmaster", "mdi:microphone"),
-            "tv": (f"{TITLES[language]} TV", "mdi:television-play"),
+            "host": ("Smartest Quizmaster", "mdi:microphone"),
+            "tv": ("Smartest TV Quiz", "mdi:television-play"),
         }
         for key, (title, icon) in panels.items():
             path = f"slimste-mens-{key}"

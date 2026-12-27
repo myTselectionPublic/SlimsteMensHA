@@ -34,6 +34,12 @@ const path = require("node:path");
     await page.addScriptTag({type:"module",url:"https://quiz.test/cards.js"});
     await page.evaluate(() => {
       window.sent = [];
+      window.cues = [];
+      const start = OscillatorNode.prototype.start;
+      OscillatorNode.prototype.start = function(...args) {
+        cues.push(this.type);
+        return start.apply(this,args);
+      };
       window.loadCard = type => {
         const card = document.createElement("slimste-mens-" + type);
         card.setConfig({});
@@ -55,6 +61,7 @@ const path = require("node:path");
           entities: Object.fromEntries(ids.map(id =>
             [id,{platform:id.endsWith("other") ? "webostv" : "cast", device_id:id.endsWith("alias") ? "media_player.test" : id}])),
           callWS: async () => ({views:[{path:"spel"}]}),
+          callService: async (...args) => sent.push(args),
           hassUrl: url => new URL(url, location.href).href
         };
         document.body.replaceChildren(card);
@@ -78,6 +85,35 @@ const path = require("node:path");
     await push(data);
     assert.equal(await page.evaluate(() => sub.host), true);
     await snap("host");
+    const lights = page.locator('[data-action="lights"]');
+    await lights.click();
+    assert.ok(await page.locator("dialog button[type=submit]").isDisabled());
+    await page.locator('[data-action="close"]').click();
+    await page.evaluate(() => {
+      const ha = document.body.firstElementChild.ha;
+      for (const [id,mode] of Object.entries({desk:"rgb",wall:"xy",lamp:"rgbw",strip:"rgbww",
+        shelf:"hs",left:"rgb",right:"rgb",white:"color_temp",lost:"rgb",hidden:"rgb"})) {
+        ha.states["light."+id] = {entity_id:"light."+id,state:id==="lost" ? "unavailable" : "off",
+          attributes:{friendly_name:id,supported_color_modes:[mode]}};
+      }
+      ha.entities["light.hidden"] = {hidden:true};
+    });
+    await lights.click();
+    assert.equal(await page.locator('input[name="light"]').count(),7);
+    await page.locator('[value="light.desk"]').check();
+    await page.locator('input[type="search"]').fill("wall");
+    assert.equal(await page.locator('input[name="light"]:visible').count(),1);
+    await page.locator('[value="light.wall"]').check();
+    await page.locator('dialog button[type=submit]').click();
+    assert.deepEqual(await page.evaluate(() => sent.pop()), {
+      type:"slimste_mens/control",action:"lights",args:{entities:["light.desk","light.wall"]},revision:4
+    });
+    await push({...data,lights:["light.desk","light.wall"]});
+    assert.match(await lights.innerText(),/2/);
+    await lights.click();
+    assert.equal(await page.locator('input[name="light"]:checked').count(),2);
+    await page.locator('[data-action="restore-lights"]').click();
+    assert.deepEqual(await page.evaluate(() => sent.pop().args),{entities:[]});
     const opening = {...data, index:0, total:64, category:"3-6-9", screen:"round",
       round_size:15, bonus_questions:[3,6,9,12,15]};
     await push({...opening, screen:"title"});
@@ -106,6 +142,30 @@ const path = require("node:path");
     await checkSequence(3);
     assert.deepEqual(await sequenceLayout(), hostLayout);
     await checkSequence(4, "scores");
+    const oral = {...opening, untimed:true, points:0, next_player:null, answers:[{text:"A",owner:null}]};
+    await push(oral);
+    await page.evaluate(() => {
+      const conn = document.body.firstElementChild.ha.connection;
+      const send = conn.sendMessagePromise;
+      conn.sendMessagePromise = async msg => {
+        conn.sendMessagePromise = send;
+        await send(msg);
+        return {answer_cue:"wrong"};
+      };
+    });
+    await page.getByRole("button",{name:"Fout"}).click();
+    assert.equal(await page.evaluate(() => sent.pop().action), "reveal");
+    await page.locator('[data-action="award"]').click();
+    assert.equal(await page.evaluate(() => sent.pop().action), "award");
+    assert.deepEqual(await page.evaluate(() => cues), ["sawtooth"]);
+    await push({...oral, index:2, round_position:3, screen:"scores", points:10, kind:"image", media:"/01.png"});
+    await page.getByRole("button",{name:/\+10 s/}).click();
+    assert.equal(await page.evaluate(() => sent.pop().action), "award");
+    await page.getByRole("button",{name:"Toon vraag"}).click();
+    assert.deepEqual(await page.evaluate(() => sent.pop().args), {value:"question"});
+    await push({...data, screen:"scores"});
+    assert.ok(await page.locator('[data-action="award"]').first().isDisabled());
+    assert.ok(await page.locator('[data-action="reveal"]').last().isDisabled());
     const finalists = {...data, category:"Finale", screen:"round", index:54, total:64,
       round:6, active:2, finalists:[2,0], final_mode:"bottom", choose_finalists:true};
     await push(finalists);
@@ -149,13 +209,21 @@ const path = require("node:path");
     for (const muted of [false,true]) {
       await push({revision:4,video_progress:{remaining:5,duration:6,muted}});
       const mute = page.locator('[data-action="video_mute"]');
-      assert.equal(await mute.innerText(), muted ? "Geluid aan" : "Dempen");
+      assert.equal(await mute.getAttribute("aria-label"), muted ? "Geluid aan" : "Dempen");
+      assert.equal(await mute.locator(".silent").isVisible(),muted);
+      assert.equal(await mute.locator(".sound").isVisible(),!muted);
       await mute.click();
       assert.deepEqual(await page.evaluate(() => sent.pop()), {
         type:"slimste_mens/control", action:"video_mute", args:{value:muted ? 0 : 1}, revision:4
       });
     }
-    for (const action of ["video_pause","video_resume","video_skip"]) {
+    assert.equal(await page.locator(".media-button svg").count(),4);
+    for (const control of await page.locator(".media-button").all()) {
+      assert.equal(await control.innerText(),"");
+      assert.ok(await control.getAttribute("title"));
+      assert.equal(await control.getAttribute("title"),await control.getAttribute("aria-label"));
+    }
+    for (const action of ["video_pause","video_resume","video_skip","replay"]) {
       await page.locator(`[data-action="${action}"]`).click();
       const request = await page.evaluate(() => sent.pop());
       assert.equal(request.action, action);
@@ -203,6 +271,24 @@ const path = require("node:path");
     await page.getByText("Terug naar winnaar").click();
     assert.deepEqual(await page.evaluate(() => sent.pop().args), {value:"winner"});
     await push(data);
+    const turnPanel = page.locator(".turn-controls");
+    const passButton = turnPanel.locator('[data-action="pass"]');
+    const panel = await turnPanel.boundingBox();
+    assert.ok(panel.y + panel.height <= (await page.locator(".roster").boundingBox()).y);
+    await page.setViewportSize({width:360,height:640});
+    await push({...data, running:true, answers:[...data.answers,...data.answers]});
+    const passBox = await passButton.boundingBox();
+    assert.ok(passBox.height >= 50 && passBox.width >= 150 && passBox.x + passBox.width <= 360);
+    assert.ok(passBox.y + passBox.height <= (await page.locator("#question").boundingBox()).y);
+    assert.equal(await turnPanel.locator('[data-action="clock"]').innerText(), "Pauze");
+    await page.evaluate(() => window.scrollTo(0,480));
+    assert.ok(await page.evaluate(() => window.scrollY > 300));
+    assert.ok((await turnPanel.boundingBox()).y >= 0);
+    await passButton.click();
+    assert.equal(await page.evaluate(() => sent.pop().action), "pass");
+    await page.evaluate(() => window.scrollTo(0,0));
+    await page.setViewportSize({width:1280,height:720});
+    await push(data);
     await page.locator('[data-action="pass"]').click();
     assert.equal(await page.evaluate(() => sent.pop().action), "pass");
     await page.locator('[data-action="award"]').first().click();
@@ -210,9 +296,68 @@ const path = require("node:path");
       type:"slimste_mens/control", action:"award", args:{value:1}, revision:4
     });
     await page.locator('[data-action="cast"]').click();
-    assert.equal(await page.locator("dialog a").count(), 1);
+    assert.equal(await page.locator("nav .open-tv").count(), 0);
+    assert.equal(await page.locator("dialog .open-tv").getAttribute("href"),"/slimste-mens-tv/spel");
     assert.match(await page.locator(".cast-help").getAttribute("href"), /^https:\/\/cast\.home-assistant\.io\/faq\.html/);
+    await page.evaluate(() => {
+      const ha = document.querySelector("slimste-mens-host").ha;
+      ha.entities["media_player.other"].device_id = "media_player.second";
+      ha.states["media_player.other"].attributes.supported_features = 128 | 256;
+      ha.states["media_player.other"].state = "off";
+    });
+    const checkCast = async (power,casting,disabled) => {
+      assert.equal(await page.locator("#power-state").innerText(),power);
+      assert.equal(await page.locator("#casting-state").innerText(),casting);
+      assert.deepEqual(await page.locator(".cast-row button").evaluateAll(nodes => nodes.map(n => n.disabled)),disabled);
+    };
+    const updateTV = (power,state,app_id,media) => page.evaluate(({power,state,app_id,media}) => {
+      const card = document.querySelector("slimste-mens-host");
+      const states = card.ha.states;
+      states["media_player.other"].state = power;
+      states["media_player.second"].state = state;
+      states["media_player.second"].attributes.app_id = app_id;
+      states["media_player.second"].attributes.media_content_id = media;
+      card.hass = {...card.ha, states:{...states}};
+    }, {power,state,app_id,media});
+    await checkCast("Aan","Niet actief",[true,false,false,true]);
     await page.selectOption("select[name=entity]", "media_player.second");
+    await checkCast("Uit","Niet actief",[false,true,false,true]);
+    for (const [power,state,app,media] of [
+      ["off","off"],["off","standby"],["on","playing","another-app"],
+      ["on","playing","CC1AD845","https://www.home-assistant.io/images/cast/splash.png"],
+      ["on","playing","A078F6B0"]
+    ]) {
+      await updateTV(power,state,app,media);
+      if (media) await checkCast("Aan","Niet actief",[true,false,false,true]);
+      assert.equal(await page.locator(".logo-hint").isVisible(),!!media);
+      const start = page.locator("dialog button[type=submit]");
+      assert.equal(await start.getAttribute("title"),app === "A078F6B0" ? "Quiz opnieuw casten" : "Cast starten");
+      assert.ok(await start.isEnabled(), "Can launch Cast from "+state);
+      await start.click();
+      assert.deepEqual(await page.evaluate(() => sent.pop()), {type:"slimste_mens/cast",entity_id:"media_player.second"});
+      await page.locator('[data-action="cast"]').click();
+    }
+    await updateTV("off","off");
+    for (const action of ["turn_on","turn_off","stop_cast"]) {
+      if (action === "turn_off") {
+        await updateTV("on","idle");
+        await checkCast("Aan","Niet actief",[true,false,false,true]);
+      }
+      if (action === "stop_cast") {
+        for (const state of ["playing","paused","buffering","idle"]) {
+          await updateTV("on",state,state === "idle" ? "A078F6B0" : undefined);
+          await checkCast("Aan","Actief",[true,false,false,false]);
+        }
+      }
+      await page.locator('dialog [data-action="'+action+'"]').click();
+      const stop = action === "stop_cast";
+      assert.deepEqual(await page.evaluate(() => sent.pop()), ["media_player",stop ? "turn_off" : action,
+        {entity_id:stop ? "media_player.second" : "media_player.other"}]);
+    }
+    await updateTV("on","unavailable");
+    await checkCast("Niet beschikbaar","Niet beschikbaar",[true,true,true,true]);
+    await updateTV("on","idle");
+    await checkCast("Aan","Niet actief",[true,false,false,true]);
     assert.deepEqual(await page.locator("select option").evaluateAll(opts => opts.map(o => o.value)),
       ["media_player.test","media_player.second"]);
     await page.locator('dialog button[type=submit]').click();
@@ -235,6 +380,8 @@ const path = require("node:path");
     await page.evaluate(() => {document.querySelector("slimste-mens-host").ha.entities = {};});
     await page.locator('[data-action="cast"]').click();
     assert.ok(await page.locator("dialog button[type=submit]").isDisabled());
+    assert.equal(await page.locator("dialog .cast-row button:disabled").count(),4);
+    assert.ok(await page.locator("dialog .open-tv").isVisible());
     await page.locator('[data-action="close"]').click();
     await push({...data, sets:{quizavond:"Quizavond", french:"Soirée quiz", english:"Quiz night"},
       set_languages:{quizavond:"nl", french:"fr", english:"en"}, pack:"french"});
@@ -321,7 +468,10 @@ const path = require("node:path");
     assert.deepEqual(await page.evaluate(() => sent.pop()), {type:"slimste_mens/cast_ready",token:"attempt"});
     await page.waitForFunction(() => document.querySelector("slimste-mens-tv").shadowRoot.querySelector(".splash").naturalWidth > 0);
     await snap("title");
+    await push({...opening,answer_cue:"correct"});
+    await push({...opening,answer_cue:"wrong"});
     await push(opening);
+    assert.deepEqual(await page.evaluate(() => cues), ["sawtooth","sine","sawtooth"]);
     assert.ok(!await page.locator(".splash").isVisible());
     assert.equal(await page.locator("article h1").textContent(), "3-6-9");
     assert.deepEqual(await page.locator(".sequence span").allTextContents(), Array.from({length:15}, (_,i) => String(i+1)));
@@ -618,15 +768,16 @@ const path = require("node:path");
       card.hass = {...card.ha, locale:{language:"en-US"}};
     });
     for (const [player_language, round, winner, exit] of [
-      ["nl","Ronde","Winnaar finale","Sluit scherm"],
-      ["fr","Manche","Vainqueur de la finale","Fermer l’écran"],
-      ["en","Round","Final winner","Close screen"],
-      ["nl","Ronde","Winnaar finale","Sluit scherm"],
+      ["nl","Ronde","Winnaar finale","Toon Home Assistant"],
+      ["fr","Manche","Vainqueur de la finale","Afficher Home Assistant"],
+      ["en","Round","Final winner","Show Home Assistant"],
+      ["nl","Ronde","Winnaar finale","Toon Home Assistant"],
     ]) {
       const state = {...duel, player_language, round:6, remaining:null, running:false};
       await push({...state, screen:"round"});
       assert.equal(await page.locator(".heading").textContent(), round + " 6");
       assert.equal(await page.locator(".exit").getAttribute("aria-label"), exit);
+      assert.ok(await page.locator(".exit").isHidden(), "No navigation icon on Cast");
       await push({...state, screen:"final", finished:true, scores:[80,110,0]});
       await page.evaluate(() => {
         const card = document.body.firstElementChild;
@@ -653,6 +804,40 @@ const path = require("node:path");
       await page.locator('[data-action="close"]').click();
     }
     assert.deepEqual(errors, []);
+    const mobile = await b.newPage({viewport:{width:390,height:844},hasTouch:true});
+    mobile.on("pageerror", e => errors.push(e.message));
+    await mobile.route("https://quiz.test/**", route => {
+      if (route.request().url().endsWith("cards.js"))
+        return route.fulfill({path:path.resolve("custom_components/slimste_mens/cards.js"),contentType:"text/javascript"});
+      return route.fulfill({contentType:"text/html",body:'<body style="margin:0"><button id="menu" style="height:56px">Menu</button></body>'});
+    });
+    await mobile.goto("https://quiz.test/slimste-mens-tv/spel");
+    await mobile.addScriptTag({type:"module",url:"https://quiz.test/cards.js"});
+    await mobile.evaluate(state => {
+      const card = document.createElement("slimste-mens-tv");
+      card.hass = {language:"en",connection:{subscribeMessage:async cb => {
+        window.receive = cb;
+        cb({...state,screen:"title"});
+        return () => {};
+      }}};
+      document.body.append(card);
+    },data);
+    const toggle = mobile.locator(".exit");
+    const stage = mobile.locator("main");
+    assert.equal((await stage.boundingBox()).y,0);
+    assert.equal((await toggle.boundingBox()).width,44);
+    assert.equal(await toggle.getAttribute("aria-label"),"Show Home Assistant");
+    await toggle.tap();
+    assert.equal((await stage.boundingBox()).y,56);
+    assert.equal(await mobile.evaluate(() => document.elementFromPoint(10,10).id),"menu");
+    assert.equal(await toggle.getAttribute("aria-label"),"Full screen");
+    await mobile.evaluate(state => receive(state),data);
+    assert.equal((await stage.boundingBox()).y,56);
+    await toggle.tap();
+    assert.equal((await stage.boundingBox()).y,0);
+    assert.equal(mobile.url(),"https://quiz.test/slimste-mens-tv/spel");
+    assert.deepEqual(errors,[]);
+    await mobile.close();
     console.log("Dashboard smoke tests passed.");
   } finally { await b.close(); }
 })().catch(err => {console.error(err); process.exitCode = 1;});
