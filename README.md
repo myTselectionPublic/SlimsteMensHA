@@ -38,12 +38,12 @@ Als de map met spelsets leeg is, kopieert de integratie de demo naar `/config/sl
 
 ### Een spel leiden
 
-1. Open **Quizmaster → Nieuw spel**, kies een spelset en scheid de namen van de spelers of teams met komma’s. **Start spel** vervangt de vorige sessie. Klik op een naam om die speler op de tv te markeren.
-2. **Titelscherm** toont de openingsafbeelding en pauzeert de klok. Met **Toon vraag** zet je de vraag, aanwijzingen of media op de tv. Bij een spel op tijd begint de klok van de actieve speler te lopen, behalve bij 3-6-9 en tijdens de videofragmenten die hieronder staan beschreven. In de puntenmodus start je de gedeelde klok zelf.
+1. Open **Quizmaster → Nieuw spel**, kies een spelset en scheid de namen van de spelers of teams met komma’s. **Start spel** vervangt de vorige sessie. De tv toont het titelscherm tot je de eerste speler kiest. Daarna verschijnt het rondeoverzicht.
+2. Bij **3-6-9** zie je alle vijftien vragen met de bonusvragen 3, 6, 9, 12 en 15 in goud. Een witte ring markeert de huidige vraag, ook op de tussenstand. Met **Toon vraag** zet je de vraag, aanwijzingen of media op de tv. Bij een spel op tijd begint de klok van de actieve speler te lopen, behalve bij 3-6-9 en tijdens de videofragmenten die hieronder staan beschreven. In de puntenmodus start je de gedeelde klok zelf.
 3. Klik op bijvoorbeeld **+10 s · Bram** om een antwoord te onthullen en de beloning toe te kennen. **Toon** onthult het antwoord zonder beloning. **Herstel** verbergt het opnieuw en draait de oorspronkelijke beloning terug, ook na een spelerswissel. Met **Score aanpassen** tel je tijd of punten op of trek je die af.
 4. Met **Pauze** en **Start klok** onderbreek en hervat je de klok. Kies je een andere speler terwijl de vraag openstaat, dan gaat de beurt meteen over. Als alle antwoorden zichtbaar zijn, stopt de klok.
 5. Met **Pas** gaat de beurt naar de speler met de minste resterende tijd die nog aan de beurt mag komen. Iedereen krijgt één kans per vraag, tenzij je zelf een speler kiest. Wie op nul staat, kan pas na een scorecorrectie weer tijd verdienen.
-6. **Toon tussenstand** toont de rondenaam en de scores en pauzeert de klok. Bij de start van het spel en elke nieuwe ronde verschijnt het rondeoverzicht. Kies **Toon vraag** om te beginnen. Alleen de eerste vijftien vragen hebben een vraagnummer.
+6. **Toon tussenstand** toont de rondenaam en de scores en pauzeert de klok. Bij elke nieuwe ronde verschijnt het rondeoverzicht. Kies **Toon vraag** om te beginnen. Alleen de eerste vijftien vragen hebben een vraagnummer.
 7. Kies bij de laatste vraag **Eindstand** om de winnaar of de gedeelde eerste plaats te tonen.
 
 Home Assistant bewaart de sessie. Na een herstart gaat het spel verder als de mapnaam en de inhoud van `game.json` gelijk zijn gebleven. Een lopende klok telt tijdens de herstart door.
@@ -54,7 +54,7 @@ Iedere speler begint met 60 seconden. Bestaande spelsets behouden hun eigen `sta
 
 | Ronde | Beurten en beloning |
 | --- | --- |
-| 3-6-9 | Selecteer eerst de nieuwkomer. De klok loopt niet. Met **Goed** blijft de speler aan de beurt. Alleen vraag 3, 6, 9, 12 en 15 leveren 10 seconden op. Kies **Fout** en dan **Volgende** om de beurt door te geven in zitvolgorde. Sla je een vraag over zonder oordeel, dan blijft dezelfde speler aan de beurt. |
+| 3-6-9 | Selecteer eerst de nieuwkomer. De klok loopt niet. Met **Fout** krijgt de volgende speler in zitvolgorde dezelfde vraag. Het antwoord verschijnt pas als iemand juist antwoordt of iedereen heeft geprobeerd. Wie juist antwoordt, blijft aan de beurt. Alleen vraag 3, 6, 9, 12 en 15 leveren 10 seconden op. |
 | Open deur | Elk juist antwoord levert 20 seconden op. Bij een videovraag start de klok van de eerste speler na het filmpje. |
 | Puzzel | Elk juist verband levert 30 seconden op. |
 | Galerij | Eén speler krijgt tien foto’s. Een juist antwoord levert 15 seconden op. Met **Pas** sla je de foto over zonder het antwoord te tonen. In beide gevallen verschijnt meteen de volgende foto en loopt de klok door. Na foto tien beantwoordt de volgende speler de overgebleven vragen uit het hoofd, in willekeurige volgorde. Beide schermen verbergen de foto’s. **Pas** geeft nu de beurt door. |
@@ -193,12 +193,12 @@ At startup the integration installs or updates `/config/slimste_mens/games/quiza
 
 ### Play
 
-- **Titelscherm** shows the opening image and pauses the clock. Use **Toon ronde** to return to the round overview.
-- Click **Nieuw spel**, choose a set, and enter comma-separated names. **Start spel** clears the previous session. Selecting a name highlights the player on TV.
+- The TV stays on the title screen until you select the first player. Throughout **3-6-9**, both screens show questions 1 through 15 with bonus questions 3, 6, 9, 12 and 15 in gold. A white ring marks the current question, including on the standings screen.
+- Click **Nieuw spel**, choose a set, and enter comma-separated names. **Start spel** clears the previous session.
 - **Toon vraag** puts the prompt, clues or media on TV and starts the active player's countdown in timed games, except during 3-6-9 and the video introductions described below. Selecting another player while the question is open transfers the countdown immediately. Use **Pauze** and **Start klok** to pause and resume. The clock stops when all answers are revealed. In points mode, start the shared timer manually.
 - Pick **+10 s · Bram** or the corresponding player button to reveal and score an answer. **Toon** reveals it for free. **Herstel** hides it and reverses the original award, even after a player switch. **Score aanpassen** adds or subtracts a custom amount.
 - **Pas** immediately starts the clock for the eligible player with the least time left. Each player gets one chance per question unless the host manually selects a new player. At zero seconds a player cannot earn more time until a host correction.
-- **Toon tussenstand** shows the round name and scores and pauses the clock. Starting a game or entering a new round shows the round overview. Choose **Toon vraag** to begin. Only the first 15 questions have a question number.
+- **Toon tussenstand** shows the round name and scores and pauses the clock. Entering a new round shows the round overview. Choose **Toon vraag** to begin. Only the first 15 questions have a question number.
 - On the last question, **Eindstand** shows the winner or tied players. Home Assistant stores the session in its own storage. A restart restores it when the set folder and the contents of `game.json` still match. A running timer continues through a restart.
 
 #### Round rules for Quizavond and Quiz 1–7
@@ -207,7 +207,7 @@ These sets start at 60 seconds per player. Existing installations keep their own
 
 | Round | Scoring and turns |
 |---|---|
-| 3-6-9 | Select the newcomer first. No countdown. **Goed** retains the turn. Only questions 3, 6, 9, 12 and 15 earn 10 seconds. Choose **Fout** then **Volgende** to rotate in seating order. Skipping an unmarked question keeps the player. |
+| 3-6-9 | Select the newcomer first. No countdown. **Fout** passes the same question to the next player in seating order. The answer appears once someone gets it right or everyone has tried. A correct answer retains the turn. Only questions 3, 6, 9, 12 and 15 earn 10 seconds. |
 | Open deur | 20 seconds per correct answer. For video questions the first player’s clock starts when playback ends. |
 | Puzzel | 30 seconds per correct connection. |
 | Galerij | Each set of ten pictures stays with one player. **Pas** skips a picture without revealing its answer. A correct answer earns 15 seconds. Both actions immediately show the next picture while the clock runs. After picture ten, the next eligible player answers any remaining items from memory in any order. **Pas** now hands over to the next player. Neither screen shows pictures during recall. |

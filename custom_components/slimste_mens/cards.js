@@ -43,6 +43,14 @@ const shared = `
   .clues span{display:grid;place-items:center;text-align:center;padding:.5em;
     background:#350a21;border:1px solid #ffc99188;border-radius:.55em;overflow-wrap:anywhere;font-weight:bold}
   .seconds:after{content:" s";font-size:.6em}
+  .sequence{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:.22em;align-items:center;
+    max-width:42em;margin:1em auto;font-weight:800;font-variant-numeric:tabular-nums}
+  .sequence span{display:grid;place-items:center;aspect-ratio:1;border-radius:50%}
+  .sequence .bonus{color:#421022;background:var(--gold);box-shadow:0 0 .45em #ffb04366}
+  .sequence .current{outline:.13em solid white;outline-offset:.08em;box-shadow:0 0 0 .22em #10274a}
+  .sequence .current:not(.bonus){background:#10274a;color:white}
+  #question .sequence{font-size:clamp(12px,1.3vw,20px)}
+  @media(max-width:700px){#question .sequence{grid-template-columns:repeat(5,1fr);max-width:14em}}
   button,select,input{font:inherit;color:inherit}
   button{cursor:pointer}
   .error{background:#591823;color:#fff;padding:1em;border-radius:12px}
@@ -203,7 +211,7 @@ class QuizCard extends HTMLElement {
     const d = this.data;
     const key = d.media?.split("?")[0] + ":" + d.replay;
     const current = slot.querySelector("video");
-    if (d.video_complete || (this.hostMode && d.kind === "video" && d.screen === "question" && !d.video_live)) {
+    if (d.screen === "title" || d.video_complete || (this.hostMode && d.kind === "video" && d.screen === "question" && !d.video_live)) {
       if (!this.hostMode && !d.video_skipped && slot.dataset.key === key && current && !current.ended && !current.error) return;
       current?.pause();
       slot.replaceChildren();
@@ -387,9 +395,11 @@ const stageCSS = `
   .seconds:after{display:none}
   .many .players{font-size:.75em}
   .track{justify-content:space-evenly;width:95%;font-weight:800;font-style:italic;gap:.12em}
-  .track span{display:grid;place-items:center;width:1.72em;height:1.72em;border-radius:50%}
-  .track .current{color:#ffb182;background:linear-gradient(125deg,#ee4434,#750b0b);box-shadow:0 .1em .37em #380008}
-  .track span:nth-child(3n){transform:translateY(-.45em)}
+  .track>span{display:grid;place-items:center;width:1.72em;height:1.72em;border-radius:50%}
+  .track>.current{color:#ffb182;background:linear-gradient(125deg,#ee4434,#750b0b);box-shadow:0 .1em .37em #380008}
+  .track>span:nth-child(3n){transform:translateY(-.45em)}
+  .track .sequence{width:100%;margin:.3em auto;gap:.32em;font-style:normal;text-shadow:none}
+  .media .track.opening{display:flex;width:min(95%,32em);margin:0 .6em}
   main.standings{grid-template-columns:1fr;grid-template-rows:64% 36%}
   .standings section{grid-row:auto;border:0;text-align:center}
   .standings .brand{text-align:left}
@@ -476,6 +486,16 @@ function inDuel(d) {
   return d.finalists?.length === 2 && !d.choose_finalists;
 }
 
+function roundSequence(d) {
+  if (!d.bonus_questions) return "";
+  const numbers = Array.from({length:Math.min(15, d.round_size)}, (_,i) => {
+    const current = i+1 === d.round_position;
+    const bonus = d.bonus_questions.includes(i+1);
+    return `<span class="${bonus ? "bonus" : ""}${current ? " current" : ""}"${current ? ' aria-current="step"' : ""}>${i+1}</span>`;
+  });
+  return `<div class="sequence" aria-label="Vragen met 10 bonusseconden in goud">${numbers.join("")}</div>`;
+}
+
 function progress(d) {
   if (!d.total || d.index >= 15 || d.screen !== "question") return "";
   const count = Math.min(d.total, 15);
@@ -545,7 +565,7 @@ class TV extends QuizCard {
     root.querySelector("main").classList.toggle("clip", playing);
     root.querySelector(".turn").textContent = d.names?.[d.active] || "";
     root.querySelector("article").innerHTML = playing || galleryPhoto ? "" : `<div class="heading${final && duel ? " winner" : ""}">${escapeHTML(banner)}</div>
-      <h1>${escapeHTML(title)}</h1>${matchup ? `<div class="duel">${contenders.map(i => escapeHTML(d.names[i])).join("<span>tegen</span>")}</div>` : ""}${live ? `${clues(d)}
+      <h1>${escapeHTML(title)}</h1>${live ? "" : roundSequence(d)}${matchup ? `<div class="duel">${contenders.map(i => escapeHTML(d.names[i])).join("<span>tegen</span>")}</div>` : ""}${live ? `${clues(d)}
       <div class="answers">${d.answers.map(a => a.owner != null && a.text
         ? `<div><b class="group-${a.owner < 0 ? "free" : d.clues?.length ? d.answers.indexOf(a) : "plain"}">${a.owner < 0 ? "–" : Math.ceil(a.change ?? d.points)}</b><span>${escapeHTML(a.text)}</span></div>`
         : `<div class="unknown"><b></b><span></span></div>`).join("")}</div>` : ""}`;
@@ -558,7 +578,8 @@ class TV extends QuizCard {
       ${matchup && contenders.includes(i) ? '<span class="qualifier">Finalist</span>' : ""}
       <strong>${escapeHTML(d.names[i])}</strong><b class="${d.timed ? "seconds" : ""}">${d.scores[i]}</b></div>`).join("");
     const track = root.querySelector(".track");
-    track.innerHTML = progress(d);
+    track.classList.toggle("opening", live && !!d.bonus_questions);
+    track.innerHTML = live && d.bonus_questions ? roundSequence(d) : progress(d);
     track.hidden = !track.childElementCount;
     track.style.fontSize = d.total > 10 && live ? ".73em" : "";
     this.fit();
@@ -755,7 +776,7 @@ class Host extends QuizCard {
     if (!root.querySelector("main")) {
       root.innerHTML = `<style>${shared}${deskCSS}</style><main>
         <header>${mark}<nav><a target="_blank" rel="noopener" href="/slimste-mens-tv/spel">Open TV ↗</a>
-        ${button("screen","Titelscherm","title")}${button("cast", "Cast naar TV")}${button("setup", "Nieuw spel", "", "primary")}</nav></header>
+        ${button("cast", "Cast naar TV")}${button("setup", "Nieuw spel", "", "primary")}</nav></header>
         <div role="alert" class="error" hidden></div>
         <div id="cast-status" role="status" hidden></div>
         <div id="issues" class="error" hidden></div>
@@ -779,6 +800,7 @@ class Host extends QuizCard {
     issues.innerHTML = escapeHTML(d.errors.join("\n")) + " " + button("reload", "Opnieuw inlezen");
     root.querySelector(".layout").hidden = !d.total;
     if (!d.total) return;
+    const opening = d.screen === "title";
     this.updateMedia(root.querySelector(".asset"));
     const controls = root.querySelector(".tv-controls");
     controls.hidden = !d.video_live;
@@ -806,6 +828,16 @@ class Host extends QuizCard {
       slider.onchange = () => this.send("video_volume", {value:slider.valueAsNumber});
     }
     this.showPlayback();
+    if (opening) {
+      root.querySelector("#question").innerHTML = `<div class="eyebrow">Titelscherm op TV</div>
+        <h1>${escapeHTML(d.title)}</h1>`;
+      root.querySelector("#answers").innerHTML = "";
+      root.querySelector("aside").innerHTML = `<section>${d.choose_finalists
+        ? button("screen","Kies finalisten","round","primary")
+        : `<h2>Kies de eerste speler</h2>${d.names.map((name,i) =>
+          `<div class="player">${button("active",name,i)}<b class="${d.timed ? "seconds" : ""}">${d.scores[i]}</b></div>`).join("")}`}</section>`;
+      return;
+    }
     if (d.screen === "review") {
       root.querySelector("#question").innerHTML = `<div class="eyebrow">Oplossingen · Galerij</div>
         <h1>${escapeHTML(d.prompt)}</h1>`;
@@ -834,10 +866,12 @@ class Host extends QuizCard {
       <div role="status"><div class="winner">Winnaar finale</div>
       <h1>${escapeHTML(d.names[winner])}</h1></div>` : `
       <div class="row"><span class="eyebrow">${escapeHTML(d.category)}${questionNumber(d)}</span>
-      <span class="badge ${live ? "on" : ""}">${live ? "● Op TV" : final ? "Eindstand op TV" : d.screen === "round" ? "Rondeoverzicht op TV" : d.screen === "title" ? "Titelscherm op TV" : "Voorbeeld"}</span></div>
-      ${d.memory || (d.gallery && d.kind === "image") ? "" : `<h1>${escapeHTML(d.prompt)}</h1>`}${clues(d)}`;
+      <span class="badge ${live ? "on" : ""}">${live ? "● Op TV" : final ? "Eindstand op TV" : d.screen === "round" ? "Rondeoverzicht op TV" : "Voorbeeld"}</span></div>
+      ${roundSequence(d)}${d.memory || (d.gallery && d.kind === "image") ? "" : `<h1>${escapeHTML(d.prompt)}</h1>`}${clues(d)}`;
     const opponent = d.finalists?.find(i => i !== d.active);
     const reward = d.finalists || (d.untimed && !d.points) ? "Goed" : "+" + d.points + (d.timed ? " s" : "");
+    const miss = d.next_attempt == null ? "Fout toont het antwoord na de laatste poging."
+      : "Bij Fout krijgt " + d.names[d.next_attempt] + " dezelfde vraag.";
     const note = d.untimed ? (d.points ? "Bonusvraag +10 s" : "Geen bonus")
       : d.finalists ? (d.finished ? "Finale afgelopen" : "−20 s voor " + d.names[opponent])
       : "Volgend antwoord " + reward;
@@ -856,11 +890,10 @@ class Host extends QuizCard {
             button("award", reward + " · " + d.names[d.active], i, "gold", !live)}</div>`;
       }).join("")}
       ${ended ? "" : `<div class="transport">${button("move","← Vorige",(d.gallery_start ?? d.index)-1,"",!(d.gallery_start ?? d.index))}
-      ${d.screen === "title" ? button("screen","Toon ronde","round","primary")
-        : button("screen",live ? "Toon tussenstand" : d.choose_finalists ? "Start finale" : "Toon vraag",live ? "scores" : "question","primary",d.choose_finalists && d.finished)}
+      ${button("screen",live ? "Toon tussenstand" : d.choose_finalists ? "Start finale" : "Toon vraag",live ? "scores" : "question","primary",d.choose_finalists && d.finished)}
       ${d.gallery && !d.memory ? "" : d.index+1 < d.total && !d.finished ? button("move","Volgende →",d.index+1)
         : button("screen","Eindstand","final","",final)}</div>
-      <small>${escapeHTML(d.category)} · Ronde ${d.round} · ${live ? (d.untimed ? "Bij fout wisselt de speler na Volgende." : "Toon onthult zonder beloning.") : "Alleen de quizmaster ziet deze vraag."}</small>`}`;
+      <small>${escapeHTML(d.category)} · Ronde ${d.round} · ${live ? (d.untimed ? escapeHTML(miss) : "Toon onthult zonder beloning.") : "Alleen de quizmaster ziet deze vraag."}</small>`}`;
     root.querySelector("aside").innerHTML = `<section>
       ${ended ? button("screen","Toon laatste vraag en antwoorden","final_review","primary") : ""}
       ${this.finalistControls(d)}

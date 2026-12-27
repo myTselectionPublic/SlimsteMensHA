@@ -7,6 +7,8 @@ import secrets
 
 from .packs import Pack, items, label, number
 
+BONUS_QUESTIONS = (3, 6, 9, 12, 15)
+
 
 @dataclass
 class Session:
@@ -148,7 +150,7 @@ class Game:
 
     def reward(self):
         if self.rule == "369":
-            return 10 if self.round_position in (3, 6, 9, 12, 15) else 0
+            return 10 if self.round_position in BONUS_QUESTIONS else 0
         if self.rule == "collectief geheugen":
             used = {change[1] for change in self.state.awards.get(str(self.state.index), {}).values()}
             return next((n for n in range(10, 51, 10) if n not in used), 0)
@@ -242,6 +244,12 @@ class Game:
         if running and s.scores[player]:
             s.deadline = now + s.scores[player]
 
+    def next_attempt(self):
+        s = self.state
+        if self.rule == "369" and len(s.passed) + 1 < len(s.names):
+            return (s.active + 1) % len(s.names)
+        return None
+
     def next_player(self):
         s = self.state
         if self.rule == "369":
@@ -295,6 +303,8 @@ class Game:
                     self.pause(now)
                     s.passed.clear()
                 self._switch_player(player, now)
+            if s.screen == "title":
+                s.screen = "round"
         elif action == "adjust":
             player = number(args.get("player"), 0, len(s.names) - 1)
             self.adjust(player, number(value, -999, 999), now)
@@ -371,6 +381,11 @@ class Game:
                 if owner >= 0:
                     target, delta = awards.pop(key, (owner, q.points))
                     self.adjust(target, -delta, now)
+            elif action == "reveal" and (player := self.next_attempt()) is not None:
+                # Fout passes this question around the table before revealing it.
+                s.passed.append(s.active)
+                self._switch_player(player, now)
+                return
             elif action == "award":
                 if -1 in self.gallery_turns:
                     raise ValueError("De galerij is afgelopen")
@@ -441,8 +456,15 @@ class Game:
             "total": len(self.pack.questions), "round": q.round_number,
             "category": q.category,
         }
+        if s.screen in ("round", "question", "scores") and self.rule == "369":
+            result["bonus_questions"] = list(BONUS_QUESTIONS)
+            result["round_size"] = sum(item.round_number == q.round_number for item in self.pack.questions)
+            if s.screen != "round":
+                result["round_position"] = self.round_position
         if host:
             result["pack"] = self.pack.key
+            if self.rule == "369":
+                result["next_attempt"] = self.next_attempt()
             result["next_player"] = self.next_player() if self.pack.start_seconds and not self._finished(now) else None
         if self.rule == "finale":
             result.update(finalists=s.finalists, finished=self._finished(now),

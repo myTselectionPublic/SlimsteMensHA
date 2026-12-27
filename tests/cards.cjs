@@ -77,6 +77,28 @@ const path = require("node:path");
     await push(data);
     assert.equal(await page.evaluate(() => sub.host), true);
     await snap("host");
+    const opening = {...data, index:0, total:64, category:"3-6-9", screen:"round",
+      round_size:15, bonus_questions:[3,6,9,12,15]};
+    await push({...opening, screen:"title"});
+    assert.equal(await page.locator('[data-value="title"]').count(), 0);
+    assert.equal(await page.locator("#answers button").count(), 0);
+    await page.locator('[data-action="active"][data-value="0"]').click();
+    assert.deepEqual(await page.evaluate(() => sent.pop().args), {value:0});
+    await push(opening);
+    assert.equal(await page.locator(".sequence span").count(), 15);
+    const checkSequence = async (position, screen="question") => {
+      await push({...opening, screen, index:position-1, round_position:position});
+      const state = await page.locator(".sequence span").evaluateAll(nodes => nodes.map(n => ({
+        gold:getComputedStyle(n).backgroundColor === "rgb(255, 207, 86)",
+        marked:getComputedStyle(n).outlineStyle === "solid", number:Number(n.textContent)
+      })));
+      assert.equal(state.length, 15);
+      assert.deepEqual(state.filter(s => s.gold).map(s => s.number), [3,6,9,12,15]);
+      assert.deepEqual(state.filter(s => s.marked).map(s => s.number), [position]);
+      assert.ok(await page.locator('.sequence [aria-current="step"]').isVisible());
+    };
+    await checkSequence(3);
+    await checkSequence(4, "scores");
     const finalists = {...data, category:"Finale", screen:"round", index:54, total:64,
       round:6, active:2, finalists:[2,0], final_mode:"bottom", choose_finalists:true};
     await push(finalists);
@@ -140,7 +162,10 @@ const path = require("node:path");
     await page.locator('.answer [data-action="pass"]').click();
     assert.equal(await page.evaluate(() => sent.pop().action), "pass");
     assert.ok(await page.locator('[data-action="active"]').first().isDisabled());
-    await push({...data, untimed:true, points:0, next_player:null});
+    await push({...data, untimed:true, points:0, next_player:null, next_attempt:2});
+    assert.ok((await page.locator("#answers").innerText()).includes("Noor dezelfde vraag"));
+    await page.getByText("Fout", {exact:true}).first().click();
+    assert.deepEqual(await page.evaluate(() => sent.pop().args), {value:1});
     assert.equal(await page.locator('[data-action="clock"]').count(), 0);
     assert.match(await page.locator('[data-action="award"]').first().innerText(), /Goed/);
     const hostDuel = {...finalists, screen:"question", choose_finalists:false, remaining:65, next_player:0};
@@ -215,6 +240,14 @@ const path = require("node:path");
     assert.deepEqual(await page.evaluate(() => sent.pop()), {type:"slimste_mens/cast_ready",token:"attempt"});
     await page.waitForFunction(() => document.querySelector("slimste-mens-tv").shadowRoot.querySelector(".splash").naturalWidth > 0);
     await snap("title");
+    await push(opening);
+    assert.ok(!await page.locator(".splash").isVisible());
+    assert.equal(await page.locator("article h1").textContent(), "3-6-9");
+    assert.deepEqual(await page.locator(".sequence span").allTextContents(), Array.from({length:15}, (_,i) => String(i+1)));
+    assert.deepEqual(await page.locator(".sequence .bonus").allTextContents(), ["3","6","9","12","15"]);
+    assert.ok(await page.locator(".sequence span").last().isVisible());
+    for (let i=1; i<=15; i++) await checkSequence(i);
+    await checkSequence(12, "scores");
     await push(data);
     await snap("tv");
     assert.equal(await page.locator(".brand strong").textContent(), "De slimste mens ter wereld");

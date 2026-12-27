@@ -300,14 +300,29 @@ class GameTest(unittest.TestCase):
             self.assertEqual(view["active"], 0)
             self.assertIsNone(view["kind"])
 
+    def test_first_selection_opens_round(self):
+        for starter in (0, 2):
+            self.standard_game()
+            self.assertEqual(self.game.snapshot(False, 100)["screen"], "title")
+            self.act("active", starter)
+            view = self.game.snapshot(False, 101)
+            self.assertEqual((view["screen"], view["active"]), ("round", starter))
+            self.assertNotIn("prompt", view)
+            self.assertEqual(view["round_size"], 15)
+            self.assertEqual(view["bonus_questions"], [3, 6, 9, 12, 15])
+            self.assertIsNone(self.game.state.deadline)
+
     def test_opening_bonus_and_turns(self):
         self.standard_game()
         for index in range(15):
             self.act("move", index)
+            self.assertEqual(self.game.snapshot(False, 100)["round_position"], index + 1)
             self.act("screen", "question")
             with self.assertRaises(ValueError):
                 self.act("clock")
             view = self.game.snapshot(True, 500)
+            self.assertEqual(view["round_position"], index + 1)
+            self.assertEqual(view["bonus_questions"], [3, 6, 9, 12, 15])
             self.assertFalse(view["running"])
             self.assertIsNone(view["next_player"])
             self.assertEqual(view["points"], 10 if index in (2, 5, 8, 11, 14) else 0)
@@ -317,6 +332,39 @@ class GameTest(unittest.TestCase):
         self.assertEqual(self.game.state.scores, [100, 60, 60])
         self.act("move", 15, 502)
         self.assertEqual(self.game.state.active, 1)
+
+    def test_opening_bonus_after_two_misses(self):
+        self.standard_game()
+        self.act("move", 2)
+        self.act("active", 2)
+        self.act("screen", "question")
+        for player in [0, 1]:
+            self.assertEqual(self.game.snapshot(True, 100)["next_attempt"], player)
+            self.act("reveal", 0)
+            tv = self.game.snapshot(False, 110)
+            self.assertEqual((tv["index"], tv["active"], tv["screen"]), (2, player, "question"))
+            self.assertIsNone(tv["answers"][0]["text"])
+            self.assertFalse(tv["running"])
+            self.assertEqual(tv["scores"], [60, 60, 60])
+        self.act("award", 0)
+        tv = self.game.snapshot(False, 110)
+        self.assertEqual(tv["scores"], [60, 70, 60])
+        self.assertEqual(tv["answers"][0]["text"], "A")
+        self.act("move", 3)
+        self.assertEqual(self.game.state.active, 1)
+        self.assertEqual(self.game.state.passed, [])
+
+    def test_opening_all_miss(self):
+        self.standard_game()
+        self.act("screen", "question")
+        for _ in range(3):
+            self.act("reveal", 0)
+        tv = self.game.snapshot(False, 110)
+        self.assertEqual(tv["answers"][0]["text"], "A")
+        self.assertEqual(tv["scores"], [60, 60, 60])
+        self.assertIsNone(self.game.snapshot(True, 110)["next_attempt"])
+        self.act("reveal", 0)
+        self.assertIsNone(self.game.snapshot(False, 110)["answers"][0]["text"])
 
     def test_opening_miss_and_normal_rounds(self):
         self.standard_game()
@@ -876,6 +924,7 @@ class AdapterTest(unittest.IsolatedAsyncioTestCase):
         hass.data = {"slimste_mens": studio}
         studio.packs, studio.errors = load_packs(ROOT / "slimste_mens/games")
         await studio.change("start", {"pack":"quizavond", "names":["A"]}, 0)
+        self.assertEqual(studio.game.state.screen, "title")
         client = Mock(subscriptions={})
         client.user.is_admin = False
         subscribe(hass, client, {"id":1, "host":True})

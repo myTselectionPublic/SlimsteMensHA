@@ -115,7 +115,6 @@ class Studio:
                 if not isinstance(key, str) or key not in self.packs:
                     raise ValueError("Kies een spelset")
                 self.game = Game(self.packs[key], args.get("names"))
-                self.game.state.screen = "round"
             elif action == "video_seek":
                 if not previous_token or not self.video_progress:
                     raise ValueError("Wacht tot de video op de tv geladen is")
