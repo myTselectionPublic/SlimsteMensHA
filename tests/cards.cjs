@@ -40,6 +40,7 @@ const path = require("node:path");
         const ids = ["media_player.test","media_player.alias","media_player.other",
           "media_player.speaker","media_player.offline","media_player.second","sensor.test"];
         card.hass = {
+          language:"nl-BE",
           connection: {
             subscribeMessage: async (cb, msg) => {
               window.receive = cb;
@@ -86,8 +87,12 @@ const path = require("node:path");
     assert.deepEqual(await page.evaluate(() => sent.pop().args), {value:0});
     await push(opening);
     assert.equal(await page.locator(".sequence span").count(), 15);
-    const checkSequence = async (position, screen="question") => {
-      await push({...opening, screen, index:position-1, round_position:position});
+    const sequenceLayout = () => page.locator(".sequence span").evaluateAll(nodes => nodes.map(n => {
+      const {x,y,width,height} = n.getBoundingClientRect();
+      return {x,y,width,height,font:getComputedStyle(n).fontSize};
+    }));
+    const checkSequence = async (position, screen="question", extra={}) => {
+      await push({...opening, screen, index:position-1, round_position:position, ...extra});
       const state = await page.locator(".sequence span").evaluateAll(nodes => nodes.map(n => ({
         gold:getComputedStyle(n).backgroundColor === "rgb(255, 207, 86)",
         marked:getComputedStyle(n).outlineStyle === "solid", number:Number(n.textContent)
@@ -97,7 +102,9 @@ const path = require("node:path");
       assert.deepEqual(state.filter(s => s.marked).map(s => s.number), [position]);
       assert.ok(await page.locator('.sequence [aria-current="step"]').isVisible());
     };
+    const hostLayout = await sequenceLayout();
     await checkSequence(3);
+    assert.deepEqual(await sequenceLayout(), hostLayout);
     await checkSequence(4, "scores");
     const finalists = {...data, category:"Finale", screen:"round", index:54, total:64,
       round:6, active:2, finalists:[2,0], final_mode:"bottom", choose_finalists:true};
@@ -229,10 +236,84 @@ const path = require("node:path");
     await page.locator('[data-action="cast"]').click();
     assert.ok(await page.locator("dialog button[type=submit]").isDisabled());
     await page.locator('[data-action="close"]').click();
+    await push({...data, sets:{quizavond:"Quizavond", french:"Soirée quiz", english:"Quiz night"},
+      set_languages:{quizavond:"nl", french:"fr", english:"en"}, pack:"french"});
     await page.locator('[data-action="setup"]').click();
+    const playerLanguage = page.locator("select[name=player_language]");
+    assert.equal(await playerLanguage.inputValue(), "fr");
+    await playerLanguage.selectOption("nl");
+    await page.selectOption("select[name=pack]", "english");
+    assert.equal(await playerLanguage.inputValue(), "en");
+    await page.selectOption("select[name=pack]", "quizavond");
+    assert.equal(await playerLanguage.inputValue(), "nl");
     await page.fill("input[name=names]","A, B");
+    await page.evaluate(() => {
+      document.querySelector("slimste-mens-host").ha.fetchWithAuth = async (path,{method,body}) => {
+        const retry = !!window.upload;
+        window.upload = [path,method,JSON.parse(body.get("game")),body.get("1").name,body.get("2").name];
+        return retry ? Response.json({key:"created",title:"Weekend"}) : new Response("",{status:413});
+      };
+    });
+    await page.click('[data-action="create"]');
+    await page.fill('[name="packTitle"]',"Weekend");
+    const roundType = page.locator('[name="roundType"]').first();
+    assert.equal(await roundType.inputValue(),"custom");
+    for (const [type,count,answers] of [
+      ["3-6-9",15,1],["open",3,4],["memory",3,5],["final",10,5],["gallery",30,1],["puzzle",3,3]
+    ]) {
+      await roundType.selectOption(type);
+      assert.equal(await page.locator("dialog .entry").count(),count);
+      assert.equal(await page.locator("dialog [name=answer]").count(),count*answers);
+      if (type === "gallery") {
+        assert.equal(await page.locator("dialog input[type=file]:required").count(),30);
+        assert.deepEqual(await page.locator("[name=questionCount] option").evaluateAll(opts => opts.map(o => Number(o.value))),
+          [10,20,30,40,50,60,70,80,90,100]);
+      }
+    }
+    await page.selectOption("[name=questionCount]","1");
+    assert.equal(await page.locator("dialog [name=clue]").count(),12);
+    await page.locator("dialog [name=answer], dialog [name=clue]").evaluateAll(inputs =>
+      inputs.forEach((input,i) => {input.value = String(i);}));
+    await roundType.selectOption("custom");
+    await page.click('[data-action="add-question"]');
+    await page.locator('[data-action="remove-question"]').last().click();
+    await page.click('[data-action="add-round"]');
+    for (const [i,file] of ["01.png","02.mp4"].entries()) {
+      const round = page.locator("dialog fieldset").nth(i);
+      await round.locator('[name="category"]').fill("Ronde " + (i+1));
+      await round.locator('[name="prompt"]').fill("Wat zie je?");
+      await round.locator("textarea").fill("Vos\nBos");
+      await round.locator('[type="file"]').setInputFiles("slimste_mens/games/quizavond/media/"+file);
+    }
+    await roundType.selectOption("puzzle");
+    assert.equal(await page.inputValue("[name=questionCount]"),"1");
+    assert.equal(await page.locator("[name=answer]").first().inputValue(),"0");
+    await roundType.selectOption("custom");
+    await page.click('[data-action="add-round"]');
+    await page.locator("[name=roundType]").last().selectOption("puzzle");
+    await page.selectOption("[name=questionCount]","1");
+    await page.locator("dialog [name=answer], dialog [name=clue]").evaluateAll(inputs =>
+      inputs.forEach((input,i) => {input.value = String(i);}));
     await page.locator('dialog button[type=submit]').click();
-    assert.deepEqual(await page.evaluate(() => sent.pop().args), {pack:"quizavond", names:["A","B"]});
+    assert.match(await page.locator("dialog [role=alert]").innerText(),/512/);
+    await page.locator('dialog button[type=submit]').click();
+    await page.waitForSelector('select[name=pack]');
+    const [url,method,game,picture,clipName] = await page.evaluate(() => window.upload);
+    assert.equal(game.language, "nl");
+    assert.deepEqual([url,method,game.title,game.rounds.length,picture,clipName],
+      ["/api/slimste_mens/games","POST","Weekend",3,"01.png","02.mp4"]);
+    assert.equal(game.rounds[2].name,"Puzzel");
+    const puzzleEntry = game.rounds[2].questions[0];
+    assert.deepEqual(puzzleEntry.answers,["0","5","10"]);
+    assert.equal(new Set(puzzleEntry.clues).size,12);
+    assert.deepEqual(puzzleEntry.groups,puzzleEntry.clues.map(c => 1+Math.floor(Number(c)/5)));
+    assert.deepEqual(game.rounds[1].questions[0].answers,["Vos","Bos"]);
+    assert.equal(await page.inputValue("select[name=pack]"),"created");
+    assert.equal(await playerLanguage.inputValue(), "nl");
+    await playerLanguage.selectOption("fr");
+    assert.equal(await page.inputValue("input[name=names]"),"A, B");
+    await page.locator('dialog button[type=submit]').click();
+    assert.deepEqual(await page.evaluate(() => sent.pop().args), {pack:"created", player_language:"fr", names:["A","B"]});
     await page.evaluate(() => loadCard("tv"));
     assert.equal(await page.evaluate(() => sub.host), false);
     await push({...data, screen:"title", cast_check:"attempt"});
@@ -246,8 +327,21 @@ const path = require("node:path");
     assert.deepEqual(await page.locator(".sequence span").allTextContents(), Array.from({length:15}, (_,i) => String(i+1)));
     assert.deepEqual(await page.locator(".sequence .bonus").allTextContents(), ["3","6","9","12","15"]);
     assert.ok(await page.locator(".sequence span").last().isVisible());
-    for (let i=1; i<=15; i++) await checkSequence(i);
+    const startLayout = await sequenceLayout();
+    const roundTitle = await page.locator("article h1").boundingBox();
+    for (let i=1; i<=15; i++) {
+      await checkSequence(i);
+      assert.deepEqual(await sequenceLayout(), startLayout);
+    }
     await checkSequence(12, "scores");
+    assert.deepEqual(await sequenceLayout(), startLayout);
+    assert.deepEqual(await page.locator("article h1").boundingBox(), roundTitle);
+    await checkSequence(13, "question", {prompt:"A longer question ".repeat(12)});
+    assert.deepEqual(await sequenceLayout(), startLayout);
+    await checkSequence(14, "question", {kind:"image", media:"/01.png"});
+    const pictureLayout = await sequenceLayout();
+    assert.deepEqual(pictureLayout.map(({y,...rest}) => rest), startLayout.map(({y,...rest}) => rest));
+    assert.ok(await page.locator(".asset img").isVisible());
     await push(data);
     await snap("tv");
     assert.equal(await page.locator(".brand strong").textContent(), "De slimste mens ter wereld");
@@ -485,6 +579,79 @@ const path = require("node:path");
       receive({...state, replay:1, video_complete:true, video_skipped:true});
     }, video);
     assert.equal(await page.locator("video").count(), 0);
+    assert.deepEqual(errors, []);
+    for (const [language, title, setup, question, invalid] of [
+      ["en-GB", "The smartest in the world", "New game", "Question", "Missing file"],
+      ["fr-BE", "Le plus malin du monde", "Nouvelle partie", "Question", "Fichier introuvable"],
+      ["nl", "De slimste mens ter wereld", "Nieuw spel", "Vraag", "Bestand ontbreekt"],
+      ["de", "The smartest in the world", "New game", "Question", "Missing file"],
+    ]) {
+      for (const type of ["host", "tv"]) {
+        await page.evaluate(({type, language, data}) => {
+          loadCard(type);
+          receive(data);
+          const card = document.body.firstElementChild;
+          card.hass = {...card.ha, locale:{language}};
+        }, {type, language, data:{...data, errors:["pack · Vraag 3 · Bestand ontbreekt a.png"]}});
+        assert.equal(await page.locator(".brand strong").textContent(), title);
+        if (type === "host") {
+          assert.equal(await page.locator('[data-action="setup"]').textContent(), setup);
+          assert.ok((await page.locator("#issues").textContent()).includes(`pack · ${question} 3 · ${invalid} a.png`));
+          assert.ok((await page.locator("#question").textContent()).includes(data.prompt));
+          await page.locator('[data-action="setup"]').click();
+          assert.equal(await page.locator("dialog h2").textContent(), setup);
+        } else {
+          assert.ok((await page.locator(".status").textContent()).includes(question));
+          await push({...data, screen:"title"});
+          if (language !== "nl") {
+            assert.ok(await page.locator(".splash").isHidden());
+            assert.equal((await page.locator(".translated-title").innerText()).replace(/\s+/g," ").toLowerCase(), title.toLowerCase());
+          }
+        }
+      }
+    }
+    assert.deepEqual(errors, []);
+    // The receiver stays English while the quizmaster changes game languages.
+    await page.evaluate(() => {
+      loadCard("tv");
+      const card = document.body.firstElementChild;
+      card.hass = {...card.ha, locale:{language:"en-US"}};
+    });
+    for (const [player_language, round, winner, exit] of [
+      ["nl","Ronde","Winnaar finale","Sluit scherm"],
+      ["fr","Manche","Vainqueur de la finale","Fermer l’écran"],
+      ["en","Round","Final winner","Close screen"],
+      ["nl","Ronde","Winnaar finale","Sluit scherm"],
+    ]) {
+      const state = {...duel, player_language, round:6, remaining:null, running:false};
+      await push({...state, screen:"round"});
+      assert.equal(await page.locator(".heading").textContent(), round + " 6");
+      assert.equal(await page.locator(".exit").getAttribute("aria-label"), exit);
+      await push({...state, screen:"final", finished:true, scores:[80,110,0]});
+      await page.evaluate(() => {
+        const card = document.body.firstElementChild;
+        card.hass = {...card.ha, locale:{language:"en-US"}};
+      });
+      assert.equal(await page.locator(".heading").textContent(), winner);
+      assert.equal(await page.locator(".status").textContent(), round + " 6");
+    }
+    assert.deepEqual(errors, []);
+    await page.evaluate(() => loadCard("host"));
+    for (const [player_language, setup, label] of [
+      ["fr", "Nouvelle partie", "Langue de l’animateur et des joueurs"],
+      ["en", "New game", "Language for quizmaster and players"],
+      ["nl", "Nieuw spel", "Taal voor quizmaster en spelers"],
+    ]) {
+      await push({...data, player_language, set_languages:{quizavond:"nl"}});
+      await page.evaluate(() => {
+        const card = document.body.firstElementChild;
+        card.hass = {...card.ha, locale:{language:"en-US"}};
+      });
+      assert.equal(await page.locator('[data-action="setup"]').textContent(), setup);
+      await page.locator('[data-action="setup"]').click();
+      assert.equal(await page.getByLabel(label).inputValue(), "nl");
+      await page.locator('[data-action="close"]').click();
+    }
     assert.deepEqual(errors, []);
     console.log("Dashboard smoke tests passed.");
   } finally { await b.close(); }

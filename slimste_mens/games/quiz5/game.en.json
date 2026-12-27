@@ -1,0 +1,671 @@
+{
+  "title": "Quiz 5 - Starsky (3 players) · English",
+  "start_seconds": 60,
+  "rounds": [
+    {
+      "name": "3-6-9",
+      "questions": [
+        {
+          "prompt": "What is Xavier Waterslaeghers’ wife called in FC De Kampioenen?",
+          "answers": [
+            "Carmen"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "In which city can you take a boat trip on the canals known as the reien?",
+          "answers": [
+            "Bruges"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "A farmer has seventeen sheep. All but nine run away. How many are left?",
+          "answers": [
+            "9"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What nut is at the centre of a Ferrero Rocher?",
+          "answers": [
+            "Hazelnut"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which neighbour of the Simpsons keeps saying “diddly”?",
+          "answers": [
+            "Ned Flanders"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which letter replaces Q when you switch from QWERTY to AZERTY?",
+          "answers": [
+            "A"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "How long is one half of a standard football match, excluding stoppage time?",
+          "answers": [
+            "45 minutes"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which Belgian singer was born Arnold Hintjens?",
+          "answers": [
+            "Arno"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What is the opening in the centre of the iris called?",
+          "answers": [
+            "Pupil"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which country has a maple leaf on its flag?",
+          "answers": [
+            "Canada"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What colour jersey does the leader of the Tour de France points classification wear?",
+          "answers": [
+            "Green"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What is the surname of the four brothers who keep escaping from prison in Lucky Luke?",
+          "answers": [
+            "Dalton"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which city is known as the Eternal City?",
+          "answers": [
+            "Rome"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What do you call a word that means the same as another?",
+          "answers": [
+            "Synonym"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which square in Brussels is home to both the Town Hall and the King’s House?",
+          "answers": [
+            "Grand Place"
+          ],
+          "points": 10
+        }
+      ]
+    },
+    {
+      "name": "Open door",
+      "questions": [
+        {
+          "prompt": "Which countries were the most populous after China at the time of this quiz?",
+          "answers": [
+            "Brazil",
+            "India",
+            "United States",
+            "Indonesia"
+          ],
+          "points": 10,
+          "media": "media/od1.mp4"
+        },
+        {
+          "prompt": "Name four Humo columnists.",
+          "answers": [
+            "Arnon Grunberg",
+            "Herman Brusselmans",
+            "Jan Mulder",
+            "Hugo Matthysen"
+          ],
+          "points": 10,
+          "media": "media/od2.mp4"
+        },
+        {
+          "prompt": "Who were the highest-paid models in 2009?",
+          "answers": [
+            "Gisele Bündchen",
+            "Heidi Klum",
+            "Kate Moss",
+            "Adriana Lima"
+          ],
+          "points": 10,
+          "media": "media/od3.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Puzzle",
+      "questions": [
+        {
+          "prompt": "Find three groups of four words and name the link in each group.",
+          "answers": [
+            "Scandinavia",
+            "Monopoly",
+            "Cupid"
+          ],
+          "points": 30,
+          "clues": [
+            "Board game",
+            "Sweden",
+            "Exclusive right",
+            "Love",
+            "Prison",
+            "Little wings",
+            "Bow and arrow",
+            "Northern Europe",
+            "Norway",
+            "Denmark",
+            "Italian city",
+            "Son of Venus"
+          ],
+          "groups": [
+            2,
+            1,
+            2,
+            3,
+            2,
+            3,
+            3,
+            1,
+            1,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Find three groups of four words and name the link in each group.",
+          "answers": [
+            "Chips",
+            "Olympic Games",
+            "Comme Chez Soi"
+          ],
+          "points": 30,
+          "clues": [
+            "Computer",
+            "Restaurant",
+            "Pierre Wynants",
+            "Just like home",
+            "2000: Sydney",
+            "Potato",
+            "Salt",
+            "2012: London",
+            "2 stars",
+            "Paprika",
+            "2004: Athens",
+            "2008: Beijing"
+          ],
+          "groups": [
+            1,
+            3,
+            3,
+            3,
+            2,
+            1,
+            1,
+            2,
+            3,
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "prompt": "Find three groups of four words and name the link in each group.",
+          "answers": [
+            "Middle Ages",
+            "Carl Huybrechts",
+            "National anthems"
+          ],
+          "points": 30,
+          "clues": [
+            "Blond curls",
+            "Before the modern era",
+            "476",
+            "La Brabançonne",
+            "Presenter",
+            "Sport",
+            "La Marseillaise",
+            "God Save the Queen",
+            "After antiquity",
+            "Wilhelmus",
+            "Night of the Proms",
+            "1450"
+          ],
+          "groups": [
+            2,
+            1,
+            1,
+            3,
+            2,
+            2,
+            3,
+            3,
+            1,
+            3,
+            2,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Gallery",
+      "questions": [
+        {
+          "prompt": "Radio presenters (1/10)",
+          "answers": [
+            "Tomas De Soete"
+          ],
+          "points": 15,
+          "media": "media/10.jpg"
+        },
+        {
+          "prompt": "Radio presenters (2/10)",
+          "answers": [
+            "Dave Peters"
+          ],
+          "points": 15,
+          "media": "media/11.jpg"
+        },
+        {
+          "prompt": "Radio presenters (3/10)",
+          "answers": [
+            "Annemie Peeters"
+          ],
+          "points": 15,
+          "media": "media/12.jpg"
+        },
+        {
+          "prompt": "Radio presenters (4/10)",
+          "answers": [
+            "Sven Ornelis"
+          ],
+          "points": 15,
+          "media": "media/13.jpg"
+        },
+        {
+          "prompt": "Radio presenters (5/10)",
+          "answers": [
+            "Peter van de Veire"
+          ],
+          "points": 15,
+          "media": "media/14.jpg"
+        },
+        {
+          "prompt": "Radio presenters (6/10)",
+          "answers": [
+            "Friedl Lesage"
+          ],
+          "points": 15,
+          "media": "media/15.jpg"
+        },
+        {
+          "prompt": "Radio presenters (7/10)",
+          "answers": [
+            "Kurt Rogiers"
+          ],
+          "points": 15,
+          "media": "media/16.jpg"
+        },
+        {
+          "prompt": "Radio presenters (8/10)",
+          "answers": [
+            "Sofie Lemaire"
+          ],
+          "points": 15,
+          "media": "media/17.jpg"
+        },
+        {
+          "prompt": "Radio presenters (9/10)",
+          "answers": [
+            "Leen Demare"
+          ],
+          "points": 15,
+          "media": "media/18.jpg"
+        },
+        {
+          "prompt": "Radio presenters (10/10)",
+          "answers": [
+            "Bert Geenen"
+          ],
+          "points": 15,
+          "media": "media/19.jpg"
+        },
+        {
+          "prompt": "Flags (1/10)",
+          "answers": [
+            "Australia"
+          ],
+          "points": 15,
+          "media": "media/20.jpg"
+        },
+        {
+          "prompt": "Flags (2/10)",
+          "answers": [
+            "Belarus"
+          ],
+          "points": 15,
+          "media": "media/21.jpg"
+        },
+        {
+          "prompt": "Flags (3/10)",
+          "answers": [
+            "Ivory Coast"
+          ],
+          "points": 15,
+          "media": "media/22.jpg"
+        },
+        {
+          "prompt": "Flags (4/10)",
+          "answers": [
+            "Canada"
+          ],
+          "points": 15,
+          "media": "media/23.jpg"
+        },
+        {
+          "prompt": "Flags (5/10)",
+          "answers": [
+            "Ireland"
+          ],
+          "points": 15,
+          "media": "media/24.jpg"
+        },
+        {
+          "prompt": "Flags (6/10)",
+          "answers": [
+            "Russia"
+          ],
+          "points": 15,
+          "media": "media/25.jpg"
+        },
+        {
+          "prompt": "Flags (7/10)",
+          "answers": [
+            "Morocco"
+          ],
+          "points": 15,
+          "media": "media/26.jpg"
+        },
+        {
+          "prompt": "Flags (8/10)",
+          "answers": [
+            "New Zealand"
+          ],
+          "points": 15,
+          "media": "media/27.jpg"
+        },
+        {
+          "prompt": "Flags (9/10)",
+          "answers": [
+            "Israel"
+          ],
+          "points": 15,
+          "media": "media/28.jpg"
+        },
+        {
+          "prompt": "Flags (10/10)",
+          "answers": [
+            "Argentina"
+          ],
+          "points": 15,
+          "media": "media/29.jpg"
+        },
+        {
+          "prompt": "Famous buildings and landmarks (1/10)",
+          "answers": [
+            "Taj Mahal"
+          ],
+          "points": 15,
+          "media": "media/30.jpg"
+        },
+        {
+          "prompt": "Famous buildings and landmarks (2/10)",
+          "answers": [
+            "Sydney Opera House"
+          ],
+          "points": 15,
+          "media": "media/31.jpg"
+        },
+        {
+          "prompt": "Famous buildings and landmarks (3/10)",
+          "answers": [
+            "Notre Dame"
+          ],
+          "points": 15,
+          "media": "media/32.jpg"
+        },
+        {
+          "prompt": "Famous buildings and landmarks (4/10)",
+          "answers": [
+            "Empire State Building"
+          ],
+          "points": 15,
+          "media": "media/33.jpg"
+        },
+        {
+          "prompt": "Famous buildings and landmarks (5/10)",
+          "answers": [
+            "Buckingham Palace"
+          ],
+          "points": 15,
+          "media": "media/34.jpg"
+        },
+        {
+          "prompt": "Famous buildings and landmarks (6/10)",
+          "answers": [
+            "Guggenheim"
+          ],
+          "points": 15,
+          "media": "media/35.jpg"
+        },
+        {
+          "prompt": "Famous buildings and landmarks (7/10)",
+          "answers": [
+            "Burj Khalifa"
+          ],
+          "points": 15,
+          "media": "media/36.jpg"
+        },
+        {
+          "prompt": "Famous buildings and landmarks (8/10)",
+          "answers": [
+            "Kremlin"
+          ],
+          "points": 15,
+          "media": "media/37.jpg"
+        },
+        {
+          "prompt": "Famous buildings and landmarks (9/10)",
+          "answers": [
+            "Golden Gate Bridge"
+          ],
+          "points": 15,
+          "media": "media/38.jpg"
+        },
+        {
+          "prompt": "Famous buildings and landmarks (10/10)",
+          "answers": [
+            "Versailles"
+          ],
+          "points": 15,
+          "media": "media/39.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Collective memory",
+      "questions": [
+        {
+          "prompt": "Which five keywords are we looking for in this clip?",
+          "answers": [
+            "Yasmine",
+            "Hilde Rens",
+            "Suicide",
+            "Singer",
+            "Divorce"
+          ],
+          "points": 10,
+          "media": "media/ch1.mp4"
+        },
+        {
+          "prompt": "Which five keywords are we looking for in this clip?",
+          "answers": [
+            "The Devil Wears Prada",
+            "Meryl Streep",
+            "Anne Hathaway",
+            "Based on a book",
+            "Lauren Weisberger"
+          ],
+          "points": 10,
+          "media": "media/ch2.mp4"
+        },
+        {
+          "prompt": "Which five keywords are we looking for in this clip?",
+          "answers": [
+            "Nigel Farage",
+            "Herman Van Rompuy",
+            "European Parliament",
+            "Guy Verhofstadt",
+            "Charisma of a damp rag"
+          ],
+          "points": 10,
+          "media": "media/ch3.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Final",
+      "questions": [
+        {
+          "prompt": "What do you know about Regi?",
+          "answers": [
+            "Penxten",
+            "DJ",
+            "Milk Inc.",
+            "Dance",
+            "Regi's World"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Name five members of De Kreuners.",
+          "answers": [
+            "Ben Crabbé",
+            "Walter Grootaers",
+            "Axl Peleman",
+            "Jan Van Eyken",
+            "Erik Wauters"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Napoleon?",
+          "answers": [
+            "Bonaparte",
+            "Saint Helena",
+            "Emperor",
+            "Russia",
+            "Corsica"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Who were the five most recent Belgian prime ministers when this quiz was written?",
+          "answers": [
+            "Wilfried Martens",
+            "Jean-Luc Dehaene",
+            "Guy Verhofstadt",
+            "Yves Leterme",
+            "Herman Van Rompuy"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Name five of the deadliest animals.",
+          "answers": [
+            "Elephant",
+            "Crocodile",
+            "Scorpion",
+            "Snake",
+            "Mosquito"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Name five actors from Samson en Gert.",
+          "answers": [
+            "Gert Verhulst",
+            "Koen Crucke",
+            "Walter Baele",
+            "Walter De Donder",
+            "Walter Vd Velde"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Which countries attracted the most tourists?",
+          "answers": [
+            "France",
+            "USA",
+            "Spain",
+            "China",
+            "Italy"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Nelson Mandela?",
+          "answers": [
+            "President",
+            "South Africa",
+            "Robben Island",
+            "Apartheid",
+            "Nobel Peace Prize"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Hugh Grant?",
+          "answers": [
+            "British",
+            "Actor",
+            "Notting Hill",
+            "Romantic comedy",
+            "Four Weddings and a Funeral"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Which TV shows had the highest ratings in 2009?",
+          "answers": [
+            "De Slimste Mens",
+            "Van vlees en bloed",
+            "Pappenheimers",
+            "Witse",
+            "Flikken"
+          ],
+          "points": 20
+        }
+      ]
+    }
+  ]
+}

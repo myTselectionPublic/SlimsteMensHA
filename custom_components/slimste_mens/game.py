@@ -8,6 +8,12 @@ import secrets
 from .packs import Pack, items, label, number
 
 BONUS_QUESTIONS = (3, 6, 9, 12, 15)
+ROUND_NAMES = {
+    "open door": "open deur", "porte ouverte": "open deur",
+    "puzzle": "puzzel", "gallery": "galerij", "galerie": "galerij",
+    "gallerij": "galerij", "collective memory": "collectief geheugen",
+    "mémoire collective": "collectief geheugen", "final": "finale",
+}
 
 
 @dataclass
@@ -38,6 +44,7 @@ class Session:
     final_started: bool = False
     final_review: bool = False
     review_index: int = 0
+    player_language: str | None = None
     # First image index -> players in turn order. -1 closes the gallery.
     galleries: dict[str, list[int]] = field(default_factory=dict)
 
@@ -63,7 +70,8 @@ class Game:
         name = self.question.category.casefold()
         if re.fullmatch(r"3[ -]*6[ -]*9", name):
             return "369"
-        return "galerij" if name == "gallerij" else name.removeprefix("het ")
+        name = name.removeprefix("het ")
+        return ROUND_NAMES.get(name, name)
 
     @property
     def round_position(self):

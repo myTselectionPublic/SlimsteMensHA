@@ -1,0 +1,987 @@
+{
+  "title": "Quiz 2 · English",
+  "start_seconds": 60,
+  "rounds": [
+    {
+      "name": "3-6-9",
+      "questions": [
+        {
+          "prompt": "What is Gargamel’s cat called?",
+          "answers": [
+            "Azrael"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "How many teaspoons fit in a tablespoon?",
+          "answers": [
+            "4"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What is Switzerland’s official capital?",
+          "answers": [
+            "No official capital, Bern is the federal city"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "In which animal does the male carry the young?",
+          "answers": [
+            "Seahorse"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Who painted the frescoes in the Sistine Chapel in the Vatican?",
+          "answers": [
+            "Michelangelo"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which city was Marco Polo from?",
+          "answers": [
+            "Venice"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What is an Hôtel-Dieu in France?",
+          "answers": [
+            "Hospital"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What is Robinson Crusoe’s friend called?",
+          "answers": [
+            "Friday"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which painting lost its eyebrows to a careless restorer?",
+          "answers": [
+            "Mona Lisa"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Who is the main character in Herman Brusselmans’ “De terugkeer van Bonanza”?",
+          "answers": [
+            "Mr Guggenheimer"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "How do you say “divine wind” in Japanese?",
+          "answers": [
+            "Kamikaze"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What does Mach 1 mean?",
+          "answers": [
+            "Speed of sound"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What instrument records earthquakes?",
+          "answers": [
+            "Seismograph"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What do you get when you cross a donkey with a horse?",
+          "answers": [
+            "Hinny"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "In which month is Earth closest to the Sun?",
+          "answers": [
+            "January"
+          ],
+          "points": 10
+        }
+      ]
+    },
+    {
+      "name": "Open door",
+      "questions": [
+        {
+          "prompt": "What do you know about hippos?",
+          "answers": [
+            "Africa",
+            "Cannot swim",
+            "Run fast (30 km/h)",
+            "Hairless"
+          ],
+          "points": 10,
+          "media": "media/od1.mp4"
+        },
+        {
+          "prompt": "What do you know about kiwifruit?",
+          "answers": [
+            "China",
+            "New Zealand",
+            "Zespri",
+            "Fruit"
+          ],
+          "points": 10,
+          "media": "media/od2.mp4"
+        },
+        {
+          "prompt": "What do you know about Jurassic Park?",
+          "answers": [
+            "Island",
+            "Michael Crichton",
+            "1990",
+            "Steven Spielberg"
+          ],
+          "points": 10,
+          "media": "media/od3.mp4"
+        },
+        {
+          "prompt": "What do you know about bats?",
+          "answers": [
+            "Vampire",
+            "Droppings",
+            "Echolocation",
+            "At night"
+          ],
+          "points": 10,
+          "media": "media/od4.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Puzzle",
+      "questions": [
+        {
+          "prompt": "Find three groups of four words and name the link in each group.",
+          "answers": [
+            "ING",
+            "W817 (Wacht eens even)",
+            "Flag"
+          ],
+          "points": 30,
+          "clues": [
+            "W",
+            "Netherlands",
+            "Wind",
+            "Orange",
+            "Lion",
+            "Cloth",
+            "Lambert",
+            "Country",
+            "7",
+            "1",
+            "Pole",
+            "8"
+          ],
+          "groups": [
+            2,
+            1,
+            3,
+            1,
+            1,
+            3,
+            1,
+            3,
+            2,
+            2,
+            3,
+            2
+          ]
+        },
+        {
+          "prompt": "Find three groups of four words and name the link in each group.",
+          "answers": [
+            "Electric current",
+            "Elephant",
+            "Programming languages"
+          ],
+          "points": 30,
+          "clues": [
+            "Memory",
+            "Python",
+            "4 knees",
+            "Trunk",
+            "Java",
+            "Cannot jump",
+            "Pascal",
+            "COBOL",
+            "Dangerous",
+            "Positive",
+            "Ampere",
+            "Negative"
+          ],
+          "groups": [
+            2,
+            3,
+            2,
+            2,
+            3,
+            2,
+            3,
+            3,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "prompt": "Find three groups of four words and name the link in each group.",
+          "answers": [
+            "Moon",
+            "Cinderella",
+            "Van Gogh"
+          ],
+          "points": 30,
+          "clues": [
+            "Slipper",
+            "Waxing",
+            "Satellite",
+            "Potato Eater",
+            "One ear",
+            "Stepmother",
+            "Impressionism",
+            "1969",
+            "Drizella",
+            "Netherlands",
+            "Anastasia",
+            "Tides"
+          ],
+          "groups": [
+            2,
+            1,
+            1,
+            3,
+            3,
+            2,
+            3,
+            1,
+            2,
+            3,
+            2,
+            1
+          ]
+        },
+        {
+          "prompt": "Find three groups of four words and name the link in each group.",
+          "answers": [
+            "Kim Clijsters",
+            "Wines",
+            "Mobile operating systems"
+          ],
+          "points": 30,
+          "clues": [
+            "Lleyton",
+            "Android",
+            "Riesling",
+            "Burgundy",
+            "Lei",
+            "Brian",
+            "Jada",
+            "Moselle",
+            "webOS",
+            "Bordeaux",
+            "Symbian",
+            "iOS"
+          ],
+          "groups": [
+            1,
+            3,
+            2,
+            2,
+            1,
+            1,
+            1,
+            2,
+            3,
+            2,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Gallery",
+      "questions": [
+        {
+          "prompt": "Abbreviations (1/10)",
+          "answers": [
+            "Frequently Asked Questions"
+          ],
+          "points": 15,
+          "media": "media/10.jpg"
+        },
+        {
+          "prompt": "Abbreviations (2/10)",
+          "answers": [
+            "Japan Victor Company"
+          ],
+          "points": 15,
+          "media": "media/11.jpg"
+        },
+        {
+          "prompt": "Abbreviations (3/10)",
+          "answers": [
+            "Mars & Murrie"
+          ],
+          "points": 15,
+          "media": "media/12.jpg"
+        },
+        {
+          "prompt": "Abbreviations (4/10)",
+          "answers": [
+            "Hennes & Mauritz"
+          ],
+          "points": 15,
+          "media": "media/13.jpg"
+        },
+        {
+          "prompt": "Abbreviations (5/10)",
+          "answers": [
+            "Nederlandstalige Kleinkunst Antwerpen"
+          ],
+          "points": 15,
+          "media": "media/14.jpg"
+        },
+        {
+          "prompt": "Abbreviations (6/10)",
+          "answers": [
+            "Schutzstaffel"
+          ],
+          "points": 15,
+          "media": "media/15.jpg"
+        },
+        {
+          "prompt": "Abbreviations (7/10)",
+          "answers": [
+            "Video Home System"
+          ],
+          "points": 15,
+          "media": "media/16.jpg"
+        },
+        {
+          "prompt": "Abbreviations (8/10)",
+          "answers": [
+            "World Wide Web"
+          ],
+          "points": 15,
+          "media": "media/17.jpg"
+        },
+        {
+          "prompt": "Abbreviations (9/10)",
+          "answers": [
+            "Global System for Mobile Communication"
+          ],
+          "points": 15,
+          "media": "media/18.jpg"
+        },
+        {
+          "prompt": "Abbreviations (10/10)",
+          "answers": [
+            "Bestuur voor Lichamelijke Opvoeding, Sport en Openluchtleven"
+          ],
+          "points": 15,
+          "media": "media/19.jpg"
+        },
+        {
+          "prompt": "International vehicle registration codes (1/10)",
+          "answers": [
+            "A Austria"
+          ],
+          "points": 15,
+          "media": "media/20.jpg"
+        },
+        {
+          "prompt": "International vehicle registration codes (2/10)",
+          "answers": [
+            "S Sweden"
+          ],
+          "points": 15,
+          "media": "media/21.jpg"
+        },
+        {
+          "prompt": "International vehicle registration codes (3/10)",
+          "answers": [
+            "L Luxembourg"
+          ],
+          "points": 15,
+          "media": "media/22.jpg"
+        },
+        {
+          "prompt": "International vehicle registration codes (4/10)",
+          "answers": [
+            "CH Switzerland"
+          ],
+          "points": 15,
+          "media": "media/23.jpg"
+        },
+        {
+          "prompt": "International vehicle registration codes (5/10)",
+          "answers": [
+            "EE Estonia"
+          ],
+          "points": 15,
+          "media": "media/24.jpg"
+        },
+        {
+          "prompt": "International vehicle registration codes (6/10)",
+          "answers": [
+            "PL Poland"
+          ],
+          "points": 15,
+          "media": "media/25.jpg"
+        },
+        {
+          "prompt": "International vehicle registration codes (7/10)",
+          "answers": [
+            "GR Greece"
+          ],
+          "points": 15,
+          "media": "media/26.jpg"
+        },
+        {
+          "prompt": "International vehicle registration codes (8/10)",
+          "answers": [
+            "DK Denmark"
+          ],
+          "points": 15,
+          "media": "media/27.jpg"
+        },
+        {
+          "prompt": "International vehicle registration codes (9/10)",
+          "answers": [
+            "AND Andorra"
+          ],
+          "points": 15,
+          "media": "media/28.jpg"
+        },
+        {
+          "prompt": "International vehicle registration codes (10/10)",
+          "answers": [
+            "E Spain"
+          ],
+          "points": 15,
+          "media": "media/29.jpg"
+        },
+        {
+          "prompt": "Road signs (1/10)",
+          "answers": [
+            "Steep slope"
+          ],
+          "points": 15,
+          "media": "media/30.jpg"
+        },
+        {
+          "prompt": "Road signs (2/10)",
+          "answers": [
+            "Priority road"
+          ],
+          "points": 15,
+          "media": "media/31.jpg"
+        },
+        {
+          "prompt": "Road signs (3/10)",
+          "answers": [
+            "Watch for elderly pedestrians"
+          ],
+          "points": 15,
+          "media": "media/32.jpg"
+        },
+        {
+          "prompt": "Road signs (4/10)",
+          "answers": [
+            "One-way street"
+          ],
+          "points": 15,
+          "media": "media/33.jpg"
+        },
+        {
+          "prompt": "Road signs (5/10)",
+          "answers": [
+            "Pass on the side indicated by the arrow"
+          ],
+          "points": 15,
+          "media": "media/34.jpg"
+        },
+        {
+          "prompt": "Road signs (6/10)",
+          "answers": [
+            "No parking"
+          ],
+          "points": 15,
+          "media": "media/35.jpg"
+        },
+        {
+          "prompt": "Road signs (7/10)",
+          "answers": [
+            "No stopping"
+          ],
+          "points": 15,
+          "media": "media/36.jpg"
+        },
+        {
+          "prompt": "Road signs (8/10)",
+          "answers": [
+            "End of all signposted prohibitions"
+          ],
+          "points": 15,
+          "media": "media/37.jpg"
+        },
+        {
+          "prompt": "Road signs (9/10)",
+          "answers": [
+            "Motor road"
+          ],
+          "points": 15,
+          "media": "media/38.jpg"
+        },
+        {
+          "prompt": "Road signs (10/10)",
+          "answers": [
+            "No U-turn"
+          ],
+          "points": 15,
+          "media": "media/39.jpg"
+        },
+        {
+          "prompt": "Famous cabaret and stand-up comedians (1/10)",
+          "answers": [
+            "Alex Agnew"
+          ],
+          "points": 15,
+          "media": "media/40.jpg"
+        },
+        {
+          "prompt": "Famous cabaret and stand-up comedians (2/10)",
+          "answers": [
+            "Gunter Lamoot"
+          ],
+          "points": 15,
+          "media": "media/41.jpg"
+        },
+        {
+          "prompt": "Famous cabaret and stand-up comedians (3/10)",
+          "answers": [
+            "Geert Hoste"
+          ],
+          "points": 15,
+          "media": "media/42.jpg"
+        },
+        {
+          "prompt": "Famous cabaret and stand-up comedians (4/10)",
+          "answers": [
+            "Jeroen Leenders"
+          ],
+          "points": 15,
+          "media": "media/43.jpg"
+        },
+        {
+          "prompt": "Famous cabaret and stand-up comedians (5/10)",
+          "answers": [
+            "Kamagurka"
+          ],
+          "points": 15,
+          "media": "media/44.jpg"
+        },
+        {
+          "prompt": "Famous cabaret and stand-up comedians (6/10)",
+          "answers": [
+            "Philippe Geubels"
+          ],
+          "points": 15,
+          "media": "media/45.jpg"
+        },
+        {
+          "prompt": "Famous cabaret and stand-up comedians (7/10)",
+          "answers": [
+            "Raf Coppens"
+          ],
+          "points": 15,
+          "media": "media/46.jpg"
+        },
+        {
+          "prompt": "Famous cabaret and stand-up comedians (8/10)",
+          "answers": [
+            "Urbanus"
+          ],
+          "points": 15,
+          "media": "media/47.jpg"
+        },
+        {
+          "prompt": "Famous cabaret and stand-up comedians (9/10)",
+          "answers": [
+            "Wim Helsen"
+          ],
+          "points": 15,
+          "media": "media/48.jpg"
+        },
+        {
+          "prompt": "Famous cabaret and stand-up comedians (10/10)",
+          "answers": [
+            "Wouter Deprez"
+          ],
+          "points": 15,
+          "media": "media/49.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Collective memory",
+      "questions": [
+        {
+          "prompt": "Which five keywords are we looking for in this clip?",
+          "answers": [
+            "Chile",
+            "69",
+            "33",
+            "San José mine",
+            "Capsule"
+          ],
+          "points": 10,
+          "media": "media/ch1.mp4"
+        },
+        {
+          "prompt": "Which five keywords are we looking for in this clip?",
+          "answers": [
+            "USA",
+            "President",
+            "Election defeat",
+            "Tax break",
+            "White House"
+          ],
+          "points": 10,
+          "media": "media/ch2.mp4"
+        },
+        {
+          "prompt": "Which five keywords are we looking for in this clip?",
+          "answers": [
+            "Eugène Breynaert",
+            "Most watched on YouTube",
+            "Man bij hond",
+            "Top Gear",
+            "Liedekerke"
+          ],
+          "points": 10,
+          "media": "media/ch3.mp4"
+        },
+        {
+          "prompt": "Which five keywords are we looking for in this clip?",
+          "answers": [
+            "Marilyn Monroe",
+            "John F. Kennedy",
+            "Affair",
+            "Last performance",
+            "New York"
+          ],
+          "points": 10,
+          "media": "media/ch4.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Final",
+      "questions": [
+        {
+          "prompt": "Name the other five Dutch linking verbs besides voorkomen, worden, blijken and dunken.",
+          "answers": [
+            "zijn",
+            "blijven",
+            "schijnen",
+            "lijken",
+            "heten"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Name five types of intelligence.",
+          "answers": [
+            "Linguistic",
+            "Logical",
+            "Musical",
+            "Spatial",
+            "Interpersonal"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Name five best-selling car brands.",
+          "answers": [
+            "Volkswagen",
+            "Toyota",
+            "Ford",
+            "Peugeot",
+            "Opel"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Name five secrets to a long life.",
+          "answers": [
+            "Long-lived parents",
+            "Happiness",
+            "Faith",
+            "Intimacy",
+            "New challenges"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Give five reasons people smoke.",
+          "answers": [
+            "Atmosphere",
+            "Stress",
+            "Concentration",
+            "Something to hold",
+            "Fear of weight gain"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Name the five Flemish provinces.",
+          "answers": [
+            "Antwerp",
+            "Limburg",
+            "East Flanders",
+            "Flemish Brabant",
+            "West Flanders"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Name five former Flemish political party names.",
+          "answers": [
+            "Volksunie",
+            "Agalef",
+            "Vlaams Blok",
+            "CVP",
+            "Spirit"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about the Mona Lisa?",
+          "answers": [
+            "Paris",
+            "Leonardo da Vinci",
+            "Painting",
+            "Smile",
+            "Peruggia"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Napoleon?",
+          "answers": [
+            "Waterloo",
+            "1815",
+            "Bonaparte",
+            "Emperor of France",
+            "Corsica"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Hugo Claus?",
+          "answers": [
+            "Euthanasia",
+            "19 March 2008",
+            "The Sorrow of Belgium",
+            "Suiker",
+            "Author"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Name five famous films starring Hugh Grant.",
+          "answers": [
+            "Notting Hill",
+            "Mickey Blue Eyes",
+            "Bridget Jones’s Diary",
+            "Love Actually",
+            "Four Weddings and a Funeral"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Name five VRT radio stations besides Studio Brussel.",
+          "answers": [
+            "Radio1",
+            "Radio2",
+            "MNM",
+            "Klara",
+            "RVI"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about NATO?",
+          "answers": [
+            "North Atlantic Treaty Organization",
+            "Military cooperation",
+            "After WWII",
+            "Brussels",
+            "Rasmussen"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Super Mario?",
+          "answers": [
+            "25 years",
+            "Nintendo",
+            "Video game",
+            "Princess",
+            "Moustache"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Heidi Klum?",
+          "answers": [
+            "Hans and Franz",
+            "Germany",
+            "Next Topmodel",
+            "Test",
+            "Victoria's Secret"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about SOS?",
+          "answers": [
+            "Distress signal",
+            "Morse code",
+            "Save Our Souls",
+            ". . . - - - . . .",
+            "Backronym"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Sophie Marceau?",
+          "answers": [
+            "French",
+            "Actress",
+            "La Boum",
+            "17 November 1966",
+            "Director"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Herman van Veen?",
+          "answers": [
+            "Dutch",
+            "Performer",
+            "Alfred Jodocus Kwak",
+            "Opzij",
+            "14 March 1945"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about David Bowie?",
+          "answers": [
+            "Ziggy Stardust",
+            "British",
+            "Singer",
+            "Space Oddity",
+            "1970s"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Woodstock?",
+          "answers": [
+            "Joe Cocker",
+            "Rock festival",
+            "1969",
+            "400,000 visitors",
+            "Hippies"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about the rock band Genesis?",
+          "answers": [
+            "Peter Gabriel",
+            "Phil Collins",
+            "I Can’t Dance",
+            "Mama",
+            "Drummer"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about the saxophone?",
+          "answers": [
+            "Adolphe Sax",
+            "Belgian",
+            "Wind instrument",
+            "Bill Clinton",
+            "Pink Panther"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Zumba?",
+          "answers": [
+            "Fitness programme",
+            "Latin America",
+            "Craze",
+            "Moving quickly",
+            "Alberto Pérez"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Dr Phil?",
+          "answers": [
+            "American",
+            "Psychologist",
+            "TV presenter",
+            "Moustache",
+            "Oprah Winfrey"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Bishop Vangheluwe?",
+          "answers": [
+            "Roger",
+            "Bruges",
+            "Child abuse",
+            "Westvleteren Abbey",
+            "Léonard"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Alcatel?",
+          "answers": [
+            "Telecom company",
+            "French",
+            "Merger with Lucent",
+            "ADSL",
+            "Space"
+          ],
+          "points": 20
+        }
+      ]
+    }
+  ]
+}

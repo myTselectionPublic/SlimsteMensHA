@@ -1,0 +1,5 @@
+views:
+  - title: Le plus malin du monde
+    path: spel
+    cards:
+      - type: custom:slimste-mens-tv

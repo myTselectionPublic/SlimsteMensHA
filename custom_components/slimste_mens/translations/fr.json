@@ -1,0 +1,14 @@
+{
+  "title": "Le plus malin du monde",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Le plus malin du monde",
+        "description": "Ajoutez les tableaux de bord Animateur et TV ainsi qu’un quiz de démonstration. Actualisez votre navigateur après la configuration."
+      }
+    },
+    "abort": {
+      "already_configured": "Le quiz est déjà configuré."
+    }
+  }
+}

@@ -1,0 +1,866 @@
+{
+  "title": "Quiz 3 - Bendert · English",
+  "start_seconds": 60,
+  "rounds": [
+    {
+      "name": "3-6-9",
+      "questions": [
+        {
+          "prompt": "Which Flemish coastal town has a nudist beach?",
+          "answers": [
+            "Bredene"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "On which side of the steering wheel is the indicator stalk?",
+          "answers": [
+            "Left"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "How many digits are in a traditional Belgian bank account number?",
+          "answers": [
+            "12"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Nicola, Charlotte, Rosa, Irene and Eigenheimer aren’t Temptation Island contestants. What are they?",
+          "answers": [
+            "Potato varieties"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What do you call a word that reads the same backwards, like “level”?",
+          "answers": [
+            "Palindrome"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "According to the Durex sex survey, what is Belgium’s favourite position?",
+          "answers": [
+            "Woman on top"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Who played Chief Inspector Van In in Aspe and got to kiss Francesca Van Thielen?",
+          "answers": [
+            "Herbert Flack"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Sandra Kim’s “J’aime la vie” begins with “Je vois des gens courber le dos”. What is the second line?",
+          "answers": [
+            "“Comme si la vie marquait zéro”"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What is Royal Antwerp Football Club’s stadium called?",
+          "answers": [
+            "De Bosuil"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which cyclo-cross rider appeared as Ward Bellens in the comic De Kampioenen?",
+          "answers": [
+            "Bart Wellens"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which blood cells defend us against diseases and infections?",
+          "answers": [
+            "White blood cells"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What is the swelling of tissue under the skin that gives it a dimpled, orange-peel appearance called?",
+          "answers": [
+            "Cellulite"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What is being married to several women at once called?",
+          "answers": [
+            "Polygamy"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "In pétanque, what is the French word for the small wooden target ball?",
+          "answers": [
+            "Cochonnet"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What is the practice of visibly featuring brands and products in films and on television called?",
+          "answers": [
+            "Product placement"
+          ],
+          "points": 10
+        }
+      ]
+    },
+    {
+      "name": "Open door",
+      "questions": [
+        {
+          "prompt": "What do you know about Pamela Anderson?",
+          "answers": [
+            "Breasts",
+            "Baywatch",
+            "Sex tapes",
+            "Tommy Lee"
+          ],
+          "points": 10,
+          "media": "media/od1.mp4"
+        },
+        {
+          "prompt": "If someone stops breathing and their heart stops, it’s time to act. How do you resuscitate them?",
+          "answers": [
+            "Tilt head back",
+            "Check airway",
+            "Mouth-to-mouth",
+            "Chest compressions"
+          ],
+          "points": 10,
+          "media": "media/od2.mp4"
+        },
+        {
+          "prompt": "It’s neither a song nor a dance. What do you know about paella marinera?",
+          "answers": [
+            "Valencia",
+            "Seafood",
+            "Rice",
+            "Saffron"
+          ],
+          "points": 10,
+          "media": "media/od3.mp4"
+        },
+        {
+          "prompt": "Few women escape it. What do you know about menopause?",
+          "answers": [
+            "Hot flushes",
+            "Periods stop",
+            "Mood swings",
+            "Hormones"
+          ],
+          "points": 10,
+          "media": "media/od4.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Puzzle",
+      "questions": [
+        {
+          "prompt": "Find three groups of four words and name the link in each group.",
+          "answers": [
+            "Chips",
+            "Mathematics",
+            "New Orleans"
+          ],
+          "points": 30,
+          "clues": [
+            "Potato",
+            "Divide",
+            "Computer",
+            "Add",
+            "Paprika",
+            "Hurricane",
+            "Subtract",
+            "Salt",
+            "Multiply",
+            "Louisiana",
+            "City",
+            "Mardi Gras"
+          ],
+          "groups": [
+            1,
+            2,
+            1,
+            2,
+            1,
+            3,
+            2,
+            1,
+            2,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "prompt": "Find three groups of four words and name the link in each group.",
+          "answers": [
+            "Romeo and Juliet",
+            "Delft",
+            "Aphrodisiac"
+          ],
+          "points": 30,
+          "clues": [
+            "Tiles",
+            "Capulet",
+            "Blue",
+            "Netherlands",
+            "Oysters",
+            "Verona",
+            "City",
+            "Stimulating",
+            "Sex",
+            "Feud",
+            "Celery",
+            "Balcony"
+          ],
+          "groups": [
+            2,
+            1,
+            2,
+            2,
+            3,
+            1,
+            2,
+            3,
+            3,
+            1,
+            3,
+            1
+          ]
+        },
+        {
+          "prompt": "Find three groups of four words and name the link in each group.",
+          "answers": [
+            "Lassie",
+            "Monastery",
+            "Cape Town"
+          ],
+          "points": 30,
+          "clues": [
+            "Monk",
+            "Table Mountain",
+            "Order",
+            "Collie",
+            "Chapter house",
+            "Series",
+            "Bessy",
+            "South Africa",
+            "Dog",
+            "Good Hope",
+            "Vespers",
+            "Port"
+          ],
+          "groups": [
+            2,
+            3,
+            2,
+            1,
+            2,
+            1,
+            1,
+            3,
+            1,
+            3,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Find three groups of four words and name the link in each group.",
+          "answers": [
+            "God",
+            "Tongue (tong in Dutch)",
+            "Johan Vande Lanotte"
+          ],
+          "points": 30,
+          "clues": [
+            "On the tip",
+            "SP.A",
+            "Almighty",
+            "Taste buds",
+            "Creation",
+            "Ostend",
+            "Father",
+            "Sole (fish)",
+            "Basketball",
+            "Mouth",
+            "Deus",
+            "Beard"
+          ],
+          "groups": [
+            2,
+            3,
+            1,
+            2,
+            1,
+            3,
+            1,
+            2,
+            3,
+            2,
+            1,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Gallery",
+      "questions": [
+        {
+          "prompt": "Flags (1/10)",
+          "answers": [
+            "Norway"
+          ],
+          "points": 15,
+          "media": "media/10.jpg"
+        },
+        {
+          "prompt": "Flags (2/10)",
+          "answers": [
+            "Japan"
+          ],
+          "points": 15,
+          "media": "media/11.jpg"
+        },
+        {
+          "prompt": "Flags (3/10)",
+          "answers": [
+            "Czechia"
+          ],
+          "points": 15,
+          "media": "media/12.jpg"
+        },
+        {
+          "prompt": "Flags (4/10)",
+          "answers": [
+            "New Zealand"
+          ],
+          "points": 15,
+          "media": "media/13.jpg"
+        },
+        {
+          "prompt": "Flags (5/10)",
+          "answers": [
+            "Colombia"
+          ],
+          "points": 15,
+          "media": "media/14.jpg"
+        },
+        {
+          "prompt": "Flags (6/10)",
+          "answers": [
+            "Estonia"
+          ],
+          "points": 15,
+          "media": "media/15.jpg"
+        },
+        {
+          "prompt": "Flags (7/10)",
+          "answers": [
+            "Morocco"
+          ],
+          "points": 15,
+          "media": "media/16.jpg"
+        },
+        {
+          "prompt": "Flags (8/10)",
+          "answers": [
+            "Australia"
+          ],
+          "points": 15,
+          "media": "media/17.jpg"
+        },
+        {
+          "prompt": "Flags (9/10)",
+          "answers": [
+            "Poland"
+          ],
+          "points": 15,
+          "media": "media/18.jpg"
+        },
+        {
+          "prompt": "Flags (10/10)",
+          "answers": [
+            "Wales"
+          ],
+          "points": 15,
+          "media": "media/19.jpg"
+        },
+        {
+          "prompt": "Market squares (1/10)",
+          "answers": [
+            "Antwerp"
+          ],
+          "points": 15,
+          "media": "media/20.jpg"
+        },
+        {
+          "prompt": "Market squares (2/10)",
+          "answers": [
+            "Bruges"
+          ],
+          "points": 15,
+          "media": "media/21.jpg"
+        },
+        {
+          "prompt": "Market squares (3/10)",
+          "answers": [
+            "Brussels"
+          ],
+          "points": 15,
+          "media": "media/22.jpg"
+        },
+        {
+          "prompt": "Market squares (4/10)",
+          "answers": [
+            "Ghent"
+          ],
+          "points": 15,
+          "media": "media/23.jpg"
+        },
+        {
+          "prompt": "Market squares (5/10)",
+          "answers": [
+            "Leuven"
+          ],
+          "points": 15,
+          "media": "media/24.jpg"
+        },
+        {
+          "prompt": "Market squares (6/10)",
+          "answers": [
+            "Hasselt"
+          ],
+          "points": 15,
+          "media": "media/25.jpg"
+        },
+        {
+          "prompt": "Market squares (7/10)",
+          "answers": [
+            "Knokke"
+          ],
+          "points": 15,
+          "media": "media/26.jpg"
+        },
+        {
+          "prompt": "Market squares (8/10)",
+          "answers": [
+            "Sint-Truiden"
+          ],
+          "points": 15,
+          "media": "media/27.jpg"
+        },
+        {
+          "prompt": "Market squares (9/10)",
+          "answers": [
+            "Tienen"
+          ],
+          "points": 15,
+          "media": "media/28.jpg"
+        },
+        {
+          "prompt": "Market squares (10/10)",
+          "answers": [
+            "Tongeren"
+          ],
+          "points": 15,
+          "media": "media/29.jpg"
+        },
+        {
+          "prompt": "Cars (1/10)",
+          "answers": [
+            "Aston Martin"
+          ],
+          "points": 15,
+          "media": "media/30.jpg"
+        },
+        {
+          "prompt": "Cars (2/10)",
+          "answers": [
+            "BMW"
+          ],
+          "points": 15,
+          "media": "media/31.jpg"
+        },
+        {
+          "prompt": "Cars (3/10)",
+          "answers": [
+            "Citroën"
+          ],
+          "points": 15,
+          "media": "media/32.jpg"
+        },
+        {
+          "prompt": "Cars (4/10)",
+          "answers": [
+            "Ferrari"
+          ],
+          "points": 15,
+          "media": "media/33.jpg"
+        },
+        {
+          "prompt": "Cars (5/10)",
+          "answers": [
+            "Ford"
+          ],
+          "points": 15,
+          "media": "media/34.jpg"
+        },
+        {
+          "prompt": "Cars (6/10)",
+          "answers": [
+            "Mercedes"
+          ],
+          "points": 15,
+          "media": "media/35.jpg"
+        },
+        {
+          "prompt": "Cars (7/10)",
+          "answers": [
+            "MG"
+          ],
+          "points": 15,
+          "media": "media/36.jpg"
+        },
+        {
+          "prompt": "Cars (8/10)",
+          "answers": [
+            "Porsche"
+          ],
+          "points": 15,
+          "media": "media/37.jpg"
+        },
+        {
+          "prompt": "Cars (9/10)",
+          "answers": [
+            "Volvo"
+          ],
+          "points": 15,
+          "media": "media/38.jpg"
+        },
+        {
+          "prompt": "Cars (10/10)",
+          "answers": [
+            "Volkswagen"
+          ],
+          "points": 15,
+          "media": "media/39.jpg"
+        },
+        {
+          "prompt": "Symbols (1/10)",
+          "answers": [
+            "Amnesty International"
+          ],
+          "points": 15,
+          "media": "media/40.jpg"
+        },
+        {
+          "prompt": "Symbols (2/10)",
+          "answers": [
+            "At sign"
+          ],
+          "points": 15,
+          "media": "media/41.jpg"
+        },
+        {
+          "prompt": "Symbols (3/10)",
+          "answers": [
+            "Flammable liquid"
+          ],
+          "points": 15,
+          "media": "media/42.jpg"
+        },
+        {
+          "prompt": "Symbols (4/10)",
+          "answers": [
+            "Star of David"
+          ],
+          "points": 15,
+          "media": "media/43.jpg"
+        },
+        {
+          "prompt": "Symbols (5/10)",
+          "answers": [
+            "Gay and lesbian"
+          ],
+          "points": 15,
+          "media": "media/44.jpg"
+        },
+        {
+          "prompt": "Symbols (6/10)",
+          "answers": [
+            "Emergency exit"
+          ],
+          "points": 15,
+          "media": "media/45.jpg"
+        },
+        {
+          "prompt": "Symbols (7/10)",
+          "answers": [
+            "Recycling"
+          ],
+          "points": 15,
+          "media": "media/46.jpg"
+        },
+        {
+          "prompt": "Symbols (8/10)",
+          "answers": [
+            "Swastika (symbol of life in India)"
+          ],
+          "points": 15,
+          "media": "media/47.jpg"
+        },
+        {
+          "prompt": "Symbols (9/10)",
+          "answers": [
+            "Peace sign"
+          ],
+          "points": 15,
+          "media": "media/48.jpg"
+        },
+        {
+          "prompt": "Symbols (10/10)",
+          "answers": [
+            "Freemasonry"
+          ],
+          "points": 15,
+          "media": "media/49.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Collective memory",
+      "questions": [
+        {
+          "prompt": "Which five keywords are we looking for in this clip?",
+          "answers": [
+            "Maradona",
+            "Mexico",
+            "1986",
+            "England",
+            "Argentina"
+          ],
+          "points": 10,
+          "media": "media/ch1.mp4"
+        },
+        {
+          "prompt": "Which five keywords are we looking for in this clip?",
+          "answers": [
+            "Eminem",
+            "Rihanna",
+            "Love the Way You Lie",
+            "Megan Fox",
+            "MTV Music Award"
+          ],
+          "points": 10,
+          "media": "media/ch2.mp4"
+        },
+        {
+          "prompt": "Which five keywords are we looking for in this clip?",
+          "answers": [
+            "Baltazar Boma",
+            "Billie Coppens",
+            "F.C. De Kampioenen",
+            "Marijn De Valck",
+            "Eén"
+          ],
+          "points": 10,
+          "media": "media/ch3.mp4"
+        },
+        {
+          "prompt": "Which five keywords are we looking for in this clip?",
+          "answers": [
+            "Pulp Fiction",
+            "John Travolta",
+            "Samuel L. Jackson",
+            "Quentin Tarantino",
+            "Oscar winner"
+          ],
+          "points": 10,
+          "media": "media/ch4.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Final",
+      "questions": [
+        {
+          "prompt": "What do you know about William Tell?",
+          "answers": [
+            "Swiss",
+            "Archer",
+            "Apple",
+            "Son",
+            "Opera"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Achel was one of six Belgian Trappist beers. Name the other five.",
+          "answers": [
+            "Orval",
+            "Chimay",
+            "Rochefort",
+            "Westmalle",
+            "Westvleteren"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What does R.E.M. bring to mind?",
+          "answers": [
+            "Rapid Eye Movement",
+            "Pop group",
+            "Michael Stipe",
+            "Losing my Religion",
+            "T/W"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What does the IRA bring to mind?",
+          "answers": [
+            "Irish Republican Army",
+            "Catholics",
+            "Northern Ireland",
+            "Sinn Féin",
+            "Attacks"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Jean-Marie Pfaff?",
+          "answers": [
+            "Carmen",
+            "El Sympático",
+            "Advertising",
+            "Bayern Munich",
+            "Goalkeeper"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What can you use to keep a vampire away?",
+          "answers": [
+            "Cross",
+            "Sunlight",
+            "Garlic",
+            "Holy water",
+            "Wooden stake"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about James Bond?",
+          "answers": [
+            "Shaken, not stirred",
+            "007",
+            "Ian Fleming",
+            "Sean Connery",
+            "Bond girls"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What can the Dutch word “mars” refer to?",
+          "answers": [
+            "Chocolate bar",
+            "God of war",
+            "Planet",
+            "Long walk",
+            "Musical march"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Marvin Gaye?",
+          "answers": [
+            "Singer",
+            "Sexual Healing",
+            "Father",
+            "Shot dead",
+            "Ostend"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about The Simpsons?",
+          "answers": [
+            "Animated series",
+            "Homer",
+            "Bart",
+            "Matt Groening",
+            "Springfield"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about John McEnroe?",
+          "answers": [
+            "Tennis player",
+            "American",
+            "Temper tantrums",
+            "Left-handed",
+            "Commentator"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Franz Kafka?",
+          "answers": [
+            "Jewish",
+            "Writer",
+            "Prague",
+            "The Trial",
+            "The Metamorphosis"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Hawaii?",
+          "answers": [
+            "Archipelago",
+            "Honolulu",
+            "US state",
+            "Pearl Harbor",
+            "Surfing"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Popeye?",
+          "answers": [
+            "Sailor",
+            "Brutus or Bluto",
+            "Olive Oyl",
+            "Spinach",
+            "Pipe"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Hugh Hefner?",
+          "answers": [
+            "Bunnies",
+            "Pyjamas",
+            "Mansion",
+            "Playboy",
+            "Viagra"
+          ],
+          "points": 20
+        }
+      ]
+    }
+  ]
+}

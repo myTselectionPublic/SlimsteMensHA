@@ -1,0 +1,6 @@
+views:
+  - title: Animateur
+    path: regie
+    type: panel
+    cards:
+      - type: custom:slimste-mens-host

@@ -1,0 +1,649 @@
+{
+  "title": "Quiz 4 - Starsky (3 joueurs) · Français",
+  "start_seconds": 60,
+  "rounds": [
+    {
+      "name": "3-6-9",
+      "questions": [
+        {
+          "prompt": "Comment s’appelle le petit chien blanc de Tintin ?",
+          "answers": [
+            "Milou"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quel fleuve traverse Anvers ?",
+          "answers": [
+            "L’Escaut"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Vous dépassez le deuxième d’une course cycliste. À quelle place êtes-vous maintenant ?",
+          "answers": [
+            "Deuxième"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quel animal est Flip, l’ami ailé de Jommeke ?",
+          "answers": [
+            "Un perroquet"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "De quelle couleur est la bande supérieure du drapeau néerlandais ?",
+          "answers": [
+            "Rouge"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Dans quelle ville belge se trouve la tour Saint-Rombaut ?",
+          "answers": [
+            "Malines"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Combien de points compte un dé classique au total ?",
+          "answers": [
+            "21"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quel acteur a joué Forrest Gump et le naufragé de Seul au monde ?",
+          "answers": [
+            "Tom Hanks"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Comment s’appelle le signe au-dessus du n dans le mot espagnol España ?",
+          "answers": [
+            "Un tilde"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Avec quel fruit prépare-t-on le guacamole ?",
+          "answers": [
+            "Avocat"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quel cycliste belge était surnommé le Cannibale ?",
+          "answers": [
+            "Eddy Merckx"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Comment s’appelle la rubrique d’un journal qui indique sa rédaction et son éditeur ?",
+          "answers": [
+            "Ours"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Dans quel sport peut-on marquer 180 points avec trois fléchettes ?",
+          "answers": [
+            "Fléchettes"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quelle planète porte le nom du dieu romain de la guerre ?",
+          "answers": [
+            "Mars"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quel écrivain flamand a écrit De helaasheid der dingen (La Merditude des choses) ?",
+          "answers": [
+            "Dimitri Verhulst"
+          ],
+          "points": 10
+        }
+      ]
+    },
+    {
+      "name": "Porte ouverte",
+      "questions": [
+        {
+          "prompt": "Comment s’appellent les enfants de Philippe et Mathilde ?",
+          "answers": [
+            "Élisabeth",
+            "Gabriel",
+            "Emmanuel",
+            "Éléonore"
+          ],
+          "points": 10,
+          "media": "media/od1.mp4"
+        },
+        {
+          "prompt": "À part Loft, quels films belges ont attiré le plus de spectateurs au cinéma ?",
+          "answers": [
+            "La Mémoire du tueur",
+            "Koko Flanel",
+            "Hector",
+            "Daens"
+          ],
+          "points": 10,
+          "media": "media/od2.mp4"
+        },
+        {
+          "prompt": "Que signifie le sigle anglais NASA ?",
+          "answers": [
+            "National",
+            "Aeronautics",
+            "Space",
+            "Administration"
+          ],
+          "points": 10,
+          "media": "media/od3.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Puzzle",
+      "questions": [
+        {
+          "prompt": "Trouvez trois groupes de quatre mots et le lien qui les unit.",
+          "answers": [
+            "Twitter",
+            "Cinéma muet",
+            "Ban Ki-moon"
+          ],
+          "points": 30,
+          "clues": [
+            "Laurel et Hardy",
+            "Nom amusant",
+            "Réseau social",
+            "Accompagnement musical",
+            "Charlie Chaplin",
+            "Sud-Coréen",
+            "140 caractères max.",
+            "Petit oiseau",
+            "Images seules",
+            "Yves Leterme",
+            "Secrétaire général",
+            "Nations unies"
+          ],
+          "groups": [
+            2,
+            3,
+            1,
+            2,
+            2,
+            3,
+            1,
+            1,
+            2,
+            1,
+            3,
+            3
+          ]
+        },
+        {
+          "prompt": "Trouvez trois groupes de quatre mots et le lien qui les unit.",
+          "answers": [
+            "Marc Coucke",
+            "Jean-Marie Dedecker",
+            "Devises"
+          ],
+          "points": 30,
+          "clues": [
+            "VLD",
+            "LDD",
+            "Yen",
+            "De Bedenkers",
+            "Belge",
+            "Livre sterling",
+            "Euro",
+            "Équipe cycliste",
+            "Judo",
+            "Omega Pharma",
+            "N-VA",
+            "Dollar"
+          ],
+          "groups": [
+            2,
+            2,
+            3,
+            1,
+            1,
+            3,
+            3,
+            1,
+            2,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Trouvez trois groupes de quatre mots et le lien qui les unit.",
+          "answers": [
+            "Steven Spielberg",
+            "Homonyme en néerlandais",
+            "Microsoft Office"
+          ],
+          "points": 30,
+          "clues": [
+            "Indiana Jones",
+            "Jurassic Park",
+            "Word",
+            "PowerPoint",
+            "Phrase",
+            "Outlook",
+            "Jurer",
+            "Les Dents de la mer",
+            "Même mot",
+            "Plusieurs sens",
+            "E.T.",
+            "Excel"
+          ],
+          "groups": [
+            1,
+            1,
+            3,
+            3,
+            2,
+            3,
+            2,
+            1,
+            2,
+            2,
+            1,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Galerie",
+      "questions": [
+        {
+          "prompt": "Consoles de jeux (1/10)",
+          "answers": [
+            "PS3"
+          ],
+          "points": 15,
+          "media": "media/10.jpg"
+        },
+        {
+          "prompt": "Consoles de jeux (2/10)",
+          "answers": [
+            "Wii"
+          ],
+          "points": 15,
+          "media": "media/11.jpg"
+        },
+        {
+          "prompt": "Consoles de jeux (3/10)",
+          "answers": [
+            "GameCube"
+          ],
+          "points": 15,
+          "media": "media/12.jpg"
+        },
+        {
+          "prompt": "Consoles de jeux (4/10)",
+          "answers": [
+            "Xbox 360"
+          ],
+          "points": 15,
+          "media": "media/13.jpg"
+        },
+        {
+          "prompt": "Consoles de jeux (5/10)",
+          "answers": [
+            "Dreamcast"
+          ],
+          "points": 15,
+          "media": "media/14.jpg"
+        },
+        {
+          "prompt": "Consoles de jeux (6/10)",
+          "answers": [
+            "Game Boy"
+          ],
+          "points": 15,
+          "media": "media/15.jpg"
+        },
+        {
+          "prompt": "Consoles de jeux (7/10)",
+          "answers": [
+            "PS2"
+          ],
+          "points": 15,
+          "media": "media/16.jpg"
+        },
+        {
+          "prompt": "Consoles de jeux (8/10)",
+          "answers": [
+            "PS1"
+          ],
+          "points": 15,
+          "media": "media/17.jpg"
+        },
+        {
+          "prompt": "Consoles de jeux (9/10)",
+          "answers": [
+            "Nintendo DS"
+          ],
+          "points": 15,
+          "media": "media/18.jpg"
+        },
+        {
+          "prompt": "Consoles de jeux (10/10)",
+          "answers": [
+            "PSP Go"
+          ],
+          "points": 15,
+          "media": "media/19.jpg"
+        },
+        {
+          "prompt": "Slogans publicitaires célèbres (1/10)",
+          "answers": [
+            "Dash"
+          ],
+          "points": 15,
+          "media": "media/20.jpg"
+        },
+        {
+          "prompt": "Slogans publicitaires célèbres (2/10)",
+          "answers": [
+            "Jupiler"
+          ],
+          "points": 15,
+          "media": "media/21.jpg"
+        },
+        {
+          "prompt": "Slogans publicitaires célèbres (3/10)",
+          "answers": [
+            "Electrabel"
+          ],
+          "points": 15,
+          "media": "media/22.jpg"
+        },
+        {
+          "prompt": "Slogans publicitaires célèbres (4/10)",
+          "answers": [
+            "Vanden Borre"
+          ],
+          "points": 15,
+          "media": "media/23.jpg"
+        },
+        {
+          "prompt": "Slogans publicitaires célèbres (5/10)",
+          "answers": [
+            "De Standaard"
+          ],
+          "points": 15,
+          "media": "media/24.jpg"
+        },
+        {
+          "prompt": "Slogans publicitaires célèbres (6/10)",
+          "answers": [
+            "Base"
+          ],
+          "points": 15,
+          "media": "media/25.jpg"
+        },
+        {
+          "prompt": "Slogans publicitaires célèbres (7/10)",
+          "answers": [
+            "Bank van de post"
+          ],
+          "points": 15,
+          "media": "media/26.jpg"
+        },
+        {
+          "prompt": "Slogans publicitaires célèbres (8/10)",
+          "answers": [
+            "Opel"
+          ],
+          "points": 15,
+          "media": "media/27.jpg"
+        },
+        {
+          "prompt": "Slogans publicitaires célèbres (9/10)",
+          "answers": [
+            "Center Parcs"
+          ],
+          "points": 15,
+          "media": "media/28.jpg"
+        },
+        {
+          "prompt": "Slogans publicitaires célèbres (10/10)",
+          "answers": [
+            "Joe FM"
+          ],
+          "points": 15,
+          "media": "media/29.jpg"
+        },
+        {
+          "prompt": "Présidents des États-Unis (1/10)",
+          "answers": [
+            "George Bush"
+          ],
+          "points": 15,
+          "media": "media/30.jpg"
+        },
+        {
+          "prompt": "Présidents des États-Unis (2/10)",
+          "answers": [
+            "Ronald Reagan"
+          ],
+          "points": 15,
+          "media": "media/31.jpg"
+        },
+        {
+          "prompt": "Présidents des États-Unis (3/10)",
+          "answers": [
+            "Abraham Lincoln"
+          ],
+          "points": 15,
+          "media": "media/32.jpg"
+        },
+        {
+          "prompt": "Présidents des États-Unis (4/10)",
+          "answers": [
+            "Harry Truman"
+          ],
+          "points": 15,
+          "media": "media/33.jpg"
+        },
+        {
+          "prompt": "Présidents des États-Unis (5/10)",
+          "answers": [
+            "Richard Nixon"
+          ],
+          "points": 15,
+          "media": "media/34.jpg"
+        },
+        {
+          "prompt": "Présidents des États-Unis (6/10)",
+          "answers": [
+            "Barack Obama"
+          ],
+          "points": 15,
+          "media": "media/35.jpg"
+        },
+        {
+          "prompt": "Présidents des États-Unis (7/10)",
+          "answers": [
+            "John Kennedy"
+          ],
+          "points": 15,
+          "media": "media/36.jpg"
+        },
+        {
+          "prompt": "Présidents des États-Unis (8/10)",
+          "answers": [
+            "George Washington"
+          ],
+          "points": 15,
+          "media": "media/37.jpg"
+        },
+        {
+          "prompt": "Présidents des États-Unis (9/10)",
+          "answers": [
+            "Bill Clinton"
+          ],
+          "points": 15,
+          "media": "media/38.jpg"
+        },
+        {
+          "prompt": "Présidents des États-Unis (10/10)",
+          "answers": [
+            "George Bush"
+          ],
+          "points": 15,
+          "media": "media/39.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Mémoire collective",
+      "questions": [
+        {
+          "prompt": "Quels sont les cinq mots-clés associés à cet extrait ?",
+          "answers": [
+            "Al Gore",
+            "Une vérité qui dérange",
+            "Prix Nobel de la paix",
+            "2006",
+            "Réchauffement climatique"
+          ],
+          "points": 10,
+          "media": "media/ch1.mp4"
+        },
+        {
+          "prompt": "Quels sont les cinq mots-clés associés à cet extrait ?",
+          "answers": [
+            "Geert Wilders",
+            "Fitna",
+            "Parti pour la liberté (PVV)",
+            "2008",
+            "Anti-Coran"
+          ],
+          "points": 10,
+          "media": "media/ch2.mp4"
+        },
+        {
+          "prompt": "Quels sont les cinq mots-clés associés à cet extrait ?",
+          "answers": [
+            "Steve Jobs",
+            "Apple",
+            "iPad",
+            "Écran tactile",
+            "Livres"
+          ],
+          "points": 10,
+          "media": "media/ch3.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Finale",
+      "questions": [
+        {
+          "prompt": "Nommez le plus haut sommet de chaque continent.",
+          "answers": [
+            "Everest",
+            "Mount McKinley",
+            "Aconcagua",
+            "Kilimandjaro",
+            "Elbrouz"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Citez cinq émissions présentées par Bruno Wyndaele.",
+          "answers": [
+            "Beste Vrienden",
+            "Eeuwige Roem",
+            "De Premiejagers",
+            "De Slimste Mens",
+            "De Laatste Show"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que savez-vous sur Frank De Winne ?",
+          "answers": [
+            "Belge",
+            "Astronaute",
+            "ISS",
+            "Vicomte",
+            "Lena Clarke"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que savez-vous sur Studio 100 ?",
+          "answers": [
+            "Hans Bourlon",
+            "Gert Verhulst",
+            "Plopsaland",
+            "Samson en Gert",
+            "Enfants"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Quels moments forts du sport belge Sporza a-t-elle retenus pour la période avant 2006 ?",
+          "answers": [
+            "Boonen champion du monde",
+            "Médaille d’or de Hellebaut",
+            "Championnats d’Europe d’athlétisme 2006",
+            "Stefan Everts x10",
+            "Devolder au Tour des Flandres"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que savez-vous sur Jack l’Éventreur ?",
+          "answers": [
+            "Tueur en série",
+            "XIXe siècle",
+            "Prostituées",
+            "Jamais identifié",
+            "Londres"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Citez les cinq plus grands Belges du classement flamand.",
+          "answers": [
+            "Père Damien",
+            "Paul Janssen",
+            "Eddy Merckx",
+            "Ambiorix",
+            "Adolf Daens"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que savez-vous sur Dick Norman ?",
+          "answers": [
+            "Big Dick",
+            "Belge",
+            "Joueur de tennis",
+            "Double",
+            "Grand"
+          ],
+          "points": 20
+        }
+      ]
+    }
+  ]
+}

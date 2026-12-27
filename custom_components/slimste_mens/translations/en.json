@@ -1,10 +1,10 @@
 {
-  "title": "De slimste mens ter wereld",
+  "title": "The smartest in the world",
   "config": {
     "step": {
       "user": {
-        "title": "De slimste mens ter wereld",
-        "description": "Add the Quizmaster and TV dashboards. A sample game will be installed if the games folder is empty. Refresh your browser after setup."
+        "title": "The smartest in the world",
+        "description": "Add the Quizmaster and TV dashboards and a sample quiz. Refresh your browser after setup."
       }
     },
     "abort": {

@@ -4,12 +4,10 @@ from homeassistant.components import frontend
 from homeassistant.components.lovelace.const import LOVELACE_DATA
 from homeassistant.components.lovelace.dashboard import LovelaceYAML
 
+from .language import TITLES, system_language
+
 RESOURCE = "/slimste_mens/cards.js"
-MODULE = RESOURCE + "?v=1.2.25&source=slimste_mens"
-PANELS = {
-    "host": ("Quizmaster", "mdi:microphone"),
-    "tv": ("De slimste mens ter wereld TV", "mdi:television-play"),
-}
+MODULE = RESOURCE + "?v=2.0.5&source=slimste_mens"
 
 
 class Dashboards:
@@ -42,14 +40,20 @@ class Dashboards:
                 self.resource = {"type": "module", "url": MODULE}
                 items.append(self.resource)
 
-        for key, (title, icon) in PANELS.items():
+        language = system_language(self.hass)
+        panels = {
+            "host": ("Animateur" if language == "fr" else "Quizmaster", "mdi:microphone"),
+            "tv": (f"{TITLES[language]} TV", "mdi:television-play"),
+        }
+        for key, (title, icon) in panels.items():
             path = f"slimste-mens-{key}"
             if path in self.lovelace.dashboards or frontend.async_panel_exists(self.hass, path):
                 continue  # Preserve existing user-configured dashboards.
+            suffix = f"_{language}" if language == "fr" or (language == "en" and key == "tv") else ""
             config = {
                 "mode": "yaml", "icon": icon, "title": title,
                 "show_in_sidebar": True, "require_admin": key == "host",
-                "filename": f"custom_components/slimste_mens/{key}.yaml",
+                "filename": f"custom_components/slimste_mens/{key}{suffix}.yaml",
             }
             dashboard = LovelaceYAML(self.hass, path, config)
             self.lovelace.dashboards[path] = self.panels[path] = dashboard

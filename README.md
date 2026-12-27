@@ -1,8 +1,10 @@
 # De slimste mens ter wereld for Home Assistant
 
-**Nederlands** · [English](#english)
+**Nederlands** · [English](#english) · [Français](#français)
 
 ## Nederlands
+
+Bij **Nieuw spel** staat **Taal voor quizmaster en spelers** standaard op de taal van de gekozen spelset. Kies eerst de spelset en pas daarna de taal aan. De keuze geldt voor het quizmasterscherm en alle spelersschermen, ook via Cast, en blijft bewaard bij een herstart. De vragen en antwoorden blijven in de taal van de spelset. De oorspronkelijke Quiz 1–7 gebruiken Nederlands. Voor eigen spelsets kun je in `game.json` de taal instellen met `"language": "nl"`, `"en"` of `"fr"`. Zonder taalinstelling geldt de systeemtaal. Die bepaalt ook de dashboardnamen en de taal van de ingebouwde quiz. Herlaad de integratie na een wijziging van de systeemtaal.
 
 Speel **De slimste mens ter wereld** met één tot zes spelers of teams via Home Assistant. De quizmaster bedient het spel op een eigen scherm. Op de tv zien de spelers de vragen, de tussenstand en de antwoorden die de quizmaster onthult.
 
@@ -49,6 +51,8 @@ Als de map met spelsets leeg is, kopieert de integratie de demo naar `/config/sl
 Home Assistant bewaart de sessie. Na een herstart gaat het spel verder als de mapnaam en de inhoud van `game.json` gelijk zijn gebleven. Een lopende klok telt tijdens de herstart door.
 
 #### Spelregels voor Quizavond en Quiz 1–7
+
+Quiz 1–7 hebben elk drie versies. Kies bij **Nieuw spel** de oorspronkelijke titel voor Nederlands of de versie met **English** of **Français**. Bewaar `game.json`, `game.en.json` en `game.fr.json` samen in de map van de quiz, naast de gedeelde map `media`. Kies **Spelsets opnieuw inlezen** nadat je de bestanden hebt toegevoegd.
 
 Iedere speler begint met 60 seconden. Bestaande spelsets behouden hun eigen `start_seconds`. Bij een spel op tijd herkent de quiz onderstaande rondenamen, ook als je 3-6-9 overslaat. De regels volgen de [beschrijving van de spelronden](https://nl.wikipedia.org/wiki/De_slimste_mens#Spelronden).
 
@@ -98,6 +102,10 @@ Het tv-dashboard gebruikt een aangepaste kaart die het hele scherm vult. Control
 Gebruik bij voorkeur korte MP4-fragmenten met H.264. De tv probeert eerst met geluid af te spelen en daarna zonder geluid als de browser dit blokkeert. Klik op de video op het spelersscherm om het geluid aan of uit te zetten. Vóór de vraag kan de quizmaster het filmpje zonder geluid bekijken. **Herhaal video op TV** start het filmpje opnieuw op beide schermen. Test beeld en geluid op de ontvanger vóór de quiz.
 
 ### Een spelset maken en delen
+
+Kies **Nieuw spel → Nieuwe spelset maken**. Kies per ronde een **Rondetype** en pas het aantal vragen aan. De spelset Quizavond bepaalt de standaardwaarden. Voor Galerij voeg je foto’s toe in reeksen van tien. Bij Puzzel vul je per antwoord vier aanwijzingen in. Het spel mengt ze bij het opslaan. Kies **Vrije ronde** voor een eigen naam en één tot zes antwoorden per vraag, één per regel. Kies 0 startseconden voor punten of een positieve waarde voor een spelersklok. **Spelset opslaan** maakt een nieuwe map en selecteert de set. De huidige sessie loopt door tot je **Start spel** kiest. De uploadlimiet is 512 MB per spel en kan op je server lager liggen.
+
+#### Handmatig via bestanden
 
 Kopieer [quizavond](slimste_mens/games/quizavond) naar een nieuwe map onder `/config/slimste_mens/games/`. Elke spelmap bevat een UTF-8-bestand `game.json` en eventueel lokale media. Zet voor dit voorbeeld de afbeelding in `family/media/map.png` en de volgende tekst in `family/game.json`.
 
@@ -166,11 +174,13 @@ Open voor een praktijktest beide dashboards. Ken een antwoord toe, wissel van sp
 
 ## English
 
-This unofficial Dutch-language quiz for Home Assistant supports one to six players or teams. The Quizavond demo is designed for three players, each starting with 60 seconds. It includes 15 opening questions, three Open deur clips, three puzzles, three galleries of ten pictures, three Collectief geheugen clips and ten questions for the final duel.
+**The smartest in the world** for Home Assistant supports one to six players or teams. The Quiz night demo is designed for three players, each starting with 60 seconds. It includes 15 opening questions, three Open deur clips, three puzzles, three galleries of ten pictures, three Collectief geheugen clips and ten questions for the final duel.
 
 ![Player screen](docs/clues.png)
 
 [Quizmaster](docs/live-host.png) · [Answers](docs/tv.png) · [Picture round](docs/picture.png) · [Scores](docs/scores.png) · [Title screen](docs/title.png)
+
+In **New game**, **Language for quizmaster and players** defaults to the language of the selected quiz. Choose the set first, then change the language if needed. The selection applies to the quizmaster and all player screens, including Cast, and survives a restart. Questions and answers stay in the language of the set. The original Quiz 1–7 use Dutch. New sets created in the editor inherit the creator’s profile language. For custom sets, add `"language": "nl"`, `"en"` or `"fr"` to `game.json` to set the default language for both screens. Untagged single-language sets, dashboard names and the built-in demo use the system language. Reload the integration after changing the system language. Unsupported languages fall back to English.
 
 ### Install from the UI
 
@@ -178,13 +188,13 @@ Use Home Assistant 2026.1 or later with the frontend and Lovelace enabled. The i
 
 1. Once this version is available on GitHub, open **Marketplace → ⋮ → Custom repositories**. Add `https://github.com/myTselectionPublic/SlimsteMensHA` as an **Integration**. See the [HACS instructions](https://www.hacs.xyz/docs/faq/custom_repositories/) or click on the link below:
   - [![Open your Home Assistant instance and open the repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg?style=flat-square)](https://my.home-assistant.io/redirect/hacs_repository/?owner=myTselectionPublic&repository=SlimsteMensHA&category=integration)
-3. In Marketplace, download **De slimste mens ter wereld** and restart Home Assistant. For a local ZIP install, skip HACS and copy just the included `custom_components/slimste_mens` folder into `/config/custom_components/` before restarting.
-3. Go to **Settings → Devices & services → Add integration** and search for **De slimste mens ter wereld**. Confirm with **Submit**. In Dutch, use **Instellingen → Apparaten & diensten → Integratie toevoegen** and **Verzend**.
-5. Refresh the browser. The sidebar now contains **Quizmaster** at `/slimste-mens-host/regie` for administrators and **De slimste mens ter wereld TV** at `/slimste-mens-tv/spel` for players. The integration registers the JavaScript module and both views automatically. No YAML edits are needed.
+3. In Marketplace, download **The smartest in the world** and restart Home Assistant. For a local ZIP install, skip HACS and copy just the included `custom_components/slimste_mens` folder into `/config/custom_components/` before restarting.
+3. Go to **Settings → Devices & services → Add integration** and search for **The smartest in the world**. Confirm with **Submit**. In Dutch, use **Instellingen → Apparaten & diensten → Integratie toevoegen** and **Verzend**.
+5. Refresh the browser. The sidebar now contains **Quizmaster** at `/slimste-mens-host/regie` for administrators and **The smartest in the world TV** at `/slimste-mens-tv/spel` for players. The integration registers the JavaScript module and both views automatically. No YAML edits are needed.
 
 [View the setup dialog](docs/install.png)
 
-At startup the integration installs or updates `/config/slimste_mens/games/quizavond`, even alongside other games. It replaces only a verified, unmodified demo. Changing questions or media, adding files or removing a file preserves your copy. In that case **Nieuw spel** lists the current bundled version separately as **Quizavond (demo)**. Other game folders are never updated. If you delete the demo folder, the next startup recreates it.
+At startup the integration installs or updates `/config/slimste_mens/games/quizavond`, even alongside other games. It replaces only a verified, unmodified demo. Changing questions or media, adding files or removing a file preserves your copy. In that case **New game** lists the current bundled version separately as **Quiz night (demo)**. Other game folders are never updated. If you delete the demo folder, the next startup recreates it.
 
 ### Upgrade
 
@@ -194,41 +204,43 @@ At startup the integration installs or updates `/config/slimste_mens/games/quiza
 ### Play
 
 - The TV stays on the title screen until you select the first player. Throughout **3-6-9**, both screens show questions 1 through 15 with bonus questions 3, 6, 9, 12 and 15 in gold. A white ring marks the current question, including on the standings screen.
-- Click **Nieuw spel**, choose a set, and enter comma-separated names. **Start spel** clears the previous session.
-- **Toon vraag** puts the prompt, clues or media on TV and starts the active player's countdown in timed games, except during 3-6-9 and the video introductions described below. Selecting another player while the question is open transfers the countdown immediately. Use **Pauze** and **Start klok** to pause and resume. The clock stops when all answers are revealed. In points mode, start the shared timer manually.
-- Pick **+10 s · Bram** or the corresponding player button to reveal and score an answer. **Toon** reveals it for free. **Herstel** hides it and reverses the original award, even after a player switch. **Score aanpassen** adds or subtracts a custom amount.
-- **Pas** immediately starts the clock for the eligible player with the least time left. Each player gets one chance per question unless the host manually selects a new player. At zero seconds a player cannot earn more time until a host correction.
-- **Toon tussenstand** shows the round name and scores and pauses the clock. Entering a new round shows the round overview. Choose **Toon vraag** to begin. Only the first 15 questions have a question number.
-- On the last question, **Eindstand** shows the winner or tied players. Home Assistant stores the session in its own storage. A restart restores it when the set folder and the contents of `game.json` still match. A running timer continues through a restart.
+- Click **New game**, choose a set, and enter comma-separated names. **Start game** clears the previous session.
+- **Show question** puts the prompt, clues or media on TV and starts the active player's countdown in timed games, except during 3-6-9 and the video introductions described below. Selecting another player while the question is open transfers the countdown immediately. Use **Pause** and **Start timer** to pause and resume. The clock stops when all answers are revealed. In points mode, start the shared timer manually.
+- Pick **+10 s · Bram** or the corresponding player button to reveal and score an answer. **Reveal** reveals it for free. **Undo** hides it and reverses the original award, even after a player switch. **Adjust score** adds or subtracts a custom amount.
+- **Pass** immediately starts the clock for the eligible player with the least time left. Each player gets one chance per question unless the host manually selects a new player. At zero seconds a player cannot earn more time until a host correction.
+- **Show scores** shows the round name and scores and pauses the clock. Entering a new round shows the round overview. Choose **Show question** to begin. Only the first 15 questions have a question number.
+- On the last question, **Final scores** shows the winner or tied players. Home Assistant stores the session in its own storage. A restart restores it when the set folder and the contents of `game.json` still match. A running timer continues through a restart.
 
-#### Round rules for Quizavond and Quiz 1–7
+#### Round rules for Quiz night and Quiz 1–7
 
-These sets start at 60 seconds per player. Existing installations keep their own `start_seconds` setting. The game recognizes the following round names in timed sets, including sets that skip 3-6-9. The rules follow the [Dutch description of the rounds](https://nl.wikipedia.org/wiki/De_slimste_mens#Spelronden).
+Quiz 1–7 each have three versions. Under **New game**, choose the original title for Dutch or the version marked **English** or **Français**. Keep `game.json`, `game.en.json` and `game.fr.json` together in each quiz folder alongside the shared `media` folder. Choose **Reload question sets** after adding the files. Each version has its own saved game identifier. The original audio and images are shared across languages.
+
+These sets start at 60 seconds per player. Existing installations keep their own `start_seconds` setting. The game recognizes the following round names in timed sets, including sets that skip 3-6-9. All three languages work regardless of the interface language. The rules follow the [Dutch description of the rounds](https://nl.wikipedia.org/wiki/De_slimste_mens#Spelronden).
 
 | Round | Scoring and turns |
 |---|---|
-| 3-6-9 | Select the newcomer first. No countdown. **Fout** passes the same question to the next player in seating order. The answer appears once someone gets it right or everyone has tried. A correct answer retains the turn. Only questions 3, 6, 9, 12 and 15 earn 10 seconds. |
-| Open deur | 20 seconds per correct answer. For video questions the first player’s clock starts when playback ends. |
-| Puzzel | 30 seconds per correct connection. |
-| Galerij | Each set of ten pictures stays with one player. **Pas** skips a picture without revealing its answer. A correct answer earns 15 seconds. Both actions immediately show the next picture while the clock runs. After picture ten, the next eligible player answers any remaining items from memory in any order. **Pas** now hands over to the next player. Neither screen shows pictures during recall. |
-| Collectief geheugen | The first player’s clock starts when the clip ends. Each clip offers 10, 20, 30, 40 and 50 seconds in order of correct answers, across all players. Free reveals consume no bonus. |
-| Finale | Choose **Laatste twee** (lowest two, default), **Eerste twee** (highest two), or a specific pair with time remaining. Once the finale starts, the TV and quizmaster screen show only the two finalists and their remaining time. Both automatically announce the winner when either reaches zero. Use **Toon laatste vraag en antwoorden** to review all answers on both screens, then **Terug naar winnaar** to return to the result. **Start finale** locks the pair. The lower score starts each question. A correct answer takes up to 20 seconds from the opponent. |
+| 3-6-9 | Select the newcomer first. No countdown. **Wrong** passes the same question to the next player in seating order. The answer appears once someone gets it right or everyone has tried. A correct answer retains the turn. Only questions 3, 6, 9, 12 and 15 earn 10 seconds. |
+| Open door / Open deur / Porte ouverte | 20 seconds per correct answer. For video questions the first player’s clock starts when playback ends. |
+| Puzzle / Puzzel | 30 seconds per correct connection. |
+| Gallery / Galerij / Galerie | Each set of ten pictures stays with one player. **Pass** skips a picture without revealing its answer. A correct answer earns 15 seconds. Both actions immediately show the next picture while the clock runs. After picture ten, the next eligible player answers any remaining items from memory in any order. **Pass** now hands over to the next player. Neither screen shows pictures during recall. |
+| Collective memory / Collectief geheugen / Mémoire collective | The first player’s clock starts when the clip ends. Each clip offers 10, 20, 30, 40 and 50 seconds in order of correct answers, across all players. Free reveals consume no bonus. |
+| Final / Finale | Choose **Bottom two** (lowest two, default), **Top two** (highest two), or a specific pair with time remaining. Once the finale starts, the TV and quizmaster screen show only the two finalists and their remaining time. Both automatically announce the winner when either reaches zero. Use **Show last question and answers** to review all answers on both screens, then **Back to winner** to return to the result. **Start final** locks the pair. The lower score starts each question. A correct answer takes up to 20 seconds from the opponent. |
 
-The picture set title stays hidden during recall. After picture ten, choose **Bekijk oplossingen** to end the set, even if some answers are missing. The clock stops and you can review all ten pictures with their answers. **Sluit oplossingen** returns to the standings.
+The picture set title stays hidden during recall. After picture ten, choose **Show solutions** to end the set, even if some answers are missing. The clock stops and you can review all ten pictures with their answers. **Close answers** returns to the standings.
 
-**Video op TV** shows the remaining playback time reported by the TV. The quizmaster video follows the TV's playback position and stays muted. **Pauzeren** and **Hervatten** pause and resume both screens. **Overslaan** ends playback and reveals the current question. The player clock has separate controls.
+**Video on TV** shows the remaining playback time reported by the TV. The quizmaster video follows the TV's playback position and stays muted. **Pause** and **Resume** pause and resume both screens. **Skip** ends playback and reveals the current question. The player clock has separate controls.
 
 Click or drag the progress bar to rewind or fast-forward. Both screens jump to the selected position on release. A paused video stays paused.
 
-**Volume** adjusts video playback on the player screens from 0 to 100%. **Dempen** and **Geluid aan** mute and unmute without changing the selected level. These settings carry over to later clips in the same game. Device volume stays unchanged. If a browser blocks sound, click the video on the player screen.
+**Volume** adjusts video playback on the player screens from 0 to 100%. **Mute** and **Unmute** mute and unmute without changing the selected level. These settings carry over to later clips in the same game. Device volume stays unchanged. If a browser blocks sound, click the video on the player screen.
 
-In Open deur and Collectief geheugen, **Wacht op video** means the game is waiting for playback to finish on a TV or Cast receiver. The first screen to finish starts the clock. Host previews have no effect. If playback fails, fix the video and use **Herhaal video op TV**. **Pas** or selecting a different player immediately starts that player’s clock, even during playback. Questions without a video start immediately.
+In Open deur and Collectief geheugen, **Waiting for video** means the game is waiting for playback to finish on a TV or Cast receiver. The first screen to finish starts the clock. Host previews have no effect. If playback fails, fix the video and use **Replay video on TV**. **Pass** or selecting a different player immediately starts that player’s clock, even during playback. Questions without a video start immediately.
 
 From Open deur through Collectief geheugen, the player with the least positive time starts each round. The host selects subsequent starters and controls media playback and thinking limits. Ties default to seating order. You can select finalists without changing scores. A solo player can finish before Finale. Other round names use the configured reward. Points mode keeps its manual timer.
 
 ### Show the game on TV
 
-Set up [Google Cast](https://www.home-assistant.io/integrations/cast/) and an HTTPS address reachable by the TV. In **Quizmaster → Cast naar TV**, select your screen and press **Cast naar TV**. The browser remembers your last selection. Quizmaster waits up to 30 seconds for the TV to confirm that the game loaded.
+Set up [Google Cast](https://www.home-assistant.io/integrations/cast/) and an HTTPS address reachable by the TV. In **Quizmaster → Cast to TV**, select your screen and press **Cast to TV**. The browser remembers your last selection. Quizmaster waits up to 30 seconds for the TV to confirm that the game loaded.
 
 **Black screen or missing custom cards?** In Home Assistant 2026.8 and later, open **Settings → System → Network → HTTP server → CORS allowed origins**. Keep existing entries and add `https://cast.home-assistant.io` if missing. Save, confirm the settings after the restart and start a fresh Cast session. See the [Home Assistant Cast FAQ on custom cards and CORS](https://cast.home-assistant.io/faq.html#:~:text=Why%20do%20some%20custom%20cards%20not%20work) and [HTTP server settings](https://www.home-assistant.io/integrations/http/).
 
@@ -244,9 +256,13 @@ data:
 
 The TV uses a standard dashboard view with a full-screen custom card. If the card fails to load on Cast, check the resource URL, HTTPS certificate and any custom CORS settings against the [Cast FAQ](https://cast.home-assistant.io/faq.html). As a fallback, open the player URL and cast that browser tab or use HDMI. Double-click the stage for browser full screen. Move the pointer to the top right to find the exit button.
 
-Use short MP4 clips encoded in H.264 for broad compatibility. The TV tries to play with sound, then retries muted if the browser blocks audio. Click the video on the player screen to toggle sound. The host can preview the clip silently before showing the question. **Herhaal video op TV** restarts the clip on both screens. Test codecs and sound on your receiver before game night.
+Use short MP4 clips encoded in H.264 for broad compatibility. The TV tries to play with sound, then retries muted if the browser blocks audio. Click the video on the player screen to toggle sound. The host can preview the clip silently before showing the question. **Replay video on TV** restarts the clip on both screens. Test codecs and sound on your receiver before game night.
 
 ### Create and share a set
+
+Choose **New game → Create a game set**. Select a **Round type** for each round and adjust the question count. Defaults follow Quizavond. Gallery uses sets of ten photos. For Puzzle, enter four clues per answer. The editor shuffles them when saving. Choose **Custom round** for your own name and one to six answers per question, one per line. Set starting seconds to zero for points or use a positive value for player clocks. **Save game set** creates a new folder and selects the set. The current session continues until you start the new game. Media uploads are limited to 512 MB per game and your server may impose a lower limit.
+
+#### Manual file setup
 
 Duplicate [quizavond](slimste_mens/games/quizavond) under `/config/slimste_mens/games/` and rename its folder. Each immediate subfolder contains a UTF-8 `game.json` and optional local media. For example, put `map.png` under `family/media/` and this file at `family/game.json`.
 
@@ -294,7 +310,7 @@ For this optional fallback, Home Assistant needs `ffmpeg` on its PATH with libx2
 
 Use forward slashes and simple filenames with letters, digits, spaces, dots, underscores or hyphens. Keep sets outside `www`. The server sends only revealed answers to player subscriptions and provides temporary signed links for media. Anyone with administrator rights can open the host interface.
 
-Zip just the set folder to share it. The recipient extracts it under `slimste_mens/games`, keeping exactly one folder level before `game.json`. Choose **Nieuw spel → Spelsets opnieuw inlezen**, then reopen **Nieuw spel** to pick the new set. The scan lists invalid sets on the host screen and keeps the current game running. Start a new game to use edited questions.
+Zip just the set folder to share it. The recipient extracts it under `slimste_mens/games`, keeping exactly one folder level before `game.json`. Choose **Nieuw spel → Spelsets opnieuw inlezen**, then reopen **New game** to pick the new set. The scan lists invalid sets on the host screen and keeps the current game running. Start a new game to use edited questions.
 
 ### Verification
 
@@ -310,3 +326,18 @@ node tests/cards.cjs
 For a live check, open both dashboards, reveal a single answer, change players, undo the award, and verify that the two scores match. Cast the TV dashboard and try question 16 for a video and question 22 for a photo in Quizavond. Restart Home Assistant with an unchanged set to check session restoration.
 
 [Back to English](#english) · [Nederlands](#nederlands)
+
+## Français
+
+Dans **Nouvelle partie → Créer un jeu**, choisissez le **Type de manche** et ajustez le nombre de questions. Les valeurs par défaut suivent Quizavond. Pour la Galerie, ajoutez des séries de dix photos. Pour le Puzzle, saisissez quatre indices par réponse. Le jeu les mélange à l’enregistrement. Avec **Manche libre**, choisissez un nom et saisissez une à six réponses par question, une par ligne. Indiquez zéro seconde pour jouer aux points ou une valeur positive pour le chronomètre de chaque joueur. **Enregistrer le jeu** crée un dossier et sélectionne le jeu. La partie en cours continue jusqu’au clic sur **Commencer**. La limite est de 512 Mo par jeu, parfois moins selon le serveur.
+
+Les quiz 1 à 7 existent en trois versions. Dans **Nouvelle partie**, choisissez le titre d’origine pour le néerlandais ou la version marquée **English** ou **Français**. Placez `game.json`, `game.en.json` et `game.fr.json` dans le même dossier que le répertoire `media` de chaque quiz. Cliquez ensuite sur **Recharger les quiz**. Les trois versions utilisent les mêmes images et extraits d’origine.
+
+**Le plus malin du monde** se joue de un à six joueurs ou équipes. Après l’installation, ouvrez **Paramètres → Appareils et services → Ajouter une intégration**. Recherchez **Le plus malin du monde**, validez et actualisez le navigateur.
+
+Dans **Nouvelle partie**, la **Langue de l’animateur et des joueurs** reprend par défaut celle du quiz. Choisissez d’abord le quiz, puis modifiez la langue si nécessaire. Ce choix s’applique à l’écran de l’animateur et à tous les écrans des joueurs, y compris Chromecast, et reste enregistré après un redémarrage. Les questions et les réponses restent dans la langue du quiz. Les quiz 1 à 7 d’origine utilisent le néerlandais. Pour vos propres quiz, indiquez `"language": "fr"`, `"nl"` ou `"en"` dans `game.json`. Par défaut, la langue du système détermine les libellés, les titres partagés et la langue du quiz de démonstration. Après un changement de langue du système, rechargez l’intégration.
+
+1. Ouvrez **Animateur** avec un compte administrateur. Sélectionnez **Nouvelle partie**, puis **Soirée quiz**. Saisissez les noms séparés par des virgules et cliquez sur **Commencer**.
+2. Sur l’écran des joueurs, ouvrez `/slimste-mens-tv/spel` ou choisissez **Caster sur la TV** dans le tableau de bord de l’animateur.
+3. Choisissez le premier joueur et cliquez sur **Afficher la question**. Pour chaque réponse, attribuez le bonus au joueur ou choisissez **Révéler**. **Passer** donne la main au joueur suivant.
+4. Les manches chronométrées reconnaissent les noms **3-6-9**, **Porte ouverte**, **Puzzle**, **Galerie**, **Mémoire collective** et **Finale**. Le tableau des règles en anglais détaille les bonus de chaque manche.

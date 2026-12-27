@@ -2,6 +2,7 @@
 
 from dataclasses import replace
 import hashlib
+import json
 import logging
 from pathlib import Path
 import shutil
@@ -98,7 +99,36 @@ def _install(root, initial):
     return True
 
 
-def initial_packs(root, initial=True):
+def _translate_demo(pack, language):
+    """Translate only the bundled set in memory, retaining the session fingerprint."""
+    catalog = Path(__file__).with_name(f"demo_{language}.json")
+    words = json.loads(catalog.read_text(encoding="utf-8"))
+    clips = catalog.with_name("demo_clips")
+
+    def localized_media(path):
+        if path and path.name.startswith("reeks2-"):
+            picture = catalog.with_name("demo_pictures") / path.name
+            if picture.is_file():
+                return picture
+        if path and path.suffix == ".mp4":
+            translated = clips / f"{language}-{path.name}"
+            if translated.is_file():
+                return translated
+        return path
+
+    questions = [
+        replace(q, category=words[q.category], prompt=words[q.prompt],
+                media=localized_media(q.media),
+                answers=[words[a] for a in q.answers], clues=[words[c] for c in q.clues])
+        for q in pack.questions
+    ]
+    title = words["Quizavond"]
+    if pack.key == ".demo":
+        title += " (démo)" if language == "fr" else " (demo)"
+    return replace(pack, title=title, questions=questions, language=language)
+
+
+def initial_packs(root, initial=True, language="nl"):
     """Expose the current demo even when the editable name is in use."""
     try:
         root.mkdir(exist_ok=True, parents=True)
@@ -115,4 +145,12 @@ def initial_packs(root, initial=True):
             errors.append(f"Quizavond (demo) · {err}")
         else:
             packs[".demo"] = replace(demo, key=".demo", title=f"{demo.title} (demo)")
+    key = "quizavond" if installed else ".demo"
+    if key in packs:
+        packs[key] = replace(packs[key], language="nl")
+    if key in packs and language in ("en", "fr"):
+        try:
+            packs[key] = _translate_demo(packs[key], language)
+        except (OSError, KeyError, ValueError) as err:
+            logging.getLogger(__name__).warning("Cannot translate Quizavond: %s", err)
     return packs, errors

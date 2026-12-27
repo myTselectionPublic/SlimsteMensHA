@@ -1,0 +1,987 @@
+{
+  "title": "Quiz 1 · English",
+  "start_seconds": 60,
+  "rounds": [
+    {
+      "name": "3-6-9",
+      "questions": [
+        {
+          "prompt": "What is the maximum number of children a woman may have in Belgium?",
+          "answers": [
+            "No limit"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What is 12 + 22 − 33?",
+          "answers": [
+            "1"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What is the first wedding anniversary called in Dutch tradition?",
+          "answers": [
+            "Paper anniversary"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Who were shoes with side pockets invented for?",
+          "answers": [
+            "Nudists"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What is the hard tip of a shoelace called?",
+          "answers": [
+            "Aglet"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which digit cannot be written in Roman numerals?",
+          "answers": [
+            "0"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What is the Dutch plural of “luitenant-adjudant”?",
+          "answers": [
+            "Luitenants-adjudanten"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What is a ship’s kitchen called?",
+          "answers": [
+            "Galley"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What does “kroosttrooster” mean in South Africa?",
+          "answers": [
+            "Babysitter"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "In which country can you visit Ayers Rock?",
+          "answers": [
+            "Australia"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which animal’s name comes from “sam andarun” (fire within)?",
+          "answers": [
+            "Salamander"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What is the largest country in South America?",
+          "answers": [
+            "Brazil"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What was Juliet’s surname in Romeo and Juliet?",
+          "answers": [
+            "Capulet"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "If you win won in Korea, what have you won?",
+          "answers": [
+            "Money"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What was New York originally called?",
+          "answers": [
+            "New Amsterdam"
+          ],
+          "points": 10
+        }
+      ]
+    },
+    {
+      "name": "Open door",
+      "questions": [
+        {
+          "prompt": "What do you know about chemistry?",
+          "answers": [
+            "Mendeleev’s periodic table",
+            "Atoms",
+            "Science",
+            "Alchemy"
+          ],
+          "points": 10,
+          "media": "media/od1.mp4"
+        },
+        {
+          "prompt": "What do you know about jellyfish?",
+          "answers": [
+            "Tentacles",
+            "Stings",
+            "Shark Tale",
+            "Urine"
+          ],
+          "points": 10,
+          "media": "media/od2.mp4"
+        },
+        {
+          "prompt": "What do you know about SPAR?",
+          "answers": [
+            "Supermarket",
+            "Colruyt",
+            "Door Eendrachtig Samenwerken Profiteren Allen Regelmatig",
+            "Fir tree"
+          ],
+          "points": 10,
+          "media": "media/od3.mp4"
+        },
+        {
+          "prompt": "What do you know about H&M?",
+          "answers": [
+            "Swedish (Erling Persson)",
+            "Hennes & Mauritz (“hers” and Mauritz Widforss)",
+            "Famous fashion designers (Lagerfeld)",
+            "Since 1947"
+          ],
+          "points": 10,
+          "media": "media/od4.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Puzzle",
+      "questions": [
+        {
+          "prompt": "Find three groups of four words and name the link in each group.",
+          "answers": [
+            "Computer",
+            "Marriage",
+            "William Tell"
+          ],
+          "points": 30,
+          "clues": [
+            "Arrow",
+            "I do",
+            "Screen",
+            "Keyboard",
+            "Ring",
+            "Honeymoon",
+            "Party",
+            "Switzerland",
+            "Apple",
+            "CPU",
+            "Son",
+            "Mouse"
+          ],
+          "groups": [
+            3,
+            2,
+            1,
+            1,
+            2,
+            2,
+            2,
+            3,
+            3,
+            1,
+            3,
+            1
+          ]
+        },
+        {
+          "prompt": "Find three groups of four words and name the link in each group.",
+          "answers": [
+            "Planets",
+            "Toyota cars",
+            "Telenet Shakes"
+          ],
+          "points": 30,
+          "clues": [
+            "Funky",
+            "Venus",
+            "Yaris",
+            "Mars",
+            "iQ",
+            "Silver",
+            "Pluto",
+            "Gold",
+            "Smart",
+            "Aygo",
+            "Auris",
+            "Mercury"
+          ],
+          "groups": [
+            3,
+            1,
+            2,
+            1,
+            2,
+            3,
+            1,
+            3,
+            3,
+            2,
+            2,
+            1
+          ]
+        },
+        {
+          "prompt": "Find three groups of four words and name the link in each group.",
+          "answers": [
+            "Witch",
+            "Pythagoras",
+            "Coca-Cola"
+          ],
+          "points": 30,
+          "clues": [
+            "Sweet",
+            "Broom",
+            "1886",
+            "Pemberton",
+            "Greek",
+            "Stake",
+            "Cat",
+            "Medicine",
+            "180",
+            "Woman",
+            "Maths",
+            "Triangle"
+          ],
+          "groups": [
+            3,
+            1,
+            3,
+            3,
+            2,
+            1,
+            1,
+            3,
+            2,
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "prompt": "Find three groups of four words and name the link in each group.",
+          "answers": [
+            "Hannibal",
+            "Pingu",
+            "Friday"
+          ],
+          "points": 30,
+          "clues": [
+            "South Pole",
+            "Black",
+            "Noot noot",
+            "Elephant",
+            "Ketnet",
+            "Robby",
+            "Eye",
+            "Alps",
+            "General",
+            "Casual",
+            "13th",
+            "Good"
+          ],
+          "groups": [
+            2,
+            3,
+            2,
+            1,
+            2,
+            2,
+            1,
+            1,
+            1,
+            3,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Gallery",
+      "questions": [
+        {
+          "prompt": "Famous numbers (1/10)",
+          "answers": [
+            "53 (Herbie)"
+          ],
+          "points": 15,
+          "media": "media/10.jpg"
+        },
+        {
+          "prompt": "Famous numbers (2/10)",
+          "answers": [
+            "666 (Satan, the Devil)"
+          ],
+          "points": 15,
+          "media": "media/11.jpg"
+        },
+        {
+          "prompt": "Famous numbers (3/10)",
+          "answers": [
+            "007 (James Bond)"
+          ],
+          "points": 15,
+          "media": "media/12.jpg"
+        },
+        {
+          "prompt": "Famous numbers (4/10)",
+          "answers": [
+            "66 (Route 66)"
+          ],
+          "points": 15,
+          "media": "media/13.jpg"
+        },
+        {
+          "prompt": "Famous numbers (5/10)",
+          "answers": [
+            "50 (stars on the US flag)"
+          ],
+          "points": 15,
+          "media": "media/14.jpg"
+        },
+        {
+          "prompt": "Famous numbers (6/10)",
+          "answers": [
+            "101 (Dalmatians)"
+          ],
+          "points": 15,
+          "media": "media/15.jpg"
+        },
+        {
+          "prompt": "Famous numbers (7/10)",
+          "answers": [
+            "3.14 (pi)"
+          ],
+          "points": 15,
+          "media": "media/16.jpg"
+        },
+        {
+          "prompt": "Famous numbers (8/10)",
+          "answers": [
+            "9 (Atomium spheres)"
+          ],
+          "points": 15,
+          "media": "media/17.jpg"
+        },
+        {
+          "prompt": "Famous numbers (9/10)",
+          "answers": [
+            "95 (Windows)"
+          ],
+          "points": 15,
+          "media": "media/18.jpg"
+        },
+        {
+          "prompt": "Famous numbers (10/10)",
+          "answers": [
+            "4 (VT4)"
+          ],
+          "points": 15,
+          "media": "media/19.jpg"
+        },
+        {
+          "prompt": "Famous animals (1/10)",
+          "answers": [
+            "Lassie"
+          ],
+          "points": 15,
+          "media": "media/20.jpg"
+        },
+        {
+          "prompt": "Famous animals (2/10)",
+          "answers": [
+            "Kermit"
+          ],
+          "points": 15,
+          "media": "media/21.jpg"
+        },
+        {
+          "prompt": "Famous animals (3/10)",
+          "answers": [
+            "Snowball (The Simpsons)"
+          ],
+          "points": 15,
+          "media": "media/22.jpg"
+        },
+        {
+          "prompt": "Famous animals (4/10)",
+          "answers": [
+            "Flipper"
+          ],
+          "points": 15,
+          "media": "media/23.jpg"
+        },
+        {
+          "prompt": "Famous animals (5/10)",
+          "answers": [
+            "Scrat (Ice Age)"
+          ],
+          "points": 15,
+          "media": "media/24.jpg"
+        },
+        {
+          "prompt": "Famous animals (6/10)",
+          "answers": [
+            "Paul the Octopus"
+          ],
+          "points": 15,
+          "media": "media/25.jpg"
+        },
+        {
+          "prompt": "Famous animals (7/10)",
+          "answers": [
+            "Jolly Jumper (Lucky Luke)"
+          ],
+          "points": 15,
+          "media": "media/26.jpg"
+        },
+        {
+          "prompt": "Famous animals (8/10)",
+          "answers": [
+            "Donkey (Shrek)"
+          ],
+          "points": 15,
+          "media": "media/27.jpg"
+        },
+        {
+          "prompt": "Famous animals (9/10)",
+          "answers": [
+            "Flounder (The Little Mermaid)"
+          ],
+          "points": 15,
+          "media": "media/28.jpg"
+        },
+        {
+          "prompt": "Famous animals (10/10)",
+          "answers": [
+            "Eeyore (Winnie the Pooh)"
+          ],
+          "points": 15,
+          "media": "media/29.jpg"
+        },
+        {
+          "prompt": "Famous faces from “De Slimste Mens ter Wereld” (1/10)",
+          "answers": [
+            "Linda De Win"
+          ],
+          "points": 15,
+          "media": "media/30.jpg"
+        },
+        {
+          "prompt": "Famous faces from “De Slimste Mens ter Wereld” (2/10)",
+          "answers": [
+            "Erik Van Looy"
+          ],
+          "points": 15,
+          "media": "media/31.jpg"
+        },
+        {
+          "prompt": "Famous faces from “De Slimste Mens ter Wereld” (3/10)",
+          "answers": [
+            "Peter Vandermeersch"
+          ],
+          "points": 15,
+          "media": "media/32.jpg"
+        },
+        {
+          "prompt": "Famous faces from “De Slimste Mens ter Wereld” (4/10)",
+          "answers": [
+            "Bent Van Looy"
+          ],
+          "points": 15,
+          "media": "media/33.jpg"
+        },
+        {
+          "prompt": "Famous faces from “De Slimste Mens ter Wereld” (5/10)",
+          "answers": [
+            "Philippe Geubels"
+          ],
+          "points": 15,
+          "media": "media/34.jpg"
+        },
+        {
+          "prompt": "Famous faces from “De Slimste Mens ter Wereld” (6/10)",
+          "answers": [
+            "Annelies Rutten"
+          ],
+          "points": 15,
+          "media": "media/35.jpg"
+        },
+        {
+          "prompt": "Famous faces from “De Slimste Mens ter Wereld” (7/10)",
+          "answers": [
+            "Maaike Cafmeyer"
+          ],
+          "points": 15,
+          "media": "media/36.jpg"
+        },
+        {
+          "prompt": "Famous faces from “De Slimste Mens ter Wereld” (8/10)",
+          "answers": [
+            "Herman De Croo"
+          ],
+          "points": 15,
+          "media": "media/37.jpg"
+        },
+        {
+          "prompt": "Famous faces from “De Slimste Mens ter Wereld” (9/10)",
+          "answers": [
+            "Lieven Verstraeten"
+          ],
+          "points": 15,
+          "media": "media/38.jpg"
+        },
+        {
+          "prompt": "Famous faces from “De Slimste Mens ter Wereld” (10/10)",
+          "answers": [
+            "Bruno Wyndael"
+          ],
+          "points": 15,
+          "media": "media/39.jpg"
+        },
+        {
+          "prompt": "Hidden messages in logos (1/10)",
+          "answers": [
+            "Ape and lion (Pittsburgh Zoo)"
+          ],
+          "points": 15,
+          "media": "media/40.jpg"
+        },
+        {
+          "prompt": "Hidden messages in logos (2/10)",
+          "answers": [
+            "11 (BigTen)"
+          ],
+          "points": 15,
+          "media": "media/41.jpg"
+        },
+        {
+          "prompt": "Hidden messages in logos (3/10)",
+          "answers": [
+            "Arrow (FedEx)"
+          ],
+          "points": 15,
+          "media": "media/42.jpg"
+        },
+        {
+          "prompt": "Hidden messages in logos (4/10)",
+          "answers": [
+            "Horse and wolf (Zoorganic)"
+          ],
+          "points": 15,
+          "media": "media/43.jpg"
+        },
+        {
+          "prompt": "Hidden messages in logos (5/10)",
+          "answers": [
+            "Cyclist (Tour de France)"
+          ],
+          "points": 15,
+          "media": "media/44.jpg"
+        },
+        {
+          "prompt": "Hidden messages in logos (6/10)",
+          "answers": [
+            "g (Goodwill)"
+          ],
+          "points": 15,
+          "media": "media/45.jpg"
+        },
+        {
+          "prompt": "Hidden messages in logos (7/10)",
+          "answers": [
+            "Eiffel Tower (Lafayette)"
+          ],
+          "points": 15,
+          "media": "media/46.jpg"
+        },
+        {
+          "prompt": "Hidden messages in logos (8/10)",
+          "answers": [
+            "C (Carrefour)"
+          ],
+          "points": 15,
+          "media": "media/47.jpg"
+        },
+        {
+          "prompt": "Hidden messages in logos (9/10)",
+          "answers": [
+            "Bear (Toblerone)"
+          ],
+          "points": 15,
+          "media": "media/48.jpg"
+        },
+        {
+          "prompt": "Hidden messages in logos (10/10)",
+          "answers": [
+            "A to Z (Amazon)"
+          ],
+          "points": 15,
+          "media": "media/49.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Collective memory",
+      "questions": [
+        {
+          "prompt": "What do you know about basketball?",
+          "answers": [
+            "American",
+            "Sport",
+            "NBA",
+            "Basketball hoop",
+            "2 teams of 5"
+          ],
+          "points": 10,
+          "media": "media/ch1.mp4"
+        },
+        {
+          "prompt": "What do you know about Rock Werchter?",
+          "answers": [
+            "Torhout-Werchter",
+            "Since 1974",
+            "Pyramid Marquee",
+            "Herman Schueremans",
+            "Best in the world"
+          ],
+          "points": 10,
+          "media": "media/ch2.mp4"
+        },
+        {
+          "prompt": "What do you know about winter tyres?",
+          "answers": [
+            "Softer rubber",
+            "Compulsory in Germany",
+            "20% shorter braking distance",
+            "Better below 7°C",
+            "Snow and rain"
+          ],
+          "points": 10,
+          "media": "media/ch3.mp4"
+        },
+        {
+          "prompt": "What do you know about Charles Darwin?",
+          "answers": [
+            "Theory of evolution",
+            "Beagle",
+            "England",
+            "19th century",
+            "Natural selection"
+          ],
+          "points": 10,
+          "media": "media/ch4.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Final",
+      "questions": [
+        {
+          "prompt": "What do you know about Bernini?",
+          "answers": [
+            "Villa Borghese",
+            "Sculptor",
+            "Apollo and Daphne",
+            "St Peter’s Square",
+            "Aeneas, Anchises and Ascanius"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Andy Warhol?",
+          "answers": [
+            "Screen prints",
+            "Marilyn",
+            "Sleep",
+            "American",
+            "Campbell’s soup can"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about World War II?",
+          "answers": [
+            "1940–1945",
+            "Führer",
+            "SS",
+            "Germany",
+            "Allies"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Frankenstein?",
+          "answers": [
+            "Horror film",
+            "Mary Shelley",
+            "Monster",
+            "1818 / 1831",
+            "English writer"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Bambi?",
+          "answers": [
+            "Disney",
+            "White-tailed deer",
+            "Thumper",
+            "Faline",
+            "Hunters"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Asterix and Obelix?",
+          "answers": [
+            "Uderzo and Goscinny",
+            "French",
+            "Comic book",
+            "Gauls",
+            "Dogmatix"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Mount Vesuvius?",
+          "answers": [
+            "Volcano",
+            "Pompeii",
+            "Naples",
+            "AD 79",
+            "Pliny the Younger"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about the Taj Mahal?",
+          "answers": [
+            "White marble",
+            "Mausoleum",
+            "India",
+            "Shah Jahan",
+            "Birth of the 14th child"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about the Yangtze River?",
+          "answers": [
+            "Blue River",
+            "Longest river in Asia",
+            "China",
+            "6,380 km",
+            "Pollution"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about the White House?",
+          "answers": [
+            "America",
+            "President",
+            "Washington D.C.",
+            "20 dollars",
+            "1 November 1800"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about the siesta?",
+          "answers": [
+            "Afternoon nap",
+            "Spain",
+            "2–5 pm",
+            "Sexta, sixth hour",
+            "Tradition"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about samurai?",
+          "answers": [
+            "Japan",
+            "Knight",
+            "Sword",
+            "The Last Samurai (film)",
+            "One who serves"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Finland?",
+          "answers": [
+            "FIN",
+            "Santa Claus",
+            "Helsinki",
+            "Land of a thousand lakes (188,000)",
+            "Scandinavia"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Super Mario?",
+          "answers": [
+            "25 years",
+            "Nintendo",
+            "Video game",
+            "Princess",
+            "Moustache"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Heidi Klum?",
+          "answers": [
+            "Hans and Franz",
+            "Germany",
+            "Next Topmodel",
+            "Test",
+            "Victoria's Secret"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about SOS?",
+          "answers": [
+            "Distress signal",
+            "Morse code",
+            "Save Our Souls",
+            ". . . - - - . . .",
+            "Backronym"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Sophie Marceau?",
+          "answers": [
+            "French",
+            "Actress",
+            "La Boum",
+            "17 November 1966",
+            "Director"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Bishop Vangheluwe?",
+          "answers": [
+            "Roger",
+            "Bruges",
+            "Child abuse",
+            "Westvleteren Abbey",
+            "Léonard"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about David Bowie?",
+          "answers": [
+            "Ziggy Stardust",
+            "British",
+            "Singer",
+            "Space Oddity",
+            "1970s"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Woodstock?",
+          "answers": [
+            "Joe Cocker",
+            "Rock festival",
+            "1969",
+            "400,000 visitors",
+            "Hippies"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about the rock band Genesis?",
+          "answers": [
+            "Peter Gabriel",
+            "Phil Collins",
+            "I Can’t Dance",
+            "Mama",
+            "Drummer"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about the saxophone?",
+          "answers": [
+            "Adolphe Sax",
+            "Belgian",
+            "Wind instrument",
+            "Bill Clinton",
+            "Pink Panther"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Zumba?",
+          "answers": [
+            "Fitness programme",
+            "Latin America",
+            "Craze",
+            "Moving quickly",
+            "Alberto Pérez"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Dr Phil?",
+          "answers": [
+            "American",
+            "Psychologist",
+            "TV presenter",
+            "Moustache",
+            "Oprah Winfrey"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Herman van Veen?",
+          "answers": [
+            "Dutch",
+            "Performer",
+            "Alfred Jodocus Kwak",
+            "Opzij",
+            "14 March 1945"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Alcatel?",
+          "answers": [
+            "Telecom company",
+            "French",
+            "Merger with Lucent",
+            "ADSL",
+            "Space"
+          ],
+          "points": 20
+        }
+      ]
+    }
+  ]
+}

@@ -8,6 +8,8 @@ import tempfile
 import unittest
 from unittest.mock import AsyncMock, Mock, patch
 
+from aiohttp import FormData, web
+from aiohttp.test_utils import TestClient, TestServer
 from aiohttp.web import HTTPNotFound, HTTPServiceUnavailable
 import yaml
 
@@ -31,7 +33,9 @@ with patch.dict("sys.modules", {
 }):
     from custom_components.slimste_mens import Studio, MediaView, video_ended, video_progress, cast, cast_ready, initial_packs, subscribe
     from custom_components.slimste_mens.game import Game
+    from custom_components.slimste_mens.creator import CreateView, KEY_HASS_USER
     from custom_components.slimste_mens import demo_install
+    from custom_components.slimste_mens.language import TITLES, system_language
     from custom_components.slimste_mens.packs import load_packs
     from custom_components.slimste_mens.video import convert_video
 
@@ -614,6 +618,46 @@ class GameTest(unittest.TestCase):
             self.assertNotEqual(convert_video(source, cache), result)
             self.assertEqual(run.call_count, 2)
 
+    def test_quiz_translations(self):
+        for number in range(1, 8):
+            key = f"quiz{number}"
+            original = self.packs[key]
+            for language in ("en", "fr"):
+                translated = self.packs[f".{language}.{key}"]
+                self.assertNotEqual(original.title, translated.title)
+                self.assertNotEqual(original.fingerprint, translated.fingerprint)
+                self.assertEqual(original.start_seconds, translated.start_seconds)
+                game = Game(translated, ["A", "B", "C"])
+                dutch = Game(original, ["A", "B", "C"])
+                self.assertEqual(Game.restore(self.packs, game.save()).pack, translated)
+                for i, (src, dst) in enumerate(zip(original.questions, translated.questions, strict=True)):
+                    with self.subTest(pack=translated.key, question=i+1):
+                        game.state.index = dutch.state.index = i
+                        self.assertEqual(game.rule, dutch.rule)
+                        self.assertEqual(game.reward(), dutch.reward())
+                        self.assertEqual(game.gallery, dutch.gallery)
+                        self.assertNotEqual(src.prompt, dst.prompt)
+                        self.assertEqual(len(src.answers), len(dst.answers))
+                        self.assertEqual(len(src.clues), len(dst.clues))
+                        self.assertEqual(src, replace(dst, category=src.category, prompt=src.prompt,
+                                                     answers=src.answers, clues=src.clues))
+
+    def test_translation_isolation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            folder = root / "family"
+            folder.mkdir()
+            raw = (ROOT / "slimste_mens/games/quiz1/game.json").read_text(encoding="utf-8-sig")
+            data = json.loads(raw)
+            data["rounds"] = data["rounds"][:1]
+            for name in ("game.json", "game.fr.json"):
+                (folder / name).write_text(json.dumps(data))
+            (folder / "game.en.json").write_text("{")
+            packs, errors = load_packs(root)
+            self.assertEqual(list(packs), ["family", ".fr.family"])
+            self.assertEqual(len(errors), 1)
+            self.assertIn("family/game.en.json", errors[0])
+
     def test_pack_isolation(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -638,6 +682,60 @@ class GameTest(unittest.TestCase):
             self.assertEqual(view["path"], path)
             self.assertEqual(view["cards"][0]["type"], "custom:slimste-mens-" + key)
             self.assertEqual(item.get("require_admin", False), key == "host")
+
+    def test_languages(self):
+        component = ROOT / "custom_components/slimste_mens"
+        for language, title in TITLES.items():
+            hass = Mock()
+            hass.config.language = language + "-BE"
+            self.assertEqual(system_language(hass), language)
+            catalog = component / f"translations/{language}.json"
+            strings = json.loads(catalog.read_text(encoding="utf-8"))
+            self.assertEqual(strings["title"], title)
+            self.assertEqual(strings["config"]["step"]["user"]["title"], title)
+            if language == "en":
+                self.assertEqual(strings, json.loads((component / "strings.json").read_text()))
+        hass.config.language = "es"
+        self.assertEqual(system_language(hass), "en")
+        hass.config.language = None
+        self.assertEqual(system_language(hass), "en")
+
+    def test_localized_demo(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            original = Game(self.demo, ["A", "B"])
+            for language, title, first in [
+                ("en", "Quiz night", "The Seine"),
+                ("fr", "Soirée quiz", "La Seine"),
+                ("nl", "Quizavond", "De Seine"),
+            ]:
+                packs, errors = initial_packs(root, language=language)
+                self.assertFalse(errors)
+                self.assertEqual(packs["quizavond"].title, title)
+                self.assertEqual(packs["quizavond"].language, language)
+                restored = Game.restore(packs, original.save())
+                self.assertEqual(restored.pack.questions[0].answers, [first])
+                self.assertEqual(len(restored.pack.questions), len(self.demo.questions))
+                for i, question in enumerate(restored.pack.questions):
+                    restored.state.index = original.state.index = i
+                    self.assertEqual(original.rule, restored.rule)
+                    self.assertEqual(original.reward(), restored.reward())
+                    self.assertEqual(original.gallery, restored.gallery)
+                    self.assertEqual(len(original.question.answers), len(question.answers))
+                    self.assertEqual(len(original.question.clues), len(question.clues))
+                    if question.media and question.media.name != "02.mp4" and question.kind == "video":
+                        self.assertTrue(question.media.is_file())
+                        if language != "nl":
+                            self.assertEqual(question.media.name, f"{language}-{original.question.media.name}")
+                original.state.index = 0
+            file = root / "quizavond/game.json"
+            data = json.loads(file.read_text(encoding="utf-8"))
+            data["rounds"][0]["questions"][0]["prompt"] = "Custom?"
+            file.write_text(json.dumps(data))
+            packs, errors = initial_packs(root, language="fr")
+            self.assertFalse(errors)
+            self.assertEqual(packs["quizavond"].questions[0].prompt, "Custom?")
+            self.assertEqual(packs[".demo"].title, "Soirée quiz (démo)")
 
     def test_ui_install_bundle(self):
         component = ROOT / "custom_components/slimste_mens"
@@ -739,6 +837,100 @@ class GameTest(unittest.TestCase):
 
 
 class AdapterTest(unittest.IsolatedAsyncioTestCase):
+    async def test_player_language_override(self):
+        hass = Mock()
+        hass.config.language = "en"
+        studio = Studio(hass)
+        hass.data = {"slimste_mens": studio}
+        studio.packs, studio.errors = load_packs(ROOT / "slimste_mens/games")
+        defaults = studio.view(True)["set_languages"]
+        self.assertNotIn("player_language", studio.view(True))
+        self.assertEqual(defaults["quiz1"], "nl")
+        self.assertEqual(defaults[".fr.quiz1"], "fr")
+        args = {"pack": "quiz1", "names": ["A", "B"]}
+        await studio.change("start", dict(args, player_language="fr"), 0)
+        self.assertEqual(studio.view(False)["player_language"], "fr")
+        self.assertEqual(studio.view(True)["set_languages"], defaults)
+        self.assertEqual(studio.view(True)["player_language"], "fr")
+        self.assertEqual(studio.game.question, studio.packs["quiz1"].questions[0])
+        saved = studio.game.save()
+        studio.game = Game.restore(studio.packs, saved)
+        self.assertEqual(studio.view(False)["player_language"], "fr")
+        self.assertEqual(studio.view(True)["player_language"], "fr")
+        with self.assertRaises(ValueError):
+            await studio.change("start", dict(args, player_language="xx"), 1)
+        self.assertEqual(studio.view(False)["player_language"], "fr")
+        del saved["session"]["player_language"]
+        studio.game = Game.restore(studio.packs, saved)
+        self.assertEqual(studio.view(False)["player_language"], "nl")
+        await studio.change("start", args, 1)
+        self.assertEqual(studio.view(False)["player_language"], "nl")
+
+    async def test_player_language_follows_set(self):
+        hass = Mock()
+        hass.config.language = "en-US"
+        studio = Studio(hass)
+        studio.packs, studio.errors = load_packs(ROOT / "slimste_mens/games")
+        for prefix, language in [("", "nl"), (".en.", "en"), (".fr.", "fr")]:
+            for number in range(1, 8):
+                pack = studio.packs[f"{prefix}quiz{number}"]
+                studio.game = Game(pack, ["A", "B"])
+                self.assertEqual(studio.view(False)["player_language"], language)
+                self.assertEqual(studio.view(True)["player_language"], language)
+        hass.config.language = "nl-BE"
+        studio.game = Game(replace(pack, language=None), ["A", "B"])
+        self.assertEqual(studio.view(False)["player_language"], "nl")
+
+    async def test_create_set(self):
+        hass = Mock()
+        studio = Studio(hass)
+        studio.packs, studio.errors = {}, []
+        hass.data = {"slimste_mens": studio}
+        hass.async_add_executor_job = asyncio.to_thread
+        view = CreateView(hass)
+        user = Mock(is_admin=False)
+
+        async def handler(request):
+            request[KEY_HASS_USER] = user
+            return await view.post(request)
+
+        app = web.Application()
+        app.router.add_post(view.url, handler)
+        question = {"prompt": "Picture?", "answers": ["A"], "media": True}
+        game = {"title": "Weekend", "rounds": [
+            {"name": "Pictures", "questions": [question]},
+            {"name": "Video", "questions": [dict(question, prompt="Clip?")]}]}
+
+        def upload():
+            form = FormData()
+            form.add_field("game", json.dumps(game))
+            for i, name in enumerate(("01.png", "02.mp4"), 1):
+                source = ROOT / "slimste_mens/games/quizavond/media" / name
+                form.add_field(str(i), source.read_bytes(), filename=name)
+            return form
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            hass.config.path.return_value = tmp
+            async with TestClient(TestServer(app)) as client:
+                self.assertEqual((await client.post(view.url)).status, 403)
+                user.is_admin = True
+                question["answers"] = []
+                self.assertEqual((await client.post(view.url, data=upload())).status, 400)
+                self.assertFalse(list(root.iterdir()))
+                question["answers"] = ["A"]
+                response = await client.post(view.url, data=upload())
+                self.assertEqual(response.status, 201)
+                key = (await response.json())["key"]
+                self.assertIsNone(studio.game)
+                packs, errors = load_packs(root)
+                self.assertFalse(errors)
+                self.assertEqual(packs[key], studio.packs[key])
+                self.assertEqual([q.kind for q in packs[key].questions], ["image", "video"])
+                await studio.change("start", {"pack": key, "names": ["A"]}, studio.revision)
+                self.assertEqual(studio.game.question.media.name, "1.png")
+                self.assertTrue(studio.game.question.media.is_file())
+
     async def test_video_progress_only_reaches_host_without_revision_change(self):
         hass = Mock()
         studio = Studio(hass)

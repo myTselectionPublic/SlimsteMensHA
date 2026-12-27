@@ -1,0 +1,899 @@
+{
+  "title": "Quiz 7 - Rinus (Culture générale) · Français",
+  "start_seconds": 60,
+  "rounds": [
+    {
+      "name": "3-6-9",
+      "questions": [
+        {
+          "prompt": "Comment appelle-t-on un match entre deux équipes de la même ville ou région ?",
+          "answers": [
+            "Derby"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Laquelle des trois chanteuses de K3 Gene Thomas a-t-il épousée ?",
+          "answers": [
+            "Kristel Verbeke, la brune"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Certains disent que la place des femmes est à la cuisine, mais depuis quand les Belges votent-elles aux élections législatives ?",
+          "answers": [
+            "1948"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "À partir de quel âge un dentier était-il intégralement remboursé à l’époque de ce quiz ?",
+          "answers": [
+            "50"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quelle est la dernière consonne en bas à droite d’un clavier AZERTY ?",
+          "answers": [
+            "N, entre le B et la virgule"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Qui a écrit cette première phrase : « Comme ma femme était la pire chienne et la plus sale putain de toute la Belgique, je viens de vivre un divorce assez difficile » ?",
+          "answers": [
+            "Herman Brusselmans, dans De Droogte"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Comment appelle-t-on quelqu’un qui fait de la flatulence un art ?",
+          "answers": [
+            "Pétomane"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Combien de points rapporte la bille rose au snooker ?",
+          "answers": [
+            "6"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quel est le nom frison du saut à la perche au-dessus d’un fossé ?",
+          "answers": [
+            "fierljeppen"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Comment appelle-t-on un habitant de Ninove en néerlandais ?",
+          "answers": [
+            "Ninovieter"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quel insecte peut survivre neuf jours après avoir perdu la tête ?",
+          "answers": [
+            "Un cafard, qui meurt ensuite de faim"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Sergio attribuait à ses excès de boisson un problème « gros comme une grappe de raisin ». De quoi parlait-il ?",
+          "answers": [
+            "Hémorroïdes"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quelle est la monnaie officielle de la Finlande ?",
+          "answers": [
+            "Euro"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quelle joueuse de tennis blonde a dit « Je suis comme le menu d’un restaurant chic, vous pouvez me regarder mais pas vous offrir mes services » ?",
+          "answers": [
+            "Anna Kournikova"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quel ancien cycliste a avoué après 24 ans de mariage avoir d’abord eu un faible pour une autre fille parce qu’elle avait une plus grosse poitrine ?",
+          "answers": [
+            "Eddy Planckaert"
+          ],
+          "points": 10
+        }
+      ]
+    },
+    {
+      "name": "Porte ouverte",
+      "questions": [
+        {
+          "prompt": "Que savez-vous sur la baie de Guantánamo ?",
+          "answers": [
+            "Camp de détention",
+            "Torture",
+            "Cuba",
+            "Gitmo"
+          ],
+          "points": 10,
+          "media": "media/od1.mp4"
+        },
+        {
+          "prompt": "Que savez-vous sur Lien Van de Kelder ?",
+          "answers": [
+            "Actrice",
+            "Zone Stad",
+            "Thuis",
+            "Forte poitrine"
+          ],
+          "points": 10,
+          "media": "media/od2.mp4"
+        },
+        {
+          "prompt": "Que savez-vous sur le KKK ?",
+          "answers": [
+            "Ku Klux Klan",
+            "Raciste",
+            "Croix en feu",
+            "États-Unis"
+          ],
+          "points": 10,
+          "media": "media/od3.mp4"
+        },
+        {
+          "prompt": "Que savez-vous sur les Primitifs flamands ?",
+          "answers": [
+            "Jan van Eyck",
+            "Détail",
+            "XVe siècle",
+            "Hans Memling"
+          ],
+          "points": 10,
+          "media": "media/od4.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Puzzle",
+      "questions": [
+        {
+          "prompt": "Trouvez trois groupes de quatre mots et le lien qui les unit.",
+          "answers": [
+            "Delft",
+            "Aphrodisiaque",
+            "Monopoly"
+          ],
+          "points": 30,
+          "clues": [
+            "Céleri",
+            "Prison",
+            "Stimuler",
+            "Carreaux",
+            "Caisse de communauté",
+            "Bleu",
+            "Jeu",
+            "Pays-Bas",
+            "Huîtres",
+            "Ville",
+            "Sexe",
+            "Départ"
+          ],
+          "groups": [
+            2,
+            3,
+            2,
+            1,
+            3,
+            1,
+            3,
+            1,
+            2,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Trouvez trois groupes de quatre mots et le lien qui les unit.",
+          "answers": [
+            "Kofi Annan",
+            "Eddy Planckaert",
+            "Voyelle (klinker en néerlandais)"
+          ],
+          "points": 30,
+          "clues": [
+            "Pavé",
+            "A",
+            "Paix",
+            "ONU",
+            "E",
+            "Prix Nobel",
+            "Faillite",
+            "Maillot vert",
+            "Négoce de bois",
+            "O",
+            "VTM",
+            "Ghanéen"
+          ],
+          "groups": [
+            3,
+            3,
+            1,
+            1,
+            3,
+            1,
+            2,
+            2,
+            2,
+            3,
+            2,
+            1
+          ]
+        },
+        {
+          "prompt": "Trouvez trois groupes de quatre mots et le lien qui les unit.",
+          "answers": [
+            "Poudre à canon",
+            "Kilt",
+            "Lutin"
+          ],
+          "points": 30,
+          "clues": [
+            "Vêtements pour hommes",
+            "Détonation",
+            "Chinois",
+            "À carreaux",
+            "Écossais",
+            "Mèche",
+            "Rien Poortvliet",
+            "Poudre",
+            "Champignon",
+            "Nu",
+            "Paulus",
+            "Paresseux"
+          ],
+          "groups": [
+            2,
+            1,
+            1,
+            2,
+            2,
+            1,
+            3,
+            1,
+            3,
+            2,
+            3,
+            3
+          ]
+        },
+        {
+          "prompt": "Trouvez trois groupes de quatre mots et le lien qui les unit.",
+          "answers": [
+            "Ajax",
+            "Dire Straits",
+            "Professeur"
+          ],
+          "points": 30,
+          "clues": [
+            "Distrait",
+            "Toge",
+            "Tournesol",
+            "Produit d’entretien",
+            "Sultans",
+            "Guitare",
+            "Émérite",
+            "Britannique",
+            "Johan Cruijff",
+            "ArenA",
+            "Grec",
+            "Groupe pop"
+          ],
+          "groups": [
+            3,
+            3,
+            3,
+            1,
+            2,
+            2,
+            3,
+            2,
+            1,
+            1,
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Galerie",
+      "questions": [
+        {
+          "prompt": "Légumes asiatiques (1/10)",
+          "answers": [
+            "Aubergine"
+          ],
+          "points": 15,
+          "media": "media/10.jpg"
+        },
+        {
+          "prompt": "Légumes asiatiques (2/10)",
+          "answers": [
+            "Avocat"
+          ],
+          "points": 15,
+          "media": "media/11.jpg"
+        },
+        {
+          "prompt": "Légumes asiatiques (3/10)",
+          "answers": [
+            "Chou chinois"
+          ],
+          "points": 15,
+          "media": "media/12.jpg"
+        },
+        {
+          "prompt": "Légumes asiatiques (4/10)",
+          "answers": [
+            "Pak-choï"
+          ],
+          "points": 15,
+          "media": "media/13.jpg"
+        },
+        {
+          "prompt": "Légumes asiatiques (5/10)",
+          "answers": [
+            "Panais"
+          ],
+          "points": 15,
+          "media": "media/14.jpg"
+        },
+        {
+          "prompt": "Légumes asiatiques (6/10)",
+          "answers": [
+            "Cèpe"
+          ],
+          "points": 15,
+          "media": "media/15.jpg"
+        },
+        {
+          "prompt": "Légumes asiatiques (7/10)",
+          "answers": [
+            "Céleri-rave"
+          ],
+          "points": 15,
+          "media": "media/16.jpg"
+        },
+        {
+          "prompt": "Légumes asiatiques (8/10)",
+          "answers": [
+            "Fenouil"
+          ],
+          "points": 15,
+          "media": "media/17.jpg"
+        },
+        {
+          "prompt": "Légumes asiatiques (9/10)",
+          "answers": [
+            "Salsifis"
+          ],
+          "points": 15,
+          "media": "media/18.jpg"
+        },
+        {
+          "prompt": "Légumes asiatiques (10/10)",
+          "answers": [
+            "Chou de Milan"
+          ],
+          "points": 15,
+          "media": "media/19.jpg"
+        },
+        {
+          "prompt": "Pâtes (1/10)",
+          "answers": [
+            "spaghetti"
+          ],
+          "points": 15,
+          "media": "media/20.jpg"
+        },
+        {
+          "prompt": "Pâtes (2/10)",
+          "answers": [
+            "Lasagnes"
+          ],
+          "points": 15,
+          "media": "media/21.jpg"
+        },
+        {
+          "prompt": "Pâtes (3/10)",
+          "answers": [
+            "penne"
+          ],
+          "points": 15,
+          "media": "media/22.jpg"
+        },
+        {
+          "prompt": "Pâtes (4/10)",
+          "answers": [
+            "cannelloni"
+          ],
+          "points": 15,
+          "media": "media/23.jpg"
+        },
+        {
+          "prompt": "Pâtes (5/10)",
+          "answers": [
+            "macaroni"
+          ],
+          "points": 15,
+          "media": "media/24.jpg"
+        },
+        {
+          "prompt": "Pâtes (6/10)",
+          "answers": [
+            "gnocchi"
+          ],
+          "points": 15,
+          "media": "media/25.jpg"
+        },
+        {
+          "prompt": "Pâtes (7/10)",
+          "answers": [
+            "tagliatelle"
+          ],
+          "points": 15,
+          "media": "media/26.jpg"
+        },
+        {
+          "prompt": "Pâtes (8/10)",
+          "answers": [
+            "Tortellini"
+          ],
+          "points": 15,
+          "media": "media/27.jpg"
+        },
+        {
+          "prompt": "Pâtes (9/10)",
+          "answers": [
+            "Fusilli / spirali"
+          ],
+          "points": 15,
+          "media": "media/28.jpg"
+        },
+        {
+          "prompt": "Pâtes (10/10)",
+          "answers": [
+            "Vermicelles"
+          ],
+          "points": 15,
+          "media": "media/29.jpg"
+        },
+        {
+          "prompt": "Poissons (1/10)",
+          "answers": [
+            "Saumon"
+          ],
+          "points": 15,
+          "media": "media/30.jpg"
+        },
+        {
+          "prompt": "Poissons (2/10)",
+          "answers": [
+            "Thon"
+          ],
+          "points": 15,
+          "media": "media/31.jpg"
+        },
+        {
+          "prompt": "Poissons (3/10)",
+          "answers": [
+            "Hareng"
+          ],
+          "points": 15,
+          "media": "media/32.jpg"
+        },
+        {
+          "prompt": "Poissons (4/10)",
+          "answers": [
+            "Sébaste"
+          ],
+          "points": 15,
+          "media": "media/33.jpg"
+        },
+        {
+          "prompt": "Poissons (5/10)",
+          "answers": [
+            "Truite"
+          ],
+          "points": 15,
+          "media": "media/34.jpg"
+        },
+        {
+          "prompt": "Poissons (6/10)",
+          "answers": [
+            "Langoustine"
+          ],
+          "points": 15,
+          "media": "media/35.jpg"
+        },
+        {
+          "prompt": "Poissons (7/10)",
+          "answers": [
+            "Anguille"
+          ],
+          "points": 15,
+          "media": "media/36.jpg"
+        },
+        {
+          "prompt": "Poissons (8/10)",
+          "answers": [
+            "Baudroie"
+          ],
+          "points": 15,
+          "media": "media/37.jpg"
+        },
+        {
+          "prompt": "Poissons (9/10)",
+          "answers": [
+            "Bar"
+          ],
+          "points": 15,
+          "media": "media/38.jpg"
+        },
+        {
+          "prompt": "Poissons (10/10)",
+          "answers": [
+            "Turbot"
+          ],
+          "points": 15,
+          "media": "media/39.jpg"
+        },
+        {
+          "prompt": "Fruits exotiques (1/10)",
+          "answers": [
+            "Figues"
+          ],
+          "points": 15,
+          "media": "media/40.jpg"
+        },
+        {
+          "prompt": "Fruits exotiques (2/10)",
+          "answers": [
+            "Canneberges"
+          ],
+          "points": 15,
+          "media": "media/41.jpg"
+        },
+        {
+          "prompt": "Fruits exotiques (3/10)",
+          "answers": [
+            "Nectarine"
+          ],
+          "points": 15,
+          "media": "media/42.jpg"
+        },
+        {
+          "prompt": "Fruits exotiques (4/10)",
+          "answers": [
+            "Dattes"
+          ],
+          "points": 15,
+          "media": "media/43.jpg"
+        },
+        {
+          "prompt": "Fruits exotiques (5/10)",
+          "answers": [
+            "Grenade"
+          ],
+          "points": 15,
+          "media": "media/44.jpg"
+        },
+        {
+          "prompt": "Fruits exotiques (6/10)",
+          "answers": [
+            "Papaye"
+          ],
+          "points": 15,
+          "media": "media/45.jpg"
+        },
+        {
+          "prompt": "Fruits exotiques (7/10)",
+          "answers": [
+            "Litchi"
+          ],
+          "points": 15,
+          "media": "media/46.jpg"
+        },
+        {
+          "prompt": "Fruits exotiques (8/10)",
+          "answers": [
+            "Physalis / amour en cage"
+          ],
+          "points": 15,
+          "media": "media/47.jpg"
+        },
+        {
+          "prompt": "Fruits exotiques (9/10)",
+          "answers": [
+            "Carambole"
+          ],
+          "points": 15,
+          "media": "media/48.jpg"
+        },
+        {
+          "prompt": "Fruits exotiques (10/10)",
+          "answers": [
+            "Groseille à maquereau"
+          ],
+          "points": 15,
+          "media": "media/49.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Mémoire collective",
+      "questions": [
+        {
+          "prompt": "Quels sont les cinq mots-clés associés à cet extrait ?",
+          "answers": [
+            "Marilyn Monroe",
+            "John F. Kennedy",
+            "Liaison",
+            "Dernière apparition",
+            "New York"
+          ],
+          "points": 10,
+          "media": "media/ch1.mp4"
+        },
+        {
+          "prompt": "Quels sont les cinq mots-clés associés à cet extrait ?",
+          "answers": [
+            "Lugano",
+            "1996",
+            "Mauro Zanetti",
+            "Michel Wuyts",
+            "Lion des Flandres"
+          ],
+          "points": 10,
+          "media": "media/ch2.mp4"
+        },
+        {
+          "prompt": "Quels sont les cinq mots-clés associés à cet extrait ?",
+          "answers": [
+            "Susan Boyle",
+            "Britain's Got Talent",
+            "Simon Cowell",
+            "Les Misérables",
+            "Deuxième place"
+          ],
+          "points": 10,
+          "media": "media/ch3.mp4"
+        },
+        {
+          "prompt": "Quels sont les cinq mots-clés associés à cet extrait ?",
+          "answers": [
+            "1963",
+            "John F. Kennedy",
+            "Guerre froide",
+            "Ich bin ein Berliner",
+            "Rudolph-Wilde-Platz"
+          ],
+          "points": 10,
+          "media": "media/ch4.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Finale",
+      "questions": [
+        {
+          "prompt": "Que savez-vous sur Guillaume Tell ?",
+          "answers": [
+            "Suisse",
+            "Archer",
+            "Pomme",
+            "Fils",
+            "Gessler"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que savez-vous sur Jean-Marie Pfaff ?",
+          "answers": [
+            "Carmen",
+            "El Sympático",
+            "Publicité",
+            "Bayern Munich",
+            "Beveren"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que savez-vous sur Marvin Gaye ?",
+          "answers": [
+            "Chanteur",
+            "Sexual Healing",
+            "Père",
+            "Tué par balle",
+            "Ostende"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que savez-vous sur Marco Polo ?",
+          "answers": [
+            "Venise",
+            "Marchand",
+            "Explorateur",
+            "Chine",
+            "XIIIe siècle"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que savez-vous sur Spirou ?",
+          "answers": [
+            "Fantasio",
+            "Marsupilami",
+            "Spip",
+            "Héros de BD",
+            "Reporter"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que savez-vous sur Ayrton Senna ?",
+          "answers": [
+            "Brésilien",
+            "F1",
+            "Mort dans un accident",
+            "McLaren",
+            "Champion du monde"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que savez-vous sur Frank Sinatra ?",
+          "answers": [
+            "My Way",
+            "New York",
+            "The Voice",
+            "Rat Pack",
+            "Nancy"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que savez-vous sur Freud ?",
+          "answers": [
+            "Psychanalyse",
+            "Vienne",
+            "Rêves",
+            "Carl Gustav Jung",
+            "Complexe d’Œdipe"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que savez-vous sur Plopsaland ?",
+          "answers": [
+            "La Panne",
+            "Studio 100",
+            "Parc d’attractions",
+            "1 mètre",
+            "Meli"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que savez-vous sur Mozart ?",
+          "answers": [
+            "Wolfgang Amadeus",
+            "La Flûte enchantée",
+            "Salieri",
+            "Salzbourg",
+            "Enfant prodige"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que retenez-vous d’AGALEV ?",
+          "answers": [
+            "Anders Gaan Leven",
+            "Luc Versteylen",
+            "Écologie",
+            "Mieke Vogels",
+            "Crise de la dioxine"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que savez-vous sur la légende du roi Arthur ?",
+          "answers": [
+            "Merlin",
+            "Table ronde",
+            "Camelot",
+            "Lancelot",
+            "Excalibur"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que savez-vous sur John McEnroe ?",
+          "answers": [
+            "Joueur de tennis",
+            "Américain",
+            "Coups de colère",
+            "Gaucher",
+            "Commentateur"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que savez-vous sur la guerre sur l’Yser ?",
+          "answers": [
+            "Dixmude",
+            "Première Guerre mondiale",
+            "Ouverture des écluses",
+            "Albert Ier",
+            "Champs de Flandre"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que savez-vous sur Hawaï ?",
+          "answers": [
+            "50e État",
+            "Honolulu",
+            "Archipel",
+            "Surf",
+            "Pearl Harbor"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que savez-vous sur Hugh Hefner ?",
+          "answers": [
+            "Bunnies",
+            "Robe de chambre",
+            "Playboy",
+            "Manoir",
+            "Viagra"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Enterprise et Pathfinder étaient deux modèles d’essai de la NASA. Quelles navettes de la NASA sont allées dans l’espace ?",
+          "answers": [
+            "Columbia",
+            "Challenger",
+            "Discovery",
+            "Endeavour",
+            "Atlantis"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que savez-vous sur Marc Wilmots ?",
+          "answers": [
+            "Diables rouges",
+            "Schalke 04",
+            "Kampfschwein",
+            "Sénateur",
+            "Saint-Trond"
+          ],
+          "points": 20
+        }
+      ]
+    }
+  ]
+}

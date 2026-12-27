@@ -42,6 +42,7 @@ class Pack:
     fingerprint: str
     questions: list[Question]
     start_seconds: int
+    language: str | None = None
 
 
 def label(value, limit):
@@ -74,8 +75,9 @@ def local_file(folder, name, extensions):
     return path
 
 
-def parse_pack(folder):
-    raw = local_file(folder, "game.json", {".json"}).read_bytes()
+def parse_pack(folder, language=None):
+    filename = f"game.{language}.json" if language else "game.json"
+    raw = local_file(folder, filename, {".json"}).read_bytes()
     data = json.loads(raw.decode("utf-8-sig"))
     title = label(data["title"], 60)
     start_seconds = number(data.get("start_seconds", 0), 0, 599)
@@ -103,7 +105,15 @@ def parse_pack(folder):
                 ))
             except (KeyError, ValueError, TypeError) as err:
                 raise ValueError(f"Vraag {len(questions)+1} · {err}") from err
-    return Pack(folder.name, title, hashlib.sha256(raw).hexdigest(), questions, start_seconds)
+    # Hidden folder names are reserved, so translations cannot collide with user sets.
+    key = f".{language}.{folder.name}" if language else folder.name
+    # Keep the original Dutch files and their saved-game fingerprints unchanged.
+    locale = language or data.get("language")
+    if not locale and (re.fullmatch(r"quiz[1-7]", folder.name)
+                       or any((folder / f"game.{code}.json").is_file() for code in ("en", "fr"))):
+        locale = "nl"
+    return Pack(key, title, hashlib.sha256(raw).hexdigest(), questions, start_seconds,
+                locale if locale in ("nl", "en", "fr") else None)
 
 
 def load_packs(root):
@@ -119,9 +129,19 @@ def load_packs(root):
                 continue
             if folder.resolve() != folder:
                 raise ValueError("Gebruik een gewone map")
-            packs[folder.name] = parse_pack(folder)
         except (ValueError, KeyError, TypeError, OSError, RuntimeError) as err:
             errors.append(f"{folder.name} · {err}")
+            continue
+        # A broken translation must not prevent the original or its siblings loading.
+        for language in (None, "en", "fr"):
+            try:
+                if language and not (folder / f"game.{language}.json").exists():
+                    continue
+                pack = parse_pack(folder, language)
+                packs[pack.key] = pack
+            except (ValueError, KeyError, TypeError, OSError, RuntimeError) as err:
+                source = f"{folder.name}/game.{language}.json" if language else folder.name
+                errors.append(f"{source} · {err}")
     if not packs:
         errors.append("Geen spelsets gevonden in slimste_mens/games")
     return packs, errors

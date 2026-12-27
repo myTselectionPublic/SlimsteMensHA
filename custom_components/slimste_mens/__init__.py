@@ -15,8 +15,10 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.storage import Store
 
+from .creator import CreateView
 from .demo_install import initial_packs
 from .game import Game
+from .language import TITLES, system_language
 from .packs import VIDEO_TYPES, number
 from .video import convert_video
 
@@ -44,13 +46,22 @@ class Studio:
     async def scan(self, *, initial=False):
         root = Path(self.hass.config.path(DOMAIN, "games"))
         self.packs, self.errors = await self.hass.async_add_executor_job(
-            initial_packs, root, initial
+            initial_packs, root, initial, system_language(self.hass)
         )
 
     def view(self, host):
         data = self.game.snapshot(host, time()) if self.game else {"screen": "empty"}
+        default_language = system_language(self.hass)
+        # Keep the existing session and WebSocket key for games saved before 2.0.3.
+        if self.game:
+            data["player_language"] = (
+                self.game.state.player_language or self.game.pack.language or default_language
+            )
+        elif not host:
+            data["player_language"] = default_language
         if host:
             data.update(sets={k: p.title for k, p in self.packs.items()},
+                        set_languages={k: p.language or default_language for k, p in self.packs.items()},
                         errors=self.errors, revision=self.revision)
             if data.get("video_live") and self.video_progress:
                 data["playback"] = self.video_progress
@@ -114,7 +125,12 @@ class Studio:
                 key = args.get("pack")
                 if not isinstance(key, str) or key not in self.packs:
                     raise ValueError("Kies een spelset")
-                self.game = Game(self.packs[key], args.get("names"))
+                pack = self.packs[key]
+                language = args.get("player_language", pack.language or system_language(self.hass))
+                if not isinstance(language, str) or language not in TITLES:
+                    raise ValueError("Kies een geldige speltaal")
+                self.game = Game(pack, args.get("names"))
+                self.game.state.player_language = language
             elif action == "video_seek":
                 if not previous_token or not self.video_progress:
                     raise ValueError("Wacht tot de video op de tv geladen is")
@@ -295,6 +311,7 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
         for file in ("cards.js", "title.png")
     ])
     hass.http.register_view(MediaView(hass))
+    hass.http.register_view(CreateView(hass))
     websocket_api.async_register_command(hass, subscribe)
     websocket_api.async_register_command(hass, cast)
     websocket_api.async_register_command(hass, cast_ready)
@@ -312,6 +329,8 @@ async def async_setup_entry(hass: HomeAssistant, entry) -> bool:
     """Activate the shared quiz and add its sidebar views."""
     from .dashboards import Dashboards
 
+    if entry.title in TITLES.values():
+        hass.config_entries.async_update_entry(entry, title=TITLES[system_language(hass)])
     studio = Studio(hass)
     await studio.scan(initial=True)
     studio.game = Game.restore(studio.packs, await studio.store.async_load())

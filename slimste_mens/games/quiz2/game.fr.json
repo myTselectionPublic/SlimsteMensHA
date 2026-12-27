@@ -1,0 +1,987 @@
+{
+  "title": "Quiz 2 · Français",
+  "start_seconds": 60,
+  "rounds": [
+    {
+      "name": "3-6-9",
+      "questions": [
+        {
+          "prompt": "Comment s’appelle le chat de Gargamel ?",
+          "answers": [
+            "Azraël"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Combien de cuillères à café contient une cuillère à soupe ?",
+          "answers": [
+            "4"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quelle est la capitale officielle de la Suisse ?",
+          "answers": [
+            "Pas de capitale officielle, Berne est la ville fédérale"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Chez quel animal le mâle porte-t-il les petits ?",
+          "answers": [
+            "Hippocampe"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Qui a peint les fresques de la chapelle Sixtine au Vatican ?",
+          "answers": [
+            "Michel-Ange"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "De quelle ville Marco Polo était-il originaire ?",
+          "answers": [
+            "Venise"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Qu’est-ce qu’un Hôtel-Dieu en France ?",
+          "answers": [
+            "Hôpital"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Comment s’appelle l’ami de Robinson Crusoé ?",
+          "answers": [
+            "Vendredi"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Sur quel tableau un restaurateur maladroit aurait-il effacé les sourcils ?",
+          "answers": [
+            "La Joconde"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Qui est le personnage principal de « De terugkeer van Bonanza » de Herman Brusselmans ?",
+          "answers": [
+            "Mr Guggenheimer"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Comment dit-on « vent divin » en japonais ?",
+          "answers": [
+            "Kamikaze"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "À quoi correspond Mach 1 ?",
+          "answers": [
+            "Vitesse du son"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quel appareil enregistre les séismes ?",
+          "answers": [
+            "Sismographe"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Qu’obtient-on en croisant un âne et un cheval ?",
+          "answers": [
+            "Bardot"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quel mois la Terre est-elle le plus près du Soleil ?",
+          "answers": [
+            "Janvier"
+          ],
+          "points": 10
+        }
+      ]
+    },
+    {
+      "name": "Porte ouverte",
+      "questions": [
+        {
+          "prompt": "Que savez-vous sur les hippopotames ?",
+          "answers": [
+            "Afrique",
+            "Ne savent pas nager",
+            "Course rapide (30 km/h)",
+            "Sans poils"
+          ],
+          "points": 10,
+          "media": "media/od1.mp4"
+        },
+        {
+          "prompt": "Que savez-vous sur le kiwi (fruit) ?",
+          "answers": [
+            "Chine",
+            "Nouvelle-Zélande",
+            "Zespri",
+            "Fruit"
+          ],
+          "points": 10,
+          "media": "media/od2.mp4"
+        },
+        {
+          "prompt": "Que savez-vous sur Jurassic Park ?",
+          "answers": [
+            "Île",
+            "Michael Crichton",
+            "1990",
+            "Steven Spielberg"
+          ],
+          "points": 10,
+          "media": "media/od3.mp4"
+        },
+        {
+          "prompt": "Que savez-vous sur les chauves-souris ?",
+          "answers": [
+            "Vampire",
+            "Guano",
+            "Écholocalisation",
+            "La nuit"
+          ],
+          "points": 10,
+          "media": "media/od4.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Puzzle",
+      "questions": [
+        {
+          "prompt": "Trouvez trois groupes de quatre mots et le lien qui les unit.",
+          "answers": [
+            "ING",
+            "W817 (Wacht eens even)",
+            "Drapeau"
+          ],
+          "points": 30,
+          "clues": [
+            "W",
+            "Pays-Bas",
+            "Vent",
+            "Orange",
+            "Lion",
+            "Tissu",
+            "Lambert",
+            "Pays",
+            "7",
+            "1",
+            "Mât",
+            "8"
+          ],
+          "groups": [
+            2,
+            1,
+            3,
+            1,
+            1,
+            3,
+            1,
+            3,
+            2,
+            2,
+            3,
+            2
+          ]
+        },
+        {
+          "prompt": "Trouvez trois groupes de quatre mots et le lien qui les unit.",
+          "answers": [
+            "Courant électrique",
+            "Éléphant",
+            "Langages de programmation"
+          ],
+          "points": 30,
+          "clues": [
+            "Mémoire",
+            "Python",
+            "4 genoux",
+            "Trompe",
+            "Java",
+            "Ne saute pas",
+            "Pascal",
+            "COBOL",
+            "Dangereux",
+            "Positif",
+            "Ampère",
+            "Négatif"
+          ],
+          "groups": [
+            2,
+            3,
+            2,
+            2,
+            3,
+            2,
+            3,
+            3,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "prompt": "Trouvez trois groupes de quatre mots et le lien qui les unit.",
+          "answers": [
+            "Lune",
+            "Cendrillon",
+            "Van Gogh"
+          ],
+          "points": 30,
+          "clues": [
+            "Pantoufle",
+            "Croissante",
+            "Satellite",
+            "Mangeur de pommes de terre",
+            "Une oreille",
+            "Belle-mère",
+            "Impressionnisme",
+            "1969",
+            "Javotte",
+            "Pays-Bas",
+            "Anastasie",
+            "Marées"
+          ],
+          "groups": [
+            2,
+            1,
+            1,
+            3,
+            3,
+            2,
+            3,
+            1,
+            2,
+            3,
+            2,
+            1
+          ]
+        },
+        {
+          "prompt": "Trouvez trois groupes de quatre mots et le lien qui les unit.",
+          "answers": [
+            "Kim Clijsters",
+            "Vins",
+            "Systèmes mobiles"
+          ],
+          "points": 30,
+          "clues": [
+            "Lleyton",
+            "Android",
+            "Riesling",
+            "Bourgogne",
+            "Lei",
+            "Brian",
+            "Jada",
+            "Moselle",
+            "webOS",
+            "Bordeaux",
+            "Symbian",
+            "iOS"
+          ],
+          "groups": [
+            1,
+            3,
+            2,
+            2,
+            1,
+            1,
+            1,
+            2,
+            3,
+            2,
+            3,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Galerie",
+      "questions": [
+        {
+          "prompt": "Abréviations (1/10)",
+          "answers": [
+            "Frequently Asked Questions"
+          ],
+          "points": 15,
+          "media": "media/10.jpg"
+        },
+        {
+          "prompt": "Abréviations (2/10)",
+          "answers": [
+            "Japan Victor Company"
+          ],
+          "points": 15,
+          "media": "media/11.jpg"
+        },
+        {
+          "prompt": "Abréviations (3/10)",
+          "answers": [
+            "Mars & Murrie"
+          ],
+          "points": 15,
+          "media": "media/12.jpg"
+        },
+        {
+          "prompt": "Abréviations (4/10)",
+          "answers": [
+            "Hennes & Mauritz"
+          ],
+          "points": 15,
+          "media": "media/13.jpg"
+        },
+        {
+          "prompt": "Abréviations (5/10)",
+          "answers": [
+            "Nederlandstalige Kleinkunst Antwerpen"
+          ],
+          "points": 15,
+          "media": "media/14.jpg"
+        },
+        {
+          "prompt": "Abréviations (6/10)",
+          "answers": [
+            "Schutzstaffel"
+          ],
+          "points": 15,
+          "media": "media/15.jpg"
+        },
+        {
+          "prompt": "Abréviations (7/10)",
+          "answers": [
+            "Video Home System"
+          ],
+          "points": 15,
+          "media": "media/16.jpg"
+        },
+        {
+          "prompt": "Abréviations (8/10)",
+          "answers": [
+            "World Wide Web"
+          ],
+          "points": 15,
+          "media": "media/17.jpg"
+        },
+        {
+          "prompt": "Abréviations (9/10)",
+          "answers": [
+            "Global System for Mobile Communication"
+          ],
+          "points": 15,
+          "media": "media/18.jpg"
+        },
+        {
+          "prompt": "Abréviations (10/10)",
+          "answers": [
+            "Bestuur voor Lichamelijke Opvoeding, Sport en Openluchtleven"
+          ],
+          "points": 15,
+          "media": "media/19.jpg"
+        },
+        {
+          "prompt": "Codes internationaux des plaques d’immatriculation (1/10)",
+          "answers": [
+            "A Autriche"
+          ],
+          "points": 15,
+          "media": "media/20.jpg"
+        },
+        {
+          "prompt": "Codes internationaux des plaques d’immatriculation (2/10)",
+          "answers": [
+            "S Suède"
+          ],
+          "points": 15,
+          "media": "media/21.jpg"
+        },
+        {
+          "prompt": "Codes internationaux des plaques d’immatriculation (3/10)",
+          "answers": [
+            "L Luxembourg"
+          ],
+          "points": 15,
+          "media": "media/22.jpg"
+        },
+        {
+          "prompt": "Codes internationaux des plaques d’immatriculation (4/10)",
+          "answers": [
+            "CH Suisse"
+          ],
+          "points": 15,
+          "media": "media/23.jpg"
+        },
+        {
+          "prompt": "Codes internationaux des plaques d’immatriculation (5/10)",
+          "answers": [
+            "EE Estonie"
+          ],
+          "points": 15,
+          "media": "media/24.jpg"
+        },
+        {
+          "prompt": "Codes internationaux des plaques d’immatriculation (6/10)",
+          "answers": [
+            "PL Pologne"
+          ],
+          "points": 15,
+          "media": "media/25.jpg"
+        },
+        {
+          "prompt": "Codes internationaux des plaques d’immatriculation (7/10)",
+          "answers": [
+            "GR Grèce"
+          ],
+          "points": 15,
+          "media": "media/26.jpg"
+        },
+        {
+          "prompt": "Codes internationaux des plaques d’immatriculation (8/10)",
+          "answers": [
+            "DK Danemark"
+          ],
+          "points": 15,
+          "media": "media/27.jpg"
+        },
+        {
+          "prompt": "Codes internationaux des plaques d’immatriculation (9/10)",
+          "answers": [
+            "AND Andorra"
+          ],
+          "points": 15,
+          "media": "media/28.jpg"
+        },
+        {
+          "prompt": "Codes internationaux des plaques d’immatriculation (10/10)",
+          "answers": [
+            "E Espagne"
+          ],
+          "points": 15,
+          "media": "media/29.jpg"
+        },
+        {
+          "prompt": "Panneaux de signalisation (1/10)",
+          "answers": [
+            "Forte pente"
+          ],
+          "points": 15,
+          "media": "media/30.jpg"
+        },
+        {
+          "prompt": "Panneaux de signalisation (2/10)",
+          "answers": [
+            "Route prioritaire"
+          ],
+          "points": 15,
+          "media": "media/31.jpg"
+        },
+        {
+          "prompt": "Panneaux de signalisation (3/10)",
+          "answers": [
+            "Attention aux personnes âgées"
+          ],
+          "points": 15,
+          "media": "media/32.jpg"
+        },
+        {
+          "prompt": "Panneaux de signalisation (4/10)",
+          "answers": [
+            "Sens unique"
+          ],
+          "points": 15,
+          "media": "media/33.jpg"
+        },
+        {
+          "prompt": "Panneaux de signalisation (5/10)",
+          "answers": [
+            "Passage obligatoire du côté indiqué par la flèche"
+          ],
+          "points": 15,
+          "media": "media/34.jpg"
+        },
+        {
+          "prompt": "Panneaux de signalisation (6/10)",
+          "answers": [
+            "Stationnement interdit"
+          ],
+          "points": 15,
+          "media": "media/35.jpg"
+        },
+        {
+          "prompt": "Panneaux de signalisation (7/10)",
+          "answers": [
+            "Arrêt interdit"
+          ],
+          "points": 15,
+          "media": "media/36.jpg"
+        },
+        {
+          "prompt": "Panneaux de signalisation (8/10)",
+          "answers": [
+            "Fin de toutes les interdictions signalées"
+          ],
+          "points": 15,
+          "media": "media/37.jpg"
+        },
+        {
+          "prompt": "Panneaux de signalisation (9/10)",
+          "answers": [
+            "Route pour automobiles"
+          ],
+          "points": 15,
+          "media": "media/38.jpg"
+        },
+        {
+          "prompt": "Panneaux de signalisation (10/10)",
+          "answers": [
+            "Demi-tour interdit"
+          ],
+          "points": 15,
+          "media": "media/39.jpg"
+        },
+        {
+          "prompt": "Humoristes et artistes de cabaret célèbres (1/10)",
+          "answers": [
+            "Alex Agnew"
+          ],
+          "points": 15,
+          "media": "media/40.jpg"
+        },
+        {
+          "prompt": "Humoristes et artistes de cabaret célèbres (2/10)",
+          "answers": [
+            "Gunter Lamoot"
+          ],
+          "points": 15,
+          "media": "media/41.jpg"
+        },
+        {
+          "prompt": "Humoristes et artistes de cabaret célèbres (3/10)",
+          "answers": [
+            "Geert Hoste"
+          ],
+          "points": 15,
+          "media": "media/42.jpg"
+        },
+        {
+          "prompt": "Humoristes et artistes de cabaret célèbres (4/10)",
+          "answers": [
+            "Jeroen Leenders"
+          ],
+          "points": 15,
+          "media": "media/43.jpg"
+        },
+        {
+          "prompt": "Humoristes et artistes de cabaret célèbres (5/10)",
+          "answers": [
+            "Kamagurka"
+          ],
+          "points": 15,
+          "media": "media/44.jpg"
+        },
+        {
+          "prompt": "Humoristes et artistes de cabaret célèbres (6/10)",
+          "answers": [
+            "Philippe Geubels"
+          ],
+          "points": 15,
+          "media": "media/45.jpg"
+        },
+        {
+          "prompt": "Humoristes et artistes de cabaret célèbres (7/10)",
+          "answers": [
+            "Raf Coppens"
+          ],
+          "points": 15,
+          "media": "media/46.jpg"
+        },
+        {
+          "prompt": "Humoristes et artistes de cabaret célèbres (8/10)",
+          "answers": [
+            "Urbanus"
+          ],
+          "points": 15,
+          "media": "media/47.jpg"
+        },
+        {
+          "prompt": "Humoristes et artistes de cabaret célèbres (9/10)",
+          "answers": [
+            "Wim Helsen"
+          ],
+          "points": 15,
+          "media": "media/48.jpg"
+        },
+        {
+          "prompt": "Humoristes et artistes de cabaret célèbres (10/10)",
+          "answers": [
+            "Wouter Deprez"
+          ],
+          "points": 15,
+          "media": "media/49.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Mémoire collective",
+      "questions": [
+        {
+          "prompt": "Quels sont les cinq mots-clés associés à cet extrait ?",
+          "answers": [
+            "Chili",
+            "69",
+            "33",
+            "Mine de San José",
+            "Capsule"
+          ],
+          "points": 10,
+          "media": "media/ch1.mp4"
+        },
+        {
+          "prompt": "Quels sont les cinq mots-clés associés à cet extrait ?",
+          "answers": [
+            "États-Unis",
+            "Président",
+            "Défaite électorale",
+            "Avantage fiscal",
+            "Maison-Blanche"
+          ],
+          "points": 10,
+          "media": "media/ch2.mp4"
+        },
+        {
+          "prompt": "Quels sont les cinq mots-clés associés à cet extrait ?",
+          "answers": [
+            "Eugène Breynaert",
+            "Le plus regardé sur YouTube",
+            "Man bij hond",
+            "Top Gear",
+            "Liedekerke"
+          ],
+          "points": 10,
+          "media": "media/ch3.mp4"
+        },
+        {
+          "prompt": "Quels sont les cinq mots-clés associés à cet extrait ?",
+          "answers": [
+            "Marilyn Monroe",
+            "John F. Kennedy",
+            "Liaison",
+            "Dernière apparition",
+            "New York"
+          ],
+          "points": 10,
+          "media": "media/ch4.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Finale",
+      "questions": [
+        {
+          "prompt": "Citez les cinq autres verbes attributifs néerlandais en plus de voorkomen, worden, blijken et dunken.",
+          "answers": [
+            "zijn",
+            "blijven",
+            "schijnen",
+            "lijken",
+            "heten"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Citez cinq types d’intelligence.",
+          "answers": [
+            "Linguistique",
+            "Logique",
+            "Musicale",
+            "Spatiale",
+            "Relationnelle"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Citez cinq marques de voitures parmi les plus vendues.",
+          "answers": [
+            "Volkswagen",
+            "Toyota",
+            "Ford",
+            "Peugeot",
+            "Opel"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Citez cinq secrets de longévité.",
+          "answers": [
+            "Parents ayant vécu longtemps",
+            "Bonheur",
+            "Foi",
+            "Intimité",
+            "Nouveaux défis"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Citez cinq raisons de fumer.",
+          "answers": [
+            "Ambiance",
+            "Stress",
+            "Concentration",
+            "Avoir quelque chose en main",
+            "Peur de grossir"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Citez les cinq provinces flamandes.",
+          "answers": [
+            "Anvers",
+            "Limbourg",
+            "Flandre-Orientale",
+            "Brabant flamand",
+            "Flandre-Occidentale"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Citez cinq anciens noms de partis flamands.",
+          "answers": [
+            "Volksunie",
+            "Agalef",
+            "Vlaams Blok",
+            "CVP",
+            "Spirit"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que savez-vous sur la Joconde ?",
+          "answers": [
+            "Paris",
+            "Léonard de Vinci",
+            "Tableau",
+            "Sourire",
+            "Peruggia"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que savez-vous sur Napoléon ?",
+          "answers": [
+            "Waterloo",
+            "1815",
+            "Bonaparte",
+            "Empereur des Français",
+            "Corse"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que savez-vous sur Hugo Claus ?",
+          "answers": [
+            "Euthanasie",
+            "19 mars 2008",
+            "Le Chagrin des Belges",
+            "Suiker",
+            "Auteur"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Citez cinq films célèbres avec Hugh Grant.",
+          "answers": [
+            "Coup de foudre à Notting Hill",
+            "Mickey les yeux bleus",
+            "Le Journal de Bridget Jones",
+            "Love Actually",
+            "Quatre mariages et un enterrement"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Citez cinq stations de radio de la VRT en plus de Studio Brussel.",
+          "answers": [
+            "Radio1",
+            "Radio2",
+            "MNM",
+            "Klara",
+            "RVI"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que savez-vous sur l’OTAN ?",
+          "answers": [
+            "Organisation du traité de l’Atlantique nord",
+            "Coopération militaire",
+            "Après la Seconde Guerre mondiale",
+            "Bruxelles",
+            "Rasmussen"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que savez-vous sur Super Mario ?",
+          "answers": [
+            "25 ans",
+            "Nintendo",
+            "Jeu vidéo",
+            "Princesse",
+            "Moustache"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que savez-vous sur Heidi Klum ?",
+          "answers": [
+            "Hans et Franz",
+            "Allemagne",
+            "Next Topmodel",
+            "Test",
+            "Victoria's Secret"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que savez-vous sur SOS ?",
+          "answers": [
+            "Signal de détresse",
+            "Code Morse",
+            "Save Our Souls",
+            ". . . - - - . . .",
+            "Rétroacronyme"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que savez-vous sur Sophie Marceau ?",
+          "answers": [
+            "Française",
+            "Actrice",
+            "La Boum",
+            "17 novembre 1966",
+            "Réalisatrice"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que savez-vous sur Herman van Veen ?",
+          "answers": [
+            "Néerlandais",
+            "Artiste",
+            "Alfred Jodocus Kwak",
+            "Opzij",
+            "14 mars 1945"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que savez-vous sur David Bowie ?",
+          "answers": [
+            "Ziggy Stardust",
+            "Britannique",
+            "Chanteur",
+            "Space Oddity",
+            "Années 1970"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que savez-vous sur Woodstock ?",
+          "answers": [
+            "Joe Cocker",
+            "Festival de rock",
+            "1969",
+            "400 000 visiteurs",
+            "Hippies"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que savez-vous sur le groupe de rock Genesis ?",
+          "answers": [
+            "Peter Gabriel",
+            "Phil Collins",
+            "I Can’t Dance",
+            "Mama",
+            "Batteur"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que savez-vous sur le saxophone ?",
+          "answers": [
+            "Adolphe Sax",
+            "Belge",
+            "Instrument à vent",
+            "Bill Clinton",
+            "Panthère rose"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que savez-vous sur la Zumba ?",
+          "answers": [
+            "Programme de fitness",
+            "Amérique latine",
+            "Engouement",
+            "Bouger vite",
+            "Alberto Pérez"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que savez-vous sur le Dr Phil ?",
+          "answers": [
+            "Américain",
+            "Psychologue",
+            "Présentateur télé",
+            "Moustache",
+            "Oprah Winfrey"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que savez-vous sur l’évêque Vangheluwe ?",
+          "answers": [
+            "Roger",
+            "Bruges",
+            "Maltraitance d’enfants",
+            "Abbaye de Westvleteren",
+            "Léonard"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que savez-vous sur Alcatel ?",
+          "answers": [
+            "Entreprise de télécommunications",
+            "Française",
+            "Fusion avec Lucent",
+            "ADSL",
+            "Space"
+          ],
+          "points": 20
+        }
+      ]
+    }
+  ]
+}

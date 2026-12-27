@@ -1,0 +1,877 @@
+{
+  "title": "Quiz 6 - Rinus (Cinéma) · Français",
+  "start_seconds": 60,
+  "rounds": [
+    {
+      "name": "3-6-9",
+      "questions": [
+        {
+          "prompt": "Quel numéro porte Choupette dans Un amour de Coccinelle ?",
+          "answers": [
+            "53"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Selon la rumeur, quelle particularité physique Marilyn Monroe aurait-elle eue à la naissance ?",
+          "answers": [
+            "Six orteils"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Qui a rendu célèbre la réplique « All Righty Then » ?",
+          "answers": [
+            "Ace Ventura"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Sur quel continent se déroule Les dieux sont tombés sur la tête ?",
+          "answers": [
+            "Afrique"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Comment s’appelle la prison de haute sécurité dans Rock ?",
+          "answers": [
+            "Alcatraz"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Qui a composé la musique du film Le Bon, la Brute et le Truand ?",
+          "answers": [
+            "Ennio Morricone"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Sous quel autre nom connaissez-vous Camille Javal ?",
+          "answers": [
+            "Brigitte Bardot"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Qui a réalisé Mission : Impossible ?",
+          "answers": [
+            "Brian De Palma"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quel métier Bruce Willis exerçait-il autrefois ?",
+          "answers": [
+            "Patron de bar"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Comment s’appelle la poupée dans laquelle le tueur en série Charles Lee Ray est emprisonné ?",
+          "answers": [
+            "Chucky"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Qu’est-ce que la Panthère rose dans le film du même nom ?",
+          "answers": [
+            "Diamant"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quel est le sujet du film U-571 ?",
+          "answers": [
+            "Un sous-marin"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quel chanteur a vu sa carrière relancée par Tant qu’il y aura des hommes ?",
+          "answers": [
+            "Frank Sinatra, qui ne chante pas dans le film"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Qui joue le président américain dans Air Force One ?",
+          "answers": [
+            "Harrison Ford"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Qui partage l’affiche de Double Team avec Jean-Claude Van Damme ?",
+          "answers": [
+            "Dennis Rodman, alors le mauvais garçon de la NBA"
+          ],
+          "points": 10
+        }
+      ]
+    },
+    {
+      "name": "Porte ouverte",
+      "questions": [
+        {
+          "prompt": "Quels sont les quatre mots-clés associés à cet extrait de film ?",
+          "answers": [
+            "Simba",
+            "Elton John",
+            "Mufasa",
+            "Oscar de la musique"
+          ],
+          "points": 10,
+          "media": "media/od1.mp4"
+        },
+        {
+          "prompt": "Quels sont les quatre mots-clés associés à cet extrait de film ?",
+          "answers": [
+            "Coup de foudre à Notting Hill",
+            "Hugh Grant",
+            "Whoops-a-daisies",
+            "Ronan Keating"
+          ],
+          "points": 10,
+          "media": "media/od2.mp4"
+        },
+        {
+          "prompt": "Quels sont les quatre mots-clés associés à cet extrait de film ?",
+          "answers": [
+            "Le Dictateur",
+            "1940",
+            "Charlie Chaplin",
+            "Comédie"
+          ],
+          "points": 10,
+          "media": "media/od3.mp4"
+        },
+        {
+          "prompt": "Quels sont les quatre mots-clés associés à cet extrait de film ?",
+          "answers": [
+            "Jurassic Park",
+            "Steven Spielberg",
+            "Effets numériques",
+            "T-Rex"
+          ],
+          "points": 10,
+          "media": "media/od4.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Puzzle",
+      "questions": [
+        {
+          "prompt": "Trouvez trois groupes de quatre mots et le lien qui les unit.",
+          "answers": [
+            "Woody Allen",
+            "L’Agence tous risques",
+            "Apocalypse Now"
+          ],
+          "points": 30,
+          "clues": [
+            "Tatatata tata ta",
+            "L’odeur du napalm",
+            "Hannibal",
+            "Vietnam",
+            "Au cœur des ténèbres",
+            "Série des années 1980",
+            "Lunettes",
+            "Mr. T",
+            "Triangle",
+            "Réalisateur",
+            "New York",
+            "Coppola"
+          ],
+          "groups": [
+            2,
+            3,
+            2,
+            3,
+            3,
+            2,
+            1,
+            2,
+            1,
+            1,
+            1,
+            3
+          ]
+        },
+        {
+          "prompt": "Trouvez trois groupes de quatre mots et le lien qui les unit.",
+          "answers": [
+            "Pamela Anderson",
+            "Caméo",
+            "Ian Fleming"
+          ],
+          "points": 30,
+          "clues": [
+            "James Bond",
+            "Hitchcock",
+            "Au shaker, pas à la cuillère",
+            "Brockovich",
+            "Seins",
+            "Playboy",
+            "Humour",
+            "Brève apparition",
+            "Vidéo",
+            "Auteur",
+            "Alerte à Malibu",
+            "7"
+          ],
+          "groups": [
+            3,
+            2,
+            3,
+            2,
+            1,
+            1,
+            2,
+            2,
+            1,
+            3,
+            1,
+            3
+          ]
+        },
+        {
+          "prompt": "Trouvez trois groupes de quatre mots et le lien qui les unit.",
+          "answers": [
+            "Batman",
+            "Le Huitième Jour",
+            "Christopher Reeve"
+          ],
+          "points": 30,
+          "clues": [
+            "Cannes",
+            "Clark Kent",
+            "Pascal Duquenne",
+            "The Daily Planet",
+            "Grotte",
+            "Gotham City",
+            "Trisomie 21",
+            "Je veux le chocolat",
+            "Superman",
+            "Joker",
+            "4 fois",
+            "Bruce Wayne"
+          ],
+          "groups": [
+            2,
+            3,
+            2,
+            3,
+            1,
+            1,
+            2,
+            2,
+            3,
+            1,
+            3,
+            1
+          ]
+        },
+        {
+          "prompt": "Trouvez trois groupes de quatre mots et le lien qui les unit.",
+          "answers": [
+            "Evita",
+            "Romy Schneider",
+            "Schwarzenegger"
+          ],
+          "points": 30,
+          "clues": [
+            "Perón",
+            "Madonna",
+            "Impératrice",
+            "Argentine",
+            "Autriche",
+            "Terminator",
+            "Californie",
+            "Sissi",
+            "Monsieur Univers",
+            "Actrice",
+            "Gouverneur",
+            "Banderas"
+          ],
+          "groups": [
+            1,
+            1,
+            2,
+            1,
+            2,
+            3,
+            3,
+            2,
+            3,
+            2,
+            3,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Galerie",
+      "questions": [
+        {
+          "prompt": "Films d’animation (1/10)",
+          "answers": [
+            "WALL-E"
+          ],
+          "points": 15,
+          "media": "media/10.jpg"
+        },
+        {
+          "prompt": "Films d’animation (2/10)",
+          "answers": [
+            "Monstres et Cie"
+          ],
+          "points": 15,
+          "media": "media/11.jpg"
+        },
+        {
+          "prompt": "Films d’animation (3/10)",
+          "answers": [
+            "Le Monde de Nemo"
+          ],
+          "points": 15,
+          "media": "media/12.jpg"
+        },
+        {
+          "prompt": "Films d’animation (4/10)",
+          "answers": [
+            "Là-haut"
+          ],
+          "points": 15,
+          "media": "media/13.jpg"
+        },
+        {
+          "prompt": "Films d’animation (5/10)",
+          "answers": [
+            "Cars"
+          ],
+          "points": 15,
+          "media": "media/14.jpg"
+        },
+        {
+          "prompt": "Films d’animation (6/10)",
+          "answers": [
+            "Les Indestructibles"
+          ],
+          "points": 15,
+          "media": "media/15.jpg"
+        },
+        {
+          "prompt": "Films d’animation (7/10)",
+          "answers": [
+            "Bee Movie : Drôle d’abeille"
+          ],
+          "points": 15,
+          "media": "media/16.jpg"
+        },
+        {
+          "prompt": "Films d’animation (8/10)",
+          "answers": [
+            "Volt, star malgré lui"
+          ],
+          "points": 15,
+          "media": "media/17.jpg"
+        },
+        {
+          "prompt": "Films d’animation (9/10)",
+          "answers": [
+            "L’Âge de glace"
+          ],
+          "points": 15,
+          "media": "media/18.jpg"
+        },
+        {
+          "prompt": "Films d’animation (10/10)",
+          "answers": [
+            "Toy Story"
+          ],
+          "points": 15,
+          "media": "media/19.jpg"
+        },
+        {
+          "prompt": "Films avec Brad Pitt (1/10)",
+          "answers": [
+            "Inglourious Basterds"
+          ],
+          "points": 15,
+          "media": "media/20.jpg"
+        },
+        {
+          "prompt": "Films avec Brad Pitt (2/10)",
+          "answers": [
+            "L’Étrange Histoire de Benjamin Button"
+          ],
+          "points": 15,
+          "media": "media/21.jpg"
+        },
+        {
+          "prompt": "Films avec Brad Pitt (3/10)",
+          "answers": [
+            "Babel"
+          ],
+          "points": 15,
+          "media": "media/22.jpg"
+        },
+        {
+          "prompt": "Films avec Brad Pitt (4/10)",
+          "answers": [
+            "Mr. & Mrs. Smith"
+          ],
+          "points": 15,
+          "media": "media/23.jpg"
+        },
+        {
+          "prompt": "Films avec Brad Pitt (5/10)",
+          "answers": [
+            "Troie"
+          ],
+          "points": 15,
+          "media": "media/24.jpg"
+        },
+        {
+          "prompt": "Films avec Brad Pitt (6/10)",
+          "answers": [
+            "Ocean’s Eleven"
+          ],
+          "points": 15,
+          "media": "media/25.jpg"
+        },
+        {
+          "prompt": "Films avec Brad Pitt (7/10)",
+          "answers": [
+            "Snatch : Tu braques ou tu raques"
+          ],
+          "points": 15,
+          "media": "media/26.jpg"
+        },
+        {
+          "prompt": "Films avec Brad Pitt (8/10)",
+          "answers": [
+            "Fight Club"
+          ],
+          "points": 15,
+          "media": "media/27.jpg"
+        },
+        {
+          "prompt": "Films avec Brad Pitt (9/10)",
+          "answers": [
+            "Sept Ans au Tibet"
+          ],
+          "points": 15,
+          "media": "media/28.jpg"
+        },
+        {
+          "prompt": "Films avec Brad Pitt (10/10)",
+          "answers": [
+            "Légendes d’automne"
+          ],
+          "points": 15,
+          "media": "media/29.jpg"
+        },
+        {
+          "prompt": "Classiques du cinéma (1/10)",
+          "answers": [
+            "Le Magicien d’Oz"
+          ],
+          "points": 15,
+          "media": "media/30.jpg"
+        },
+        {
+          "prompt": "Classiques du cinéma (2/10)",
+          "answers": [
+            "Indiana Jones"
+          ],
+          "points": 15,
+          "media": "media/31.jpg"
+        },
+        {
+          "prompt": "Classiques du cinéma (3/10)",
+          "answers": [
+            "La Planète des singes"
+          ],
+          "points": 15,
+          "media": "media/32.jpg"
+        },
+        {
+          "prompt": "Classiques du cinéma (4/10)",
+          "answers": [
+            "Easy Rider"
+          ],
+          "points": 15,
+          "media": "media/33.jpg"
+        },
+        {
+          "prompt": "Classiques du cinéma (5/10)",
+          "answers": [
+            "American History X"
+          ],
+          "points": 15,
+          "media": "media/34.jpg"
+        },
+        {
+          "prompt": "Classiques du cinéma (6/10)",
+          "answers": [
+            "Rocky"
+          ],
+          "points": 15,
+          "media": "media/35.jpg"
+        },
+        {
+          "prompt": "Classiques du cinéma (7/10)",
+          "answers": [
+            "Matrix"
+          ],
+          "points": 15,
+          "media": "media/36.jpg"
+        },
+        {
+          "prompt": "Classiques du cinéma (8/10)",
+          "answers": [
+            "La Mélodie du bonheur"
+          ],
+          "points": 15,
+          "media": "media/37.jpg"
+        },
+        {
+          "prompt": "Classiques du cinéma (9/10)",
+          "answers": [
+            "The Big Lebowski"
+          ],
+          "points": 15,
+          "media": "media/38.jpg"
+        },
+        {
+          "prompt": "Classiques du cinéma (10/10)",
+          "answers": [
+            "Scarface"
+          ],
+          "points": 15,
+          "media": "media/39.jpg"
+        },
+        {
+          "prompt": "Les couleurs dans les titres de films (1/10)",
+          "answers": [
+            "Moulin Rouge"
+          ],
+          "points": 15,
+          "media": "media/40.jpg"
+        },
+        {
+          "prompt": "Les couleurs dans les titres de films (2/10)",
+          "answers": [
+            "Orange mécanique"
+          ],
+          "points": 15,
+          "media": "media/41.jpg"
+        },
+        {
+          "prompt": "Les couleurs dans les titres de films (3/10)",
+          "answers": [
+            "La Ligne verte"
+          ],
+          "points": 15,
+          "media": "media/42.jpg"
+        },
+        {
+          "prompt": "Les couleurs dans les titres de films (4/10)",
+          "answers": [
+            "Jackie Brown"
+          ],
+          "points": 15,
+          "media": "media/43.jpg"
+        },
+        {
+          "prompt": "Les couleurs dans les titres de films (5/10)",
+          "answers": [
+            "Bleu d’enfer"
+          ],
+          "points": 15,
+          "media": "media/44.jpg"
+        },
+        {
+          "prompt": "Les couleurs dans les titres de films (6/10)",
+          "answers": [
+            "La Panthère rose"
+          ],
+          "points": 15,
+          "media": "media/45.jpg"
+        },
+        {
+          "prompt": "Les couleurs dans les titres de films (7/10)",
+          "answers": [
+            "Purple Rain"
+          ],
+          "points": 15,
+          "media": "media/46.jpg"
+        },
+        {
+          "prompt": "Les couleurs dans les titres de films (8/10)",
+          "answers": [
+            "À la poursuite d’Octobre rouge"
+          ],
+          "points": 15,
+          "media": "media/47.jpg"
+        },
+        {
+          "prompt": "Les couleurs dans les titres de films (9/10)",
+          "answers": [
+            "Yellow Submarine"
+          ],
+          "points": 15,
+          "media": "media/48.jpg"
+        },
+        {
+          "prompt": "Les couleurs dans les titres de films (10/10)",
+          "answers": [
+            "Le Dahlia noir"
+          ],
+          "points": 15,
+          "media": "media/49.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Mémoire collective",
+      "questions": [
+        {
+          "prompt": "Quels sont les cinq mots-clés associés à cet extrait ?",
+          "answers": [
+            "Ridley Scott",
+            "Russell Crowe",
+            "Joaquin Phoenix",
+            "Maximus",
+            "Colisée"
+          ],
+          "points": 10,
+          "media": "media/ch1.mp4"
+        },
+        {
+          "prompt": "Quels sont les cinq mots-clés associés à cet extrait ?",
+          "answers": [
+            "Le Parrain",
+            "Une offre qu’il ne peut pas refuser",
+            "Francis Ford Coppola",
+            "Don Vito Corleone",
+            "Mario Puzo"
+          ],
+          "points": 10,
+          "media": "media/ch2.mp4"
+        },
+        {
+          "prompt": "Quels sont les cinq mots-clés associés à cet extrait ?",
+          "answers": [
+            "James Cameron",
+            "11 Oscars",
+            "Jack Dawson",
+            "Céline Dion",
+            "Leonardo DiCaprio"
+          ],
+          "points": 10,
+          "media": "media/ch3.mp4"
+        },
+        {
+          "prompt": "Quels sont les cinq mots-clés associés à cet extrait ?",
+          "answers": [
+            "La Mémoire du tueur",
+            "Koen De Bouw",
+            "Dirk Roofthooft",
+            "Erik Van Looy",
+            "Jef Geeraerts"
+          ],
+          "points": 10,
+          "media": "media/ch4.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Finale",
+      "questions": [
+        {
+          "prompt": "Que savez-vous sur Pulp Fiction ?",
+          "answers": [
+            "Quentin Tarantino",
+            "Violence",
+            "Palme d’or",
+            "John Travolta",
+            "Uma Thurman"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que savez-vous sur Cameron Diaz ?",
+          "answers": [
+            "Actrice",
+            "Blonde",
+            "Princesse Fiona",
+            "Justin Timberlake",
+            "The Mask"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que savez-vous sur E.T. ?",
+          "answers": [
+            "Extraterrestre",
+            "Steven Spielberg",
+            "Téléphone maison",
+            "Drew Barrymore",
+            "1982"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que savez-vous sur Michael Moore ?",
+          "answers": [
+            "Documentaires",
+            "Contestation",
+            "Surpoids",
+            "Fahrenheit 9/11",
+            "Bowling for Columbine"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que savez-vous sur Angelina Jolie ?",
+          "answers": [
+            "Ambassadrice de l’ONU",
+            "Billy Bob Thornton",
+            "6 enfants",
+            "Mr. & Mrs. Smith",
+            "Lara Croft"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que savez-vous sur Lars von Trier ?",
+          "answers": [
+            "Dogville",
+            "Dogme 95",
+            "Danois",
+            "Réalisateur",
+            "Les Idiots"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que savez-vous sur Forrest Gump ?",
+          "answers": [
+            "Tom Hanks",
+            "Cours, Forrest, cours !",
+            "Livre de 1985",
+            "Boîte de chocolats",
+            "6 Oscars"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que savez-vous sur Matrix ?",
+          "answers": [
+            "Wachowski",
+            "Bullet Time",
+            "Laurence Fishburne",
+            "Trilogie",
+            "Morpheus"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que savez-vous sur Tim Burton ?",
+          "answers": [
+            "Sleepy Hollow",
+            "Johnny Depp",
+            "Horreur insolite",
+            "Batman",
+            "Alice au pays des merveilles"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Tout le monde connaît Hans Otten, mais qui est Hans Zimmer ?",
+          "answers": [
+            "Allemand",
+            "Musique de film",
+            "Rain Man",
+            "Le Roi Lion",
+            "Festival du film de Gand"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que savez-vous sur Pixar ?",
+          "answers": [
+            "Toy Story",
+            "Nemo",
+            "Ancien de Disney",
+            "Studios d’animation",
+            "Cars"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que savez-vous sur le film Memento ?",
+          "answers": [
+            "Christopher Nolan",
+            "Couleur et noir et blanc",
+            "À l’envers",
+            "Perte de mémoire",
+            "Guy Pearce"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que savez-vous sur le film Opération Espadon ?",
+          "answers": [
+            "John Travolta",
+            "Pirate informatique",
+            "Halle Berry",
+            "Seins nus",
+            "Scène d’ouverture"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que savez-vous sur la Mostra de Venise ?",
+          "answers": [
+            "Le plus ancien",
+            "Lion d’or",
+            "Lido",
+            "Août",
+            "Sofia Coppola"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que savez-vous sur Le Secret de Brokeback Mountain ?",
+          "answers": [
+            "Ang Lee",
+            "Heath Ledger",
+            "Homosexualité",
+            "Interdit",
+            "Cowboys"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que savez-vous sur le personnage de Neo ?",
+          "answers": [
+            "Keanu Reeves",
+            "Matrix",
+            "Anagramme",
+            "L’Élu",
+            "Trinity"
+          ],
+          "points": 20
+        }
+      ]
+    }
+  ]
+}

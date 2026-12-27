@@ -1,0 +1,649 @@
+{
+  "title": "Quiz 4 - Starsky (3 players) · English",
+  "start_seconds": 60,
+  "rounds": [
+    {
+      "name": "3-6-9",
+      "questions": [
+        {
+          "prompt": "What is Tintin’s little white dog called?",
+          "answers": [
+            "Snowy"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which river flows through Antwerp?",
+          "answers": [
+            "The Scheldt"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "You overtake the cyclist in second place. What position are you in now?",
+          "answers": [
+            "Second place"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What kind of animal is Flip, Jommeke’s winged friend?",
+          "answers": [
+            "A parrot"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What colour is the top stripe of the Dutch flag?",
+          "answers": [
+            "Red"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "In which Belgian city is St Rumbold’s Tower?",
+          "answers": [
+            "Mechelen"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "How many dots are there on a standard die in total?",
+          "answers": [
+            "21"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Who played both Forrest Gump and the castaway in Cast Away?",
+          "answers": [
+            "Tom Hanks"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What is the mark above the n in the Spanish word España called?",
+          "answers": [
+            "A tilde"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which fruit is used to make guacamole?",
+          "answers": [
+            "Avocado"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which Belgian cyclist was nicknamed the Cannibal?",
+          "answers": [
+            "Eddy Merckx"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which section of a newspaper lists its staff and publisher?",
+          "answers": [
+            "Masthead"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "In which sport can you score 180 with three darts?",
+          "answers": [
+            "Darts"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which planet is named after the Roman god of war?",
+          "answers": [
+            "Mars"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which Flemish author wrote De helaasheid der dingen (The Misfortunates)?",
+          "answers": [
+            "Dimitri Verhulst"
+          ],
+          "points": 10
+        }
+      ]
+    },
+    {
+      "name": "Open door",
+      "questions": [
+        {
+          "prompt": "What are the names of Philippe and Mathilde’s children?",
+          "answers": [
+            "Elisabeth",
+            "Gabriel",
+            "Emmanuel",
+            "Eléonore"
+          ],
+          "points": 10,
+          "media": "media/od1.mp4"
+        },
+        {
+          "prompt": "Besides Loft, which Belgian films drew the largest cinema audiences?",
+          "answers": [
+            "The Memory of a Killer",
+            "Koko Flanel",
+            "Hector",
+            "Daens"
+          ],
+          "points": 10,
+          "media": "media/od2.mp4"
+        },
+        {
+          "prompt": "What does NASA stand for?",
+          "answers": [
+            "National",
+            "Aeronautics",
+            "Space",
+            "Administration"
+          ],
+          "points": 10,
+          "media": "media/od3.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Puzzle",
+      "questions": [
+        {
+          "prompt": "Find three groups of four words and name the link in each group.",
+          "answers": [
+            "Twitter",
+            "Silent film",
+            "Ban Ki-moon"
+          ],
+          "points": 30,
+          "clues": [
+            "Laurel and Hardy",
+            "Funny name",
+            "Social network",
+            "Musical accompaniment",
+            "Charlie Chaplin",
+            "South Korean",
+            "Max. 140 characters",
+            "Little bird",
+            "Images only",
+            "Yves Leterme",
+            "Secretary-General",
+            "United Nations"
+          ],
+          "groups": [
+            2,
+            3,
+            1,
+            2,
+            2,
+            3,
+            1,
+            1,
+            2,
+            1,
+            3,
+            3
+          ]
+        },
+        {
+          "prompt": "Find three groups of four words and name the link in each group.",
+          "answers": [
+            "Marc Coucke",
+            "Jean-Marie Dedecker",
+            "Currencies"
+          ],
+          "points": 30,
+          "clues": [
+            "VLD",
+            "LDD",
+            "Yen",
+            "De Bedenkers",
+            "Belgian",
+            "Pound",
+            "Euro",
+            "Cycling team",
+            "Judo",
+            "Omega Pharma",
+            "N-VA",
+            "Dollar"
+          ],
+          "groups": [
+            2,
+            2,
+            3,
+            1,
+            1,
+            3,
+            3,
+            1,
+            2,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Find three groups of four words and name the link in each group.",
+          "answers": [
+            "Steven Spielberg",
+            "Dutch homonym",
+            "Microsoft Office"
+          ],
+          "points": 30,
+          "clues": [
+            "Indiana Jones",
+            "Jurassic Park",
+            "Word",
+            "PowerPoint",
+            "Sentence",
+            "Outlook",
+            "Swear",
+            "Jaws",
+            "Same word",
+            "Several meanings",
+            "E.T.",
+            "Excel"
+          ],
+          "groups": [
+            1,
+            1,
+            3,
+            3,
+            2,
+            3,
+            2,
+            1,
+            2,
+            2,
+            1,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Gallery",
+      "questions": [
+        {
+          "prompt": "Games consoles (1/10)",
+          "answers": [
+            "PS3"
+          ],
+          "points": 15,
+          "media": "media/10.jpg"
+        },
+        {
+          "prompt": "Games consoles (2/10)",
+          "answers": [
+            "Wii"
+          ],
+          "points": 15,
+          "media": "media/11.jpg"
+        },
+        {
+          "prompt": "Games consoles (3/10)",
+          "answers": [
+            "GameCube"
+          ],
+          "points": 15,
+          "media": "media/12.jpg"
+        },
+        {
+          "prompt": "Games consoles (4/10)",
+          "answers": [
+            "Xbox 360"
+          ],
+          "points": 15,
+          "media": "media/13.jpg"
+        },
+        {
+          "prompt": "Games consoles (5/10)",
+          "answers": [
+            "Dreamcast"
+          ],
+          "points": 15,
+          "media": "media/14.jpg"
+        },
+        {
+          "prompt": "Games consoles (6/10)",
+          "answers": [
+            "Game Boy"
+          ],
+          "points": 15,
+          "media": "media/15.jpg"
+        },
+        {
+          "prompt": "Games consoles (7/10)",
+          "answers": [
+            "PS2"
+          ],
+          "points": 15,
+          "media": "media/16.jpg"
+        },
+        {
+          "prompt": "Games consoles (8/10)",
+          "answers": [
+            "PS1"
+          ],
+          "points": 15,
+          "media": "media/17.jpg"
+        },
+        {
+          "prompt": "Games consoles (9/10)",
+          "answers": [
+            "Nintendo DS"
+          ],
+          "points": 15,
+          "media": "media/18.jpg"
+        },
+        {
+          "prompt": "Games consoles (10/10)",
+          "answers": [
+            "PSP Go"
+          ],
+          "points": 15,
+          "media": "media/19.jpg"
+        },
+        {
+          "prompt": "Famous advertising slogans (1/10)",
+          "answers": [
+            "Dash"
+          ],
+          "points": 15,
+          "media": "media/20.jpg"
+        },
+        {
+          "prompt": "Famous advertising slogans (2/10)",
+          "answers": [
+            "Jupiler"
+          ],
+          "points": 15,
+          "media": "media/21.jpg"
+        },
+        {
+          "prompt": "Famous advertising slogans (3/10)",
+          "answers": [
+            "Electrabel"
+          ],
+          "points": 15,
+          "media": "media/22.jpg"
+        },
+        {
+          "prompt": "Famous advertising slogans (4/10)",
+          "answers": [
+            "Vanden Borre"
+          ],
+          "points": 15,
+          "media": "media/23.jpg"
+        },
+        {
+          "prompt": "Famous advertising slogans (5/10)",
+          "answers": [
+            "De Standaard"
+          ],
+          "points": 15,
+          "media": "media/24.jpg"
+        },
+        {
+          "prompt": "Famous advertising slogans (6/10)",
+          "answers": [
+            "Base"
+          ],
+          "points": 15,
+          "media": "media/25.jpg"
+        },
+        {
+          "prompt": "Famous advertising slogans (7/10)",
+          "answers": [
+            "Bank van de post"
+          ],
+          "points": 15,
+          "media": "media/26.jpg"
+        },
+        {
+          "prompt": "Famous advertising slogans (8/10)",
+          "answers": [
+            "Opel"
+          ],
+          "points": 15,
+          "media": "media/27.jpg"
+        },
+        {
+          "prompt": "Famous advertising slogans (9/10)",
+          "answers": [
+            "Center Parcs"
+          ],
+          "points": 15,
+          "media": "media/28.jpg"
+        },
+        {
+          "prompt": "Famous advertising slogans (10/10)",
+          "answers": [
+            "Joe FM"
+          ],
+          "points": 15,
+          "media": "media/29.jpg"
+        },
+        {
+          "prompt": "US presidents (1/10)",
+          "answers": [
+            "George Bush"
+          ],
+          "points": 15,
+          "media": "media/30.jpg"
+        },
+        {
+          "prompt": "US presidents (2/10)",
+          "answers": [
+            "Ronald Reagan"
+          ],
+          "points": 15,
+          "media": "media/31.jpg"
+        },
+        {
+          "prompt": "US presidents (3/10)",
+          "answers": [
+            "Abraham Lincoln"
+          ],
+          "points": 15,
+          "media": "media/32.jpg"
+        },
+        {
+          "prompt": "US presidents (4/10)",
+          "answers": [
+            "Harry Truman"
+          ],
+          "points": 15,
+          "media": "media/33.jpg"
+        },
+        {
+          "prompt": "US presidents (5/10)",
+          "answers": [
+            "Richard Nixon"
+          ],
+          "points": 15,
+          "media": "media/34.jpg"
+        },
+        {
+          "prompt": "US presidents (6/10)",
+          "answers": [
+            "Barack Obama"
+          ],
+          "points": 15,
+          "media": "media/35.jpg"
+        },
+        {
+          "prompt": "US presidents (7/10)",
+          "answers": [
+            "John Kennedy"
+          ],
+          "points": 15,
+          "media": "media/36.jpg"
+        },
+        {
+          "prompt": "US presidents (8/10)",
+          "answers": [
+            "George Washington"
+          ],
+          "points": 15,
+          "media": "media/37.jpg"
+        },
+        {
+          "prompt": "US presidents (9/10)",
+          "answers": [
+            "Bill Clinton"
+          ],
+          "points": 15,
+          "media": "media/38.jpg"
+        },
+        {
+          "prompt": "US presidents (10/10)",
+          "answers": [
+            "George Bush"
+          ],
+          "points": 15,
+          "media": "media/39.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Collective memory",
+      "questions": [
+        {
+          "prompt": "Which five keywords are we looking for in this clip?",
+          "answers": [
+            "Al Gore",
+            "An Inconvenient Truth",
+            "Nobel Peace Prize",
+            "2006",
+            "Global warming"
+          ],
+          "points": 10,
+          "media": "media/ch1.mp4"
+        },
+        {
+          "prompt": "Which five keywords are we looking for in this clip?",
+          "answers": [
+            "Geert Wilders",
+            "Fitna",
+            "Party for Freedom (PVV)",
+            "2008",
+            "Anti-Quran"
+          ],
+          "points": 10,
+          "media": "media/ch2.mp4"
+        },
+        {
+          "prompt": "Which five keywords are we looking for in this clip?",
+          "answers": [
+            "Steve Jobs",
+            "Apple",
+            "iPad",
+            "Touchscreen",
+            "Books"
+          ],
+          "points": 10,
+          "media": "media/ch3.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Final",
+      "questions": [
+        {
+          "prompt": "Name the highest mountain on each continent.",
+          "answers": [
+            "Everest",
+            "Mount McKinley",
+            "Aconcagua",
+            "Kilimanjaro",
+            "Elbrus"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Name five shows hosted by Bruno Wyndaele.",
+          "answers": [
+            "Beste Vrienden",
+            "Eeuwige Roem",
+            "De Premiejagers",
+            "De Slimste Mens",
+            "De Laatste Show"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Frank De Winne?",
+          "answers": [
+            "Belgian",
+            "Astronaut",
+            "ISS",
+            "Viscount",
+            "Lena Clarke"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Studio 100?",
+          "answers": [
+            "Hans Bourlon",
+            "Gert Verhulst",
+            "Plopsaland",
+            "Samson en Gert",
+            "Children"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Which Belgian sporting highlights did Sporza select for the period before 2006?",
+          "answers": [
+            "Boonen world champion",
+            "Hellebaut’s gold medal",
+            "2006 European Athletics Championships",
+            "Stefan Everts x10",
+            "Devolder at the Tour of Flanders"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Jack the Ripper?",
+          "answers": [
+            "Serial killer",
+            "19th century",
+            "Prostitutes",
+            "Never identified",
+            "London"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Name the five greatest Belgians in the Flemish poll.",
+          "answers": [
+            "Father Damien",
+            "Paul Janssen",
+            "Eddy Merckx",
+            "Ambiorix",
+            "Adolf Daens"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Dick Norman?",
+          "answers": [
+            "Big Dick",
+            "Belgian",
+            "Tennis player",
+            "Doubles",
+            "Tall"
+          ],
+          "points": 20
+        }
+      ]
+    }
+  ]
+}

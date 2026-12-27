@@ -1,0 +1,899 @@
+{
+  "title": "Quiz 7 - Rinus (General knowledge) · English",
+  "start_seconds": 60,
+  "rounds": [
+    {
+      "name": "3-6-9",
+      "questions": [
+        {
+          "prompt": "What do you call a match between two teams from the same town or region?",
+          "answers": [
+            "Derby"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which of the three members of K3 did Gene Thomas marry?",
+          "answers": [
+            "Kristel Verbeke, the dark-haired one"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Some say a woman’s place is in the kitchen, but when did Belgian women gain the vote in parliamentary elections?",
+          "answers": [
+            "1948"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "At what age were dentures fully reimbursed under the rules at the time of this quiz?",
+          "answers": [
+            "50"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What is the last consonant at the bottom right of an AZERTY keyboard?",
+          "answers": [
+            "N, between B and the comma"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Who wrote the opening line “Because my wife was the filthiest bitch and the foulest whore in all of Belgium, I’ve been through a pretty difficult divorce”?",
+          "answers": [
+            "Herman Brusselmans, in De Droogte"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What do you call someone who makes an art of passing wind?",
+          "answers": [
+            "Flatulist"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "How many points do you score for potting the pink ball in snooker?",
+          "answers": [
+            "6"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What is the Frisian name for pole-vaulting across a ditch?",
+          "answers": [
+            "fierljeppen"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What is the Dutch name for a resident of Ninove?",
+          "answers": [
+            "Ninovieter"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which insect can survive for nine days after losing its head?",
+          "answers": [
+            "A cockroach, which then starves"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Entertainer Sergio blamed a condition “as big as a bunch of grapes” on drinking too much. What was he talking about?",
+          "answers": [
+            "Haemorrhoids"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What is the official currency of Finland?",
+          "answers": [
+            "Euro"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which blonde tennis player said “I’m like the menu at a fancy restaurant. You can look at me, but you can’t afford me”?",
+          "answers": [
+            "Anna Kournikova"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which former cyclist admitted after 24 years of marriage that he initially fancied another girl because she had bigger breasts?",
+          "answers": [
+            "Eddy Planckaert"
+          ],
+          "points": 10
+        }
+      ]
+    },
+    {
+      "name": "Open door",
+      "questions": [
+        {
+          "prompt": "What do you know about Guantánamo Bay?",
+          "answers": [
+            "Detention camp",
+            "Torture",
+            "Cuba",
+            "Gitmo"
+          ],
+          "points": 10,
+          "media": "media/od1.mp4"
+        },
+        {
+          "prompt": "What do you know about Lien Van de Kelder?",
+          "answers": [
+            "Actress",
+            "Zone Stad",
+            "Thuis",
+            "Large breasts"
+          ],
+          "points": 10,
+          "media": "media/od2.mp4"
+        },
+        {
+          "prompt": "What do you know about the KKK?",
+          "answers": [
+            "Ku Klux Klan",
+            "Racist",
+            "Burning cross",
+            "United States"
+          ],
+          "points": 10,
+          "media": "media/od3.mp4"
+        },
+        {
+          "prompt": "What do you know about the early Netherlandish painters?",
+          "answers": [
+            "Jan van Eyck",
+            "Detail",
+            "15th century",
+            "Hans Memling"
+          ],
+          "points": 10,
+          "media": "media/od4.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Puzzle",
+      "questions": [
+        {
+          "prompt": "Find three groups of four words and name the link in each group.",
+          "answers": [
+            "Delft",
+            "Aphrodisiac",
+            "Monopoly"
+          ],
+          "points": 30,
+          "clues": [
+            "Celery",
+            "Jail",
+            "Stimulate",
+            "Tiles",
+            "Community Chest",
+            "Blue",
+            "Game",
+            "Netherlands",
+            "Oysters",
+            "City",
+            "Sex",
+            "Go"
+          ],
+          "groups": [
+            2,
+            3,
+            2,
+            1,
+            3,
+            1,
+            3,
+            1,
+            2,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Find three groups of four words and name the link in each group.",
+          "answers": [
+            "Kofi Annan",
+            "Eddy Planckaert",
+            "Vowel (klinker in Dutch)"
+          ],
+          "points": 30,
+          "clues": [
+            "Paving stone",
+            "A",
+            "Peace",
+            "UN",
+            "E",
+            "Nobel Prize",
+            "Bankrupt",
+            "Green jersey",
+            "Timber trade",
+            "O",
+            "VTM",
+            "Ghanaian"
+          ],
+          "groups": [
+            3,
+            3,
+            1,
+            1,
+            3,
+            1,
+            2,
+            2,
+            2,
+            3,
+            2,
+            1
+          ]
+        },
+        {
+          "prompt": "Find three groups of four words and name the link in each group.",
+          "answers": [
+            "Gunpowder",
+            "Kilt",
+            "Gnome"
+          ],
+          "points": 30,
+          "clues": [
+            "Menswear",
+            "Bang",
+            "Chinese",
+            "Chequered",
+            "Scots",
+            "Fuse",
+            "Rien Poortvliet",
+            "Powder",
+            "Mushroom",
+            "Naked",
+            "Paulus",
+            "Lazy"
+          ],
+          "groups": [
+            2,
+            1,
+            1,
+            2,
+            2,
+            1,
+            3,
+            1,
+            3,
+            2,
+            3,
+            3
+          ]
+        },
+        {
+          "prompt": "Find three groups of four words and name the link in each group.",
+          "answers": [
+            "Ajax",
+            "Dire Straits",
+            "Professor"
+          ],
+          "points": 30,
+          "clues": [
+            "Absent-minded",
+            "Academic gown",
+            "Sunflower",
+            "Cleaning product",
+            "Sultans",
+            "Guitar",
+            "Emeritus",
+            "British",
+            "Johan Cruijff",
+            "ArenA",
+            "Greek",
+            "Pop group"
+          ],
+          "groups": [
+            3,
+            3,
+            3,
+            1,
+            2,
+            2,
+            3,
+            2,
+            1,
+            1,
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Gallery",
+      "questions": [
+        {
+          "prompt": "Asian vegetables (1/10)",
+          "answers": [
+            "Aubergine"
+          ],
+          "points": 15,
+          "media": "media/10.jpg"
+        },
+        {
+          "prompt": "Asian vegetables (2/10)",
+          "answers": [
+            "Avocado"
+          ],
+          "points": 15,
+          "media": "media/11.jpg"
+        },
+        {
+          "prompt": "Asian vegetables (3/10)",
+          "answers": [
+            "Chinese cabbage"
+          ],
+          "points": 15,
+          "media": "media/12.jpg"
+        },
+        {
+          "prompt": "Asian vegetables (4/10)",
+          "answers": [
+            "Pak choi"
+          ],
+          "points": 15,
+          "media": "media/13.jpg"
+        },
+        {
+          "prompt": "Asian vegetables (5/10)",
+          "answers": [
+            "Parsnip"
+          ],
+          "points": 15,
+          "media": "media/14.jpg"
+        },
+        {
+          "prompt": "Asian vegetables (6/10)",
+          "answers": [
+            "Porcini"
+          ],
+          "points": 15,
+          "media": "media/15.jpg"
+        },
+        {
+          "prompt": "Asian vegetables (7/10)",
+          "answers": [
+            "Celeriac"
+          ],
+          "points": 15,
+          "media": "media/16.jpg"
+        },
+        {
+          "prompt": "Asian vegetables (8/10)",
+          "answers": [
+            "Fennel"
+          ],
+          "points": 15,
+          "media": "media/17.jpg"
+        },
+        {
+          "prompt": "Asian vegetables (9/10)",
+          "answers": [
+            "Salsify"
+          ],
+          "points": 15,
+          "media": "media/18.jpg"
+        },
+        {
+          "prompt": "Asian vegetables (10/10)",
+          "answers": [
+            "Savoy cabbage"
+          ],
+          "points": 15,
+          "media": "media/19.jpg"
+        },
+        {
+          "prompt": "Pasta (1/10)",
+          "answers": [
+            "spaghetti"
+          ],
+          "points": 15,
+          "media": "media/20.jpg"
+        },
+        {
+          "prompt": "Pasta (2/10)",
+          "answers": [
+            "Lasagne"
+          ],
+          "points": 15,
+          "media": "media/21.jpg"
+        },
+        {
+          "prompt": "Pasta (3/10)",
+          "answers": [
+            "penne"
+          ],
+          "points": 15,
+          "media": "media/22.jpg"
+        },
+        {
+          "prompt": "Pasta (4/10)",
+          "answers": [
+            "cannelloni"
+          ],
+          "points": 15,
+          "media": "media/23.jpg"
+        },
+        {
+          "prompt": "Pasta (5/10)",
+          "answers": [
+            "macaroni"
+          ],
+          "points": 15,
+          "media": "media/24.jpg"
+        },
+        {
+          "prompt": "Pasta (6/10)",
+          "answers": [
+            "gnocchi"
+          ],
+          "points": 15,
+          "media": "media/25.jpg"
+        },
+        {
+          "prompt": "Pasta (7/10)",
+          "answers": [
+            "tagliatelle"
+          ],
+          "points": 15,
+          "media": "media/26.jpg"
+        },
+        {
+          "prompt": "Pasta (8/10)",
+          "answers": [
+            "Tortellini"
+          ],
+          "points": 15,
+          "media": "media/27.jpg"
+        },
+        {
+          "prompt": "Pasta (9/10)",
+          "answers": [
+            "Fusilli / spirali"
+          ],
+          "points": 15,
+          "media": "media/28.jpg"
+        },
+        {
+          "prompt": "Pasta (10/10)",
+          "answers": [
+            "Vermicelli"
+          ],
+          "points": 15,
+          "media": "media/29.jpg"
+        },
+        {
+          "prompt": "Fish (1/10)",
+          "answers": [
+            "Salmon"
+          ],
+          "points": 15,
+          "media": "media/30.jpg"
+        },
+        {
+          "prompt": "Fish (2/10)",
+          "answers": [
+            "Tuna"
+          ],
+          "points": 15,
+          "media": "media/31.jpg"
+        },
+        {
+          "prompt": "Fish (3/10)",
+          "answers": [
+            "Herring"
+          ],
+          "points": 15,
+          "media": "media/32.jpg"
+        },
+        {
+          "prompt": "Fish (4/10)",
+          "answers": [
+            "Redfish"
+          ],
+          "points": 15,
+          "media": "media/33.jpg"
+        },
+        {
+          "prompt": "Fish (5/10)",
+          "answers": [
+            "Trout"
+          ],
+          "points": 15,
+          "media": "media/34.jpg"
+        },
+        {
+          "prompt": "Fish (6/10)",
+          "answers": [
+            "Langoustine"
+          ],
+          "points": 15,
+          "media": "media/35.jpg"
+        },
+        {
+          "prompt": "Fish (7/10)",
+          "answers": [
+            "Eel"
+          ],
+          "points": 15,
+          "media": "media/36.jpg"
+        },
+        {
+          "prompt": "Fish (8/10)",
+          "answers": [
+            "Monkfish"
+          ],
+          "points": 15,
+          "media": "media/37.jpg"
+        },
+        {
+          "prompt": "Fish (9/10)",
+          "answers": [
+            "Sea bass"
+          ],
+          "points": 15,
+          "media": "media/38.jpg"
+        },
+        {
+          "prompt": "Fish (10/10)",
+          "answers": [
+            "Turbot"
+          ],
+          "points": 15,
+          "media": "media/39.jpg"
+        },
+        {
+          "prompt": "Exotic fruit (1/10)",
+          "answers": [
+            "Figs"
+          ],
+          "points": 15,
+          "media": "media/40.jpg"
+        },
+        {
+          "prompt": "Exotic fruit (2/10)",
+          "answers": [
+            "Cranberries"
+          ],
+          "points": 15,
+          "media": "media/41.jpg"
+        },
+        {
+          "prompt": "Exotic fruit (3/10)",
+          "answers": [
+            "Nectarine"
+          ],
+          "points": 15,
+          "media": "media/42.jpg"
+        },
+        {
+          "prompt": "Exotic fruit (4/10)",
+          "answers": [
+            "Dates"
+          ],
+          "points": 15,
+          "media": "media/43.jpg"
+        },
+        {
+          "prompt": "Exotic fruit (5/10)",
+          "answers": [
+            "Pomegranate"
+          ],
+          "points": 15,
+          "media": "media/44.jpg"
+        },
+        {
+          "prompt": "Exotic fruit (6/10)",
+          "answers": [
+            "Papaya"
+          ],
+          "points": 15,
+          "media": "media/45.jpg"
+        },
+        {
+          "prompt": "Exotic fruit (7/10)",
+          "answers": [
+            "Lychee"
+          ],
+          "points": 15,
+          "media": "media/46.jpg"
+        },
+        {
+          "prompt": "Exotic fruit (8/10)",
+          "answers": [
+            "Physalis / lantern plant"
+          ],
+          "points": 15,
+          "media": "media/47.jpg"
+        },
+        {
+          "prompt": "Exotic fruit (9/10)",
+          "answers": [
+            "Star fruit / carambola"
+          ],
+          "points": 15,
+          "media": "media/48.jpg"
+        },
+        {
+          "prompt": "Exotic fruit (10/10)",
+          "answers": [
+            "Gooseberry"
+          ],
+          "points": 15,
+          "media": "media/49.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Collective memory",
+      "questions": [
+        {
+          "prompt": "Which five keywords are we looking for in this clip?",
+          "answers": [
+            "Marilyn Monroe",
+            "John F. Kennedy",
+            "Affair",
+            "Last performance",
+            "New York"
+          ],
+          "points": 10,
+          "media": "media/ch1.mp4"
+        },
+        {
+          "prompt": "Which five keywords are we looking for in this clip?",
+          "answers": [
+            "Lugano",
+            "1996",
+            "Mauro Zanetti",
+            "Michel Wuyts",
+            "Lion of Flanders"
+          ],
+          "points": 10,
+          "media": "media/ch2.mp4"
+        },
+        {
+          "prompt": "Which five keywords are we looking for in this clip?",
+          "answers": [
+            "Susan Boyle",
+            "Britain's Got Talent",
+            "Simon Cowell",
+            "Les Misérables",
+            "Second place"
+          ],
+          "points": 10,
+          "media": "media/ch3.mp4"
+        },
+        {
+          "prompt": "Which five keywords are we looking for in this clip?",
+          "answers": [
+            "1963",
+            "John F. Kennedy",
+            "Cold War",
+            "Ich bin ein Berliner",
+            "Rudolph-Wilde-Platz"
+          ],
+          "points": 10,
+          "media": "media/ch4.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Final",
+      "questions": [
+        {
+          "prompt": "What do you know about William Tell?",
+          "answers": [
+            "Swiss",
+            "Archer",
+            "Apple",
+            "Son",
+            "Gessler"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Jean-Marie Pfaff?",
+          "answers": [
+            "Carmen",
+            "El Sympático",
+            "Advertising",
+            "Bayern Munich",
+            "Beveren"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Marvin Gaye?",
+          "answers": [
+            "Singer",
+            "Sexual Healing",
+            "Father",
+            "Shot dead",
+            "Ostend"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Marco Polo?",
+          "answers": [
+            "Venice",
+            "Merchant",
+            "Explorer",
+            "China",
+            "13th century"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Spirou?",
+          "answers": [
+            "Fantasio",
+            "Marsupilami",
+            "Spip",
+            "Comic book hero",
+            "Reporter"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Ayrton Senna?",
+          "answers": [
+            "Brazilian",
+            "F1",
+            "Died in a crash",
+            "McLaren",
+            "World champion"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Frank Sinatra?",
+          "answers": [
+            "My Way",
+            "New York",
+            "The Voice",
+            "Rat Pack",
+            "Nancy"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Freud?",
+          "answers": [
+            "Psychoanalysis",
+            "Vienna",
+            "Dreams",
+            "Carl Gustav Jung",
+            "Oedipus complex"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Plopsaland?",
+          "answers": [
+            "De Panne",
+            "Studio 100",
+            "Theme park",
+            "1 metre",
+            "Meli"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Mozart?",
+          "answers": [
+            "Wolfgang Amadeus",
+            "The Magic Flute",
+            "Salieri",
+            "Salzburg",
+            "Child prodigy"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you remember about AGALEV?",
+          "answers": [
+            "Anders Gaan Leven",
+            "Luc Versteylen",
+            "Green politics",
+            "Mieke Vogels",
+            "Dioxin crisis"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about the legend of King Arthur?",
+          "answers": [
+            "Merlin",
+            "Round Table",
+            "Camelot",
+            "Lancelot",
+            "Excalibur"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about John McEnroe?",
+          "answers": [
+            "Tennis player",
+            "American",
+            "Temper tantrums",
+            "Left-handed",
+            "Commentator"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about the war on the Yser?",
+          "answers": [
+            "Diksmuide",
+            "World War I",
+            "Opening the sluices",
+            "Albert I",
+            "Flanders Fields"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Hawaii?",
+          "answers": [
+            "50th state",
+            "Honolulu",
+            "Archipelago",
+            "Surfing",
+            "Pearl Harbor"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Hugh Hefner?",
+          "answers": [
+            "Bunnies",
+            "Dressing gown",
+            "Playboy",
+            "Mansion",
+            "Viagra"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Enterprise and Pathfinder were two NASA test vehicles. Which NASA space shuttles actually flew in space?",
+          "answers": [
+            "Columbia",
+            "Challenger",
+            "Discovery",
+            "Endeavour",
+            "Atlantis"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do you know about Marc Wilmots?",
+          "answers": [
+            "Red Devils",
+            "Schalke 04",
+            "Kampfschwein",
+            "Senator",
+            "Sint-Truiden"
+          ],
+          "points": 20
+        }
+      ]
+    }
+  ]
+}
