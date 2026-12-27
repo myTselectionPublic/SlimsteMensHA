@@ -1,0 +1,672 @@
+{
+  "title": "Junior 3 · Around the world (EN)",
+  "language": "en",
+  "start_seconds": 60,
+  "rounds": [
+    {
+      "name": "3-6-9",
+      "questions": [
+        {
+          "prompt": "What is the capital of Spain?",
+          "answers": [
+            "Madrid"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which country is shaped like a boot?",
+          "answers": [
+            "Italy"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which city is home to the Eiffel Tower?",
+          "answers": [
+            "Paris"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which ocean lies between Europe and North America?",
+          "answers": [
+            "Atlantic Ocean"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which continent is Kenya in?",
+          "answers": [
+            "Africa"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What language do most people speak in Brazil?",
+          "answers": [
+            "Portuguese"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which imaginary line divides Earth into northern and southern halves?",
+          "answers": [
+            "Equator"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which river flows through London?",
+          "answers": [
+            "Thames"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which country has the pyramids of Giza?",
+          "answers": [
+            "Egypt"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which mountain has the highest peak above sea level?",
+          "answers": [
+            "Mount Everest"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which direction is opposite west?",
+          "answers": [
+            "East"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which country is Sydney in?",
+          "answers": [
+            "Australia"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What do we call land surrounded by water on all sides?",
+          "answers": [
+            "Island"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What is the capital of Japan?",
+          "answers": [
+            "Tokyo"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which mountains separate Spain and France?",
+          "answers": [
+            "Pyrenees"
+          ],
+          "points": 10
+        }
+      ]
+    },
+    {
+      "name": "Open door",
+      "questions": [
+        {
+          "prompt": "Which four pictures told the story of the plane trip?",
+          "answers": [
+            "suitcase",
+            "passport control",
+            "plane",
+            "hotel"
+          ],
+          "points": 20,
+          "media": "media/v1.mp4"
+        },
+        {
+          "prompt": "Which four foods did you try on your world tour?",
+          "answers": [
+            "pizza",
+            "sushi",
+            "taco",
+            "pretzel"
+          ],
+          "points": 20,
+          "media": "media/v2.mp4"
+        },
+        {
+          "prompt": "Which four animals did you see around the world?",
+          "answers": [
+            "camel",
+            "kangaroo",
+            "panda",
+            "sloth"
+          ],
+          "points": 20,
+          "media": "media/v3.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Puzzle",
+      "questions": [
+        {
+          "prompt": "Which three countries fit?",
+          "answers": [
+            "Italy",
+            "Egypt",
+            "Japan"
+          ],
+          "points": 30,
+          "clues": [
+            "Rome",
+            "Nile",
+            "Tokyo",
+            "pizza",
+            "pyramid",
+            "sushi",
+            "Venice",
+            "pharaoh",
+            "Fuji",
+            "boot",
+            "Cairo",
+            "kimono"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Where does the trip begin? Find three departure points.",
+          "answers": [
+            "Airport",
+            "Station",
+            "Port"
+          ],
+          "points": 30,
+          "clues": [
+            "pilot",
+            "track",
+            "quay",
+            "gate",
+            "platform",
+            "ship",
+            "runway",
+            "train",
+            "anchor",
+            "baggage belt",
+            "conductor",
+            "container"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Which three places on Earth fit?",
+          "answers": [
+            "Desert",
+            "Rainforest",
+            "North Pole"
+          ],
+          "points": 30,
+          "clues": [
+            "sand",
+            "vines",
+            "polar bear",
+            "dune",
+            "humid",
+            "farthest north",
+            "oasis",
+            "toucan",
+            "sea ice",
+            "drought",
+            "jungle",
+            "long night"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Gallery",
+      "questions": [
+        {
+          "prompt": "Which country does this flag belong to? (1/10)",
+          "answers": [
+            "Japan"
+          ],
+          "points": 15,
+          "media": "media/g01.png"
+        },
+        {
+          "prompt": "Which country does this flag belong to? (2/10)",
+          "answers": [
+            "Brazil"
+          ],
+          "points": 15,
+          "media": "media/g02.png"
+        },
+        {
+          "prompt": "Which country does this flag belong to? (3/10)",
+          "answers": [
+            "Canada"
+          ],
+          "points": 15,
+          "media": "media/g03.png"
+        },
+        {
+          "prompt": "Which country does this flag belong to? (4/10)",
+          "answers": [
+            "France"
+          ],
+          "points": 15,
+          "media": "media/g04.png"
+        },
+        {
+          "prompt": "Which country does this flag belong to? (5/10)",
+          "answers": [
+            "Italy"
+          ],
+          "points": 15,
+          "media": "media/g05.png"
+        },
+        {
+          "prompt": "Which country does this flag belong to? (6/10)",
+          "answers": [
+            "Spain"
+          ],
+          "points": 15,
+          "media": "media/g06.png"
+        },
+        {
+          "prompt": "Which country does this flag belong to? (7/10)",
+          "answers": [
+            "United Kingdom"
+          ],
+          "points": 15,
+          "media": "media/g07.png"
+        },
+        {
+          "prompt": "Which country does this flag belong to? (8/10)",
+          "answers": [
+            "Germany"
+          ],
+          "points": 15,
+          "media": "media/g08.png"
+        },
+        {
+          "prompt": "Which country does this flag belong to? (9/10)",
+          "answers": [
+            "Switzerland"
+          ],
+          "points": 15,
+          "media": "media/g09.png"
+        },
+        {
+          "prompt": "Which country does this flag belong to? (10/10)",
+          "answers": [
+            "Greece"
+          ],
+          "points": 15,
+          "media": "media/g10.png"
+        },
+        {
+          "prompt": "What can you spot on your travels? (1/10)",
+          "answers": [
+            "Statue of Liberty"
+          ],
+          "points": 15,
+          "media": "media/g11.png"
+        },
+        {
+          "prompt": "What can you spot on your travels? (2/10)",
+          "answers": [
+            "Tokyo Tower"
+          ],
+          "points": 15,
+          "media": "media/g12.png"
+        },
+        {
+          "prompt": "What can you spot on your travels? (3/10)",
+          "answers": [
+            "Easter Island moai"
+          ],
+          "points": 15,
+          "media": "media/g13.png"
+        },
+        {
+          "prompt": "What can you spot on your travels? (4/10)",
+          "answers": [
+            "mosque"
+          ],
+          "points": 15,
+          "media": "media/g14.png"
+        },
+        {
+          "prompt": "What can you spot on your travels? (5/10)",
+          "answers": [
+            "stadium"
+          ],
+          "points": 15,
+          "media": "media/g15.png"
+        },
+        {
+          "prompt": "What can you spot on your travels? (6/10)",
+          "answers": [
+            "Japanese shrine gate (torii)"
+          ],
+          "points": 15,
+          "media": "media/g16.png"
+        },
+        {
+          "prompt": "What can you spot on your travels? (7/10)",
+          "answers": [
+            "fountain"
+          ],
+          "points": 15,
+          "media": "media/g17.png"
+        },
+        {
+          "prompt": "What can you spot on your travels? (8/10)",
+          "answers": [
+            "Ferris wheel"
+          ],
+          "points": 15,
+          "media": "media/g18.png"
+        },
+        {
+          "prompt": "What can you spot on your travels? (9/10)",
+          "answers": [
+            "bridge"
+          ],
+          "points": 15,
+          "media": "media/g19.png"
+        },
+        {
+          "prompt": "What can you spot on your travels? (10/10)",
+          "answers": [
+            "tent"
+          ],
+          "points": 15,
+          "media": "media/g20.png"
+        },
+        {
+          "prompt": "What feature of nature is this? (1/10)",
+          "answers": [
+            "volcano"
+          ],
+          "points": 15,
+          "media": "media/g21.png"
+        },
+        {
+          "prompt": "What feature of nature is this? (2/10)",
+          "answers": [
+            "island"
+          ],
+          "points": 15,
+          "media": "media/g22.png"
+        },
+        {
+          "prompt": "What feature of nature is this? (3/10)",
+          "answers": [
+            "desert"
+          ],
+          "points": 15,
+          "media": "media/g23.png"
+        },
+        {
+          "prompt": "What feature of nature is this? (4/10)",
+          "answers": [
+            "snowy mountain"
+          ],
+          "points": 15,
+          "media": "media/g24.png"
+        },
+        {
+          "prompt": "What feature of nature is this? (5/10)",
+          "answers": [
+            "rainbow"
+          ],
+          "points": 15,
+          "media": "media/g25.png"
+        },
+        {
+          "prompt": "What feature of nature is this? (6/10)",
+          "answers": [
+            "tornado"
+          ],
+          "points": 15,
+          "media": "media/g26.png"
+        },
+        {
+          "prompt": "What feature of nature is this? (7/10)",
+          "answers": [
+            "wave"
+          ],
+          "points": 15,
+          "media": "media/g27.png"
+        },
+        {
+          "prompt": "What feature of nature is this? (8/10)",
+          "answers": [
+            "cactus"
+          ],
+          "points": 15,
+          "media": "media/g28.png"
+        },
+        {
+          "prompt": "What feature of nature is this? (9/10)",
+          "answers": [
+            "palm tree"
+          ],
+          "points": 15,
+          "media": "media/g29.png"
+        },
+        {
+          "prompt": "What feature of nature is this? (10/10)",
+          "answers": [
+            "ice cube"
+          ],
+          "points": 15,
+          "media": "media/g30.png"
+        }
+      ]
+    },
+    {
+      "name": "Collective memory",
+      "questions": [
+        {
+          "prompt": "Which five forms of transport did you take?",
+          "answers": [
+            "sailboat",
+            "canoe",
+            "minibus",
+            "cable car",
+            "scooter"
+          ],
+          "points": 10,
+          "media": "media/v4.mp4"
+        },
+        {
+          "prompt": "Which five pictures reminded you of the seaside?",
+          "answers": [
+            "beach",
+            "shell",
+            "flip-flop",
+            "sunglasses",
+            "bucket"
+          ],
+          "points": 10,
+          "media": "media/v5.mp4"
+        },
+        {
+          "prompt": "Which five countries’ flags did you see?",
+          "answers": [
+            "Mexico",
+            "India",
+            "United States",
+            "Turkey",
+            "Australia"
+          ],
+          "points": 10,
+          "media": "media/v6.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Final",
+      "questions": [
+        {
+          "prompt": "Name the capitals of France, Italy, Spain, Germany and Portugal.",
+          "answers": [
+            "Paris",
+            "Rome",
+            "Madrid",
+            "Berlin",
+            "Lisbon"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Name the five oceans.",
+          "answers": [
+            "Pacific",
+            "Atlantic",
+            "Indian",
+            "Arctic",
+            "Southern"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Which countries are Tokyo, Sydney, Cairo, Toronto and Rio de Janeiro in?",
+          "answers": [
+            "Japan",
+            "Australia",
+            "Egypt",
+            "Canada",
+            "Brazil"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Name the five countries bordering Switzerland.",
+          "answers": [
+            "France",
+            "Germany",
+            "Italy",
+            "Austria",
+            "Liechtenstein"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What languages are most widely spoken in Mexico, Brazil, Japan, Germany and Italy?",
+          "answers": [
+            "Spanish",
+            "Portuguese",
+            "Japanese",
+            "German",
+            "Italian"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Which cities have Big Ben, the Colosseum, the Atomium, the Eiffel Tower and the Statue of Liberty?",
+          "answers": [
+            "London",
+            "Rome",
+            "Brussels",
+            "Paris",
+            "New York"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Name the five Nordic countries.",
+          "answers": [
+            "Iceland",
+            "Norway",
+            "Sweden",
+            "Denmark",
+            "Finland"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Which rivers flow through Paris, London, Rome, Cairo and Antwerp?",
+          "answers": [
+            "Seine",
+            "Thames",
+            "Tiber",
+            "Nile",
+            "Scheldt"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Name the countries with a maple leaf, a red sun, a white cross on a red square, the Union Jack and a yellow diamond on green.",
+          "answers": [
+            "Canada",
+            "Japan",
+            "Switzerland",
+            "United Kingdom",
+            "Brazil"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Name the capitals of the Netherlands, Greece, Austria, Ireland and the UK.",
+          "answers": [
+            "Amsterdam",
+            "Athens",
+            "Vienna",
+            "Dublin",
+            "London"
+          ],
+          "points": 20
+        }
+      ]
+    }
+  ]
+}

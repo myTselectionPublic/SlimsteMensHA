@@ -156,13 +156,18 @@ def initial_packs(root, initial=True, language="nl"):
                 variants[code] = _translate_demo(dutch, code)
             except (OSError, KeyError, ValueError) as err:
                 logging.getLogger(__name__).warning("Cannot translate Quizavond to %s: %s", code, err)
-        # Preserve the system-language key for existing sessions.
-        packs[key] = variants.get(language, dutch)
+        # A portable Quizavond installation has extra translation files, so it
+        # cannot pass the auto-update check. Keep its saved demo key usable.
+        source = key
+        if (key == ".demo" and "quizavond" in packs
+                and packs["quizavond"].fingerprint == dutch.fingerprint
+                and all(f".{code}.quizavond" in packs for code in ("en", "fr"))):
+            source = "quizavond"
+        primary = variants.get(language, dutch)
+        packs[key] = replace(primary, source_key=source)
         for code, variant in variants.items():
-            if variant is packs[key] or f".{code}.quizavond" in packs:
-                continue
-            if key == ".demo" and code == "nl" and "quizavond" in packs:
+            if variant is primary or source != key:
                 continue
             alias = f".{code}.{key.lstrip('.')}"
-            packs[alias] = replace(variant, key=alias)
+            packs[alias] = replace(variant, key=alias, source_key=key)
     return packs, errors

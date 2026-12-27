@@ -1,0 +1,672 @@
+{
+  "title": "Junior 5 · Sciences et technologie (FR)",
+  "language": "fr",
+  "start_seconds": 60,
+  "rounds": [
+    {
+      "name": "3-6-9",
+      "questions": [
+        {
+          "prompt": "À combien de degrés Celsius l’eau pure gèle-t-elle normalement ?",
+          "answers": [
+            "0 °C"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quelle planète appelle-t-on la planète rouge ?",
+          "answers": [
+            "Mars"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quelle force attire une pomme vers le sol ?",
+          "answers": [
+            "Gravité"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Qu’est-ce qui se déplace le plus vite dans l’air, la lumière ou le son ?",
+          "answers": [
+            "La lumière"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "De quel gaz avons-nous besoin pour respirer ?",
+          "answers": [
+            "Oxygène"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Combien de minutes y a-t-il dans une heure et demie ?",
+          "answers": [
+            "90"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quel est le nom courant de H₂O ?",
+          "answers": [
+            "Eau"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quelle étoile est la plus proche de la Terre ?",
+          "answers": [
+            "Le Soleil"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quels sont les deux chiffres du système binaire ?",
+          "answers": [
+            "0 & 1"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Que mesure-t-on avec un thermomètre ?",
+          "answers": [
+            "Température"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Qu’est-ce qui rebondit quand on entend un écho ?",
+          "answers": [
+            "Le son"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Comment appelle-t-on le passage de l’eau liquide à la vapeur ?",
+          "answers": [
+            "Évaporation"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quel métal un aimant ordinaire attire-t-il, le fer ou l’or ?",
+          "answers": [
+            "Fer"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quelle touche sépare les mots quand on tape un texte ?",
+          "answers": [
+            "Barre d’espace"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Combien de temps environ la Terre met-elle pour faire le tour du Soleil ?",
+          "answers": [
+            "Un an"
+          ],
+          "points": 10
+        }
+      ]
+    },
+    {
+      "name": "Porte ouverte",
+      "questions": [
+        {
+          "prompt": "Quels étaient les quatre phénomènes naturels ou formes de l’eau ?",
+          "answers": [
+            "éclair",
+            "feu",
+            "goutte d’eau",
+            "flocon"
+          ],
+          "points": 20,
+          "media": "media/v1.mp4"
+        },
+        {
+          "prompt": "Quels étaient les quatre outils sur l’établi ?",
+          "answers": [
+            "marteau",
+            "scie",
+            "clé plate",
+            "serre-joint"
+          ],
+          "points": 20,
+          "media": "media/v2.mp4"
+        },
+        {
+          "prompt": "Quels étaient les quatre appareils qui transmettaient des sons, images ou messages ?",
+          "answers": [
+            "radio",
+            "téléphone",
+            "fax",
+            "télévision"
+          ],
+          "points": 20,
+          "media": "media/v3.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Puzzle",
+      "questions": [
+        {
+          "prompt": "Quels sont les trois astres ?",
+          "answers": [
+            "Lune",
+            "Soleil",
+            "Terre"
+          ],
+          "points": 30,
+          "clues": [
+            "cratères",
+            "étoile",
+            "planète bleue",
+            "croissant",
+            "chaleur",
+            "continents",
+            "marées",
+            "aube",
+            "équateur",
+            "Apollo",
+            "lumière",
+            "notre maison"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Quels sont les trois objets sur l’établi ?",
+          "answers": [
+            "Aimant",
+            "Pile",
+            "Lampe"
+          ],
+          "points": 30,
+          "clues": [
+            "pôle nord",
+            "plus",
+            "lumière",
+            "pôle sud",
+            "moins",
+            "interrupteur",
+            "fer",
+            "recharge",
+            "ampoule",
+            "attirer",
+            "énergie",
+            "douille"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Quelles sont les trois parties du corps ?",
+          "answers": [
+            "Oreille",
+            "Œil",
+            "Nez"
+          ],
+          "points": 30,
+          "clues": [
+            "son",
+            "iris",
+            "odeur",
+            "tympan",
+            "pupille",
+            "éternuer",
+            "ouïe",
+            "cils",
+            "odorat",
+            "lobe",
+            "vue",
+            "se moucher"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Galerie",
+      "questions": [
+        {
+          "prompt": "Que vois-tu au laboratoire ou à l’atelier ? (1/10)",
+          "answers": [
+            "microscope"
+          ],
+          "points": 15,
+          "media": "media/g01.png"
+        },
+        {
+          "prompt": "Que vois-tu au laboratoire ou à l’atelier ? (2/10)",
+          "answers": [
+            "télescope"
+          ],
+          "points": 15,
+          "media": "media/g02.png"
+        },
+        {
+          "prompt": "Que vois-tu au laboratoire ou à l’atelier ? (3/10)",
+          "answers": [
+            "aimant"
+          ],
+          "points": 15,
+          "media": "media/g03.png"
+        },
+        {
+          "prompt": "Que vois-tu au laboratoire ou à l’atelier ? (4/10)",
+          "answers": [
+            "tube à essai"
+          ],
+          "points": 15,
+          "media": "media/g04.png"
+        },
+        {
+          "prompt": "Que vois-tu au laboratoire ou à l’atelier ? (5/10)",
+          "answers": [
+            "ADN"
+          ],
+          "points": 15,
+          "media": "media/g05.png"
+        },
+        {
+          "prompt": "Que vois-tu au laboratoire ou à l’atelier ? (6/10)",
+          "answers": [
+            "thermomètre"
+          ],
+          "points": 15,
+          "media": "media/g06.png"
+        },
+        {
+          "prompt": "Que vois-tu au laboratoire ou à l’atelier ? (7/10)",
+          "answers": [
+            "pile"
+          ],
+          "points": 15,
+          "media": "media/g07.png"
+        },
+        {
+          "prompt": "Que vois-tu au laboratoire ou à l’atelier ? (8/10)",
+          "answers": [
+            "ampoule"
+          ],
+          "points": 15,
+          "media": "media/g08.png"
+        },
+        {
+          "prompt": "Que vois-tu au laboratoire ou à l’atelier ? (9/10)",
+          "answers": [
+            "roue dentée"
+          ],
+          "points": 15,
+          "media": "media/g09.png"
+        },
+        {
+          "prompt": "Que vois-tu au laboratoire ou à l’atelier ? (10/10)",
+          "answers": [
+            "fiche électrique"
+          ],
+          "points": 15,
+          "media": "media/g10.png"
+        },
+        {
+          "prompt": "Que reconnais-tu dans l’espace ? (1/10)",
+          "answers": [
+            "Saturne"
+          ],
+          "points": 15,
+          "media": "media/g11.png"
+        },
+        {
+          "prompt": "Que reconnais-tu dans l’espace ? (2/10)",
+          "answers": [
+            "Soleil"
+          ],
+          "points": 15,
+          "media": "media/g12.png"
+        },
+        {
+          "prompt": "Que reconnais-tu dans l’espace ? (3/10)",
+          "answers": [
+            "pleine lune"
+          ],
+          "points": 15,
+          "media": "media/g13.png"
+        },
+        {
+          "prompt": "Que reconnais-tu dans l’espace ? (4/10)",
+          "answers": [
+            "comète"
+          ],
+          "points": 15,
+          "media": "media/g14.png"
+        },
+        {
+          "prompt": "Que reconnais-tu dans l’espace ? (5/10)",
+          "answers": [
+            "Terre"
+          ],
+          "points": 15,
+          "media": "media/g15.png"
+        },
+        {
+          "prompt": "Que reconnais-tu dans l’espace ? (6/10)",
+          "answers": [
+            "fusée"
+          ],
+          "points": 15,
+          "media": "media/g16.png"
+        },
+        {
+          "prompt": "Que reconnais-tu dans l’espace ? (7/10)",
+          "answers": [
+            "satellite"
+          ],
+          "points": 15,
+          "media": "media/g17.png"
+        },
+        {
+          "prompt": "Que reconnais-tu dans l’espace ? (8/10)",
+          "answers": [
+            "astronaute"
+          ],
+          "points": 15,
+          "media": "media/g18.png"
+        },
+        {
+          "prompt": "Que reconnais-tu dans l’espace ? (9/10)",
+          "answers": [
+            "ciel étoilé ou Voie lactée"
+          ],
+          "points": 15,
+          "media": "media/g19.png"
+        },
+        {
+          "prompt": "Que reconnais-tu dans l’espace ? (10/10)",
+          "answers": [
+            "étoile filante"
+          ],
+          "points": 15,
+          "media": "media/g20.png"
+        },
+        {
+          "prompt": "Quel appareil ou accessoire vois-tu ? (1/10)",
+          "answers": [
+            "ordinateur portable"
+          ],
+          "points": 15,
+          "media": "media/g21.png"
+        },
+        {
+          "prompt": "Quel appareil ou accessoire vois-tu ? (2/10)",
+          "answers": [
+            "souris"
+          ],
+          "points": 15,
+          "media": "media/g22.png"
+        },
+        {
+          "prompt": "Quel appareil ou accessoire vois-tu ? (3/10)",
+          "answers": [
+            "clavier"
+          ],
+          "points": 15,
+          "media": "media/g23.png"
+        },
+        {
+          "prompt": "Quel appareil ou accessoire vois-tu ? (4/10)",
+          "answers": [
+            "imprimante"
+          ],
+          "points": 15,
+          "media": "media/g24.png"
+        },
+        {
+          "prompt": "Quel appareil ou accessoire vois-tu ? (5/10)",
+          "answers": [
+            "smartphone"
+          ],
+          "points": 15,
+          "media": "media/g25.png"
+        },
+        {
+          "prompt": "Quel appareil ou accessoire vois-tu ? (6/10)",
+          "answers": [
+            "disquette"
+          ],
+          "points": 15,
+          "media": "media/g26.png"
+        },
+        {
+          "prompt": "Quel appareil ou accessoire vois-tu ? (7/10)",
+          "answers": [
+            "antenne parabolique"
+          ],
+          "points": 15,
+          "media": "media/g27.png"
+        },
+        {
+          "prompt": "Quel appareil ou accessoire vois-tu ? (8/10)",
+          "answers": [
+            "appareil photo"
+          ],
+          "points": 15,
+          "media": "media/g28.png"
+        },
+        {
+          "prompt": "Quel appareil ou accessoire vois-tu ? (9/10)",
+          "answers": [
+            "casque audio"
+          ],
+          "points": 15,
+          "media": "media/g29.png"
+        },
+        {
+          "prompt": "Quel appareil ou accessoire vois-tu ? (10/10)",
+          "answers": [
+            "manette à manche"
+          ],
+          "points": 15,
+          "media": "media/g30.png"
+        }
+      ]
+    },
+    {
+      "name": "Mémoire collective",
+      "questions": [
+        {
+          "prompt": "Quels étaient les cinq objets du laboratoire ?",
+          "answers": [
+            "boîte de Petri",
+            "lunettes de protection",
+            "blouse",
+            "tube à essai",
+            "microscope"
+          ],
+          "points": 10,
+          "media": "media/v4.mp4"
+        },
+        {
+          "prompt": "Quelles étaient les cinq images météo ?",
+          "answers": [
+            "pluie",
+            "soleil derrière un nuage",
+            "brouillard",
+            "tornade",
+            "arc-en-ciel"
+          ],
+          "points": 10,
+          "media": "media/v5.mp4"
+        },
+        {
+          "prompt": "Quels étaient les cinq objets sur le pupitre ?",
+          "answers": [
+            "règle",
+            "équerre",
+            "boulier",
+            "ciseaux",
+            "trombone"
+          ],
+          "points": 10,
+          "media": "media/v6.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Finale",
+      "questions": [
+        {
+          "prompt": "Nomme les cinq planètes les plus proches du Soleil.",
+          "answers": [
+            "Mercure",
+            "Vénus",
+            "Terre",
+            "Mars",
+            "Jupiter"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Que mesurent un thermomètre, une balance, un chronomètre, un compteur de vitesse et un pluviomètre ?",
+          "answers": [
+            "température",
+            "masse",
+            "temps",
+            "vitesse",
+            "pluie"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Quels éléments ont les symboles H, O, C, Fe et Au ?",
+          "answers": [
+            "hydrogène",
+            "oxygène",
+            "carbone",
+            "fer",
+            "or"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Quels appareils servent à observer les cellules, voir les étoiles, imprimer, prendre des photos et capter les sons ?",
+          "answers": [
+            "microscope",
+            "télescope",
+            "imprimante",
+            "appareil photo",
+            "micro"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Comment nomme-t-on l’eau gelée, en gaz, en gouttes tombant des nuages, en flocons et en billes de glace qui tombent du ciel ?",
+          "answers": [
+            "glace",
+            "vapeur d’eau",
+            "pluie",
+            "neige",
+            "grêle"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Combien de minutes font 15, 30, 45, 60 et 90 secondes ? Donne des fractions ou des nombres décimaux.",
+          "answers": [
+            "1/4",
+            "1/2",
+            "3/4",
+            "1",
+            "1½"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Quels organes pompent le sang, captent l’oxygène, commandent le corps, filtrent le sang pour produire l’urine et brassent les aliments avalés ?",
+          "answers": [
+            "cœur",
+            "poumons",
+            "cerveau",
+            "reins",
+            "estomac"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Quels sont les cinq nombres après 1 si on double à chaque fois ?",
+          "answers": [
+            "2",
+            "4",
+            "8",
+            "16",
+            "32"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Quelles unités écrit-on m, kg, s, L et °C ?",
+          "answers": [
+            "mètre",
+            "kilogramme",
+            "seconde",
+            "litre",
+            "degré Celsius"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Nomme notre étoile, notre satellite naturel, la planète rouge, la plus grande planète et celle aux anneaux les plus visibles.",
+          "answers": [
+            "Soleil",
+            "Lune",
+            "Mars",
+            "Jupiter",
+            "Saturne"
+          ],
+          "points": 20
+        }
+      ]
+    }
+  ]
+}

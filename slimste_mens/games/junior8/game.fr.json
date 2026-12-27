@@ -1,0 +1,672 @@
+{
+  "title": "Junior 8 · Culture générale (FR)",
+  "language": "fr",
+  "start_seconds": 60,
+  "rounds": [
+    {
+      "name": "3-6-9",
+      "questions": [
+        {
+          "prompt": "Combien vaut le quart de 120 ?",
+          "answers": [
+            "30"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quel organe fait circuler le sang dans ton corps ?",
+          "answers": [
+            "Cœur"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Combien de jours compte une année bissextile ?",
+          "answers": [
+            "366"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quel chiffre romain représente 50 ?",
+          "answers": [
+            "L"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quel est le plus petit nombre premier ?",
+          "answers": [
+            "2"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quel pays a offert la statue de la Liberté aux États-Unis ?",
+          "answers": [
+            "France"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Combien de degrés mesure un angle droit ?",
+          "answers": [
+            "90°"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Qui a peint la Joconde ?",
+          "answers": [
+            "Léonard de Vinci"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Comment appelle-t-on un mot de sens contraire à un autre ?",
+          "answers": [
+            "Antonyme"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Combien de grammes font deux kilos et demi ?",
+          "answers": [
+            "2500 g"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quelle couleur obtient-on en mélangeant de la peinture bleue et jaune ?",
+          "answers": [
+            "Vert"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Combien de faces possède un cube ?",
+          "answers": [
+            "6"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quelle planète est la plus proche du Soleil ?",
+          "answers": [
+            "Mercure"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Comment appelle-t-on un animal qui mange des végétaux et des animaux ?",
+          "answers": [
+            "Omnivore"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Ton train part à 13 h 45 et roule 50 minutes. À quelle heure arrives-tu ?",
+          "answers": [
+            "14:35"
+          ],
+          "points": 10
+        }
+      ]
+    },
+    {
+      "name": "Porte ouverte",
+      "questions": [
+        {
+          "prompt": "Quelles sont les quatre saisons représentées ?",
+          "answers": [
+            "printemps",
+            "été",
+            "automne",
+            "hiver"
+          ],
+          "points": 20,
+          "media": "media/v1.mp4"
+        },
+        {
+          "prompt": "Quelles étaient les quatre heures indiquées ? Réponds sur douze heures.",
+          "answers": [
+            "une heure",
+            "quatre heures",
+            "sept heures",
+            "dix heures"
+          ],
+          "points": 20,
+          "media": "media/v2.mp4"
+        },
+        {
+          "prompt": "Que signifient les quatre symboles ?",
+          "answers": [
+            "interdit",
+            "recyclage",
+            "danger",
+            "interdiction de fumer"
+          ],
+          "points": 20,
+          "media": "media/v3.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Puzzle",
+      "questions": [
+        {
+          "prompt": "Quels sont les trois bâtiments visités ?",
+          "answers": [
+            "Bibliothèque",
+            "Musée",
+            "Hôpital"
+          ],
+          "points": 30,
+          "clues": [
+            "livres",
+            "exposition",
+            "médecin",
+            "emprunter",
+            "collection",
+            "opération",
+            "silence",
+            "guide",
+            "infirmier",
+            "salle de lecture",
+            "œuvre",
+            "patient"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Quelles sont les trois figures géométriques ?",
+          "answers": [
+            "Triangle",
+            "Cercle",
+            "Cube"
+          ],
+          "points": 30,
+          "clues": [
+            "trois côtés",
+            "rayon",
+            "six faces",
+            "180 degrés",
+            "diamètre",
+            "dé",
+            "trois angles",
+            "rond",
+            "huit sommets",
+            "trois sommets",
+            "centre",
+            "douze arêtes"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Quelles sont les trois grandeurs mesurables ?",
+          "answers": [
+            "Temps",
+            "Longueur",
+            "Masse"
+          ],
+          "points": 30,
+          "clues": [
+            "seconde",
+            "mètre",
+            "kilo",
+            "horloge",
+            "règle",
+            "balance",
+            "minute",
+            "distance",
+            "gramme",
+            "heure",
+            "centimètre",
+            "tonne"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Galerie",
+      "questions": [
+        {
+          "prompt": "Quelle partie du corps vois-tu ? (1/10)",
+          "answers": [
+            "cerveau"
+          ],
+          "points": 15,
+          "media": "media/g01.png"
+        },
+        {
+          "prompt": "Quelle partie du corps vois-tu ? (2/10)",
+          "answers": [
+            "cœur"
+          ],
+          "points": 15,
+          "media": "media/g02.png"
+        },
+        {
+          "prompt": "Quelle partie du corps vois-tu ? (3/10)",
+          "answers": [
+            "poumons"
+          ],
+          "points": 15,
+          "media": "media/g03.png"
+        },
+        {
+          "prompt": "Quelle partie du corps vois-tu ? (4/10)",
+          "answers": [
+            "dent"
+          ],
+          "points": 15,
+          "media": "media/g04.png"
+        },
+        {
+          "prompt": "Quelle partie du corps vois-tu ? (5/10)",
+          "answers": [
+            "oreille"
+          ],
+          "points": 15,
+          "media": "media/g05.png"
+        },
+        {
+          "prompt": "Quelle partie du corps vois-tu ? (6/10)",
+          "answers": [
+            "nez"
+          ],
+          "points": 15,
+          "media": "media/g06.png"
+        },
+        {
+          "prompt": "Quelle partie du corps vois-tu ? (7/10)",
+          "answers": [
+            "langue"
+          ],
+          "points": 15,
+          "media": "media/g07.png"
+        },
+        {
+          "prompt": "Quelle partie du corps vois-tu ? (8/10)",
+          "answers": [
+            "œil"
+          ],
+          "points": 15,
+          "media": "media/g08.png"
+        },
+        {
+          "prompt": "Quelle partie du corps vois-tu ? (9/10)",
+          "answers": [
+            "os"
+          ],
+          "points": 15,
+          "media": "media/g09.png"
+        },
+        {
+          "prompt": "Quelle partie du corps vois-tu ? (10/10)",
+          "answers": [
+            "pied"
+          ],
+          "points": 15,
+          "media": "media/g10.png"
+        },
+        {
+          "prompt": "Quel est ce fruit ou ce légume ? (1/10)",
+          "answers": [
+            "kiwi"
+          ],
+          "points": 15,
+          "media": "media/g11.png"
+        },
+        {
+          "prompt": "Quel est ce fruit ou ce légume ? (2/10)",
+          "answers": [
+            "ananas"
+          ],
+          "points": 15,
+          "media": "media/g12.png"
+        },
+        {
+          "prompt": "Quel est ce fruit ou ce légume ? (3/10)",
+          "answers": [
+            "avocat"
+          ],
+          "points": 15,
+          "media": "media/g13.png"
+        },
+        {
+          "prompt": "Quel est ce fruit ou ce légume ? (4/10)",
+          "answers": [
+            "pastèque"
+          ],
+          "points": 15,
+          "media": "media/g14.png"
+        },
+        {
+          "prompt": "Quel est ce fruit ou ce légume ? (5/10)",
+          "answers": [
+            "noix de coco"
+          ],
+          "points": 15,
+          "media": "media/g15.png"
+        },
+        {
+          "prompt": "Quel est ce fruit ou ce légume ? (6/10)",
+          "answers": [
+            "aubergine"
+          ],
+          "points": 15,
+          "media": "media/g16.png"
+        },
+        {
+          "prompt": "Quel est ce fruit ou ce légume ? (7/10)",
+          "answers": [
+            "brocoli"
+          ],
+          "points": 15,
+          "media": "media/g17.png"
+        },
+        {
+          "prompt": "Quel est ce fruit ou ce légume ? (8/10)",
+          "answers": [
+            "maïs"
+          ],
+          "points": 15,
+          "media": "media/g18.png"
+        },
+        {
+          "prompt": "Quel est ce fruit ou ce légume ? (9/10)",
+          "answers": [
+            "poivron"
+          ],
+          "points": 15,
+          "media": "media/g19.png"
+        },
+        {
+          "prompt": "Quel est ce fruit ou ce légume ? (10/10)",
+          "answers": [
+            "ail"
+          ],
+          "points": 15,
+          "media": "media/g20.png"
+        },
+        {
+          "prompt": "Quel est cet objet ? (1/10)",
+          "answers": [
+            "boussole"
+          ],
+          "points": 15,
+          "media": "media/g21.png"
+        },
+        {
+          "prompt": "Quel est cet objet ? (2/10)",
+          "answers": [
+            "sablier"
+          ],
+          "points": 15,
+          "media": "media/g22.png"
+        },
+        {
+          "prompt": "Quel est cet objet ? (3/10)",
+          "answers": [
+            "balance"
+          ],
+          "points": 15,
+          "media": "media/g23.png"
+        },
+        {
+          "prompt": "Quel est cet objet ? (4/10)",
+          "answers": [
+            "clé"
+          ],
+          "points": 15,
+          "media": "media/g24.png"
+        },
+        {
+          "prompt": "Quel est cet objet ? (5/10)",
+          "answers": [
+            "extincteur"
+          ],
+          "points": 15,
+          "media": "media/g25.png"
+        },
+        {
+          "prompt": "Quel est cet objet ? (6/10)",
+          "answers": [
+            "stéthoscope"
+          ],
+          "points": 15,
+          "media": "media/g26.png"
+        },
+        {
+          "prompt": "Quel est cet objet ? (7/10)",
+          "answers": [
+            "tournevis"
+          ],
+          "points": 15,
+          "media": "media/g27.png"
+        },
+        {
+          "prompt": "Quel est cet objet ? (8/10)",
+          "answers": [
+            "lampe de poche"
+          ],
+          "points": 15,
+          "media": "media/g28.png"
+        },
+        {
+          "prompt": "Quel est cet objet ? (9/10)",
+          "answers": [
+            "échelle"
+          ],
+          "points": 15,
+          "media": "media/g29.png"
+        },
+        {
+          "prompt": "Quel est cet objet ? (10/10)",
+          "answers": [
+            "boîte à outils"
+          ],
+          "points": 15,
+          "media": "media/g30.png"
+        }
+      ]
+    },
+    {
+      "name": "Mémoire collective",
+      "questions": [
+        {
+          "prompt": "Quels étaient les cinq objets de la maison ?",
+          "answers": [
+            "lit",
+            "baignoire",
+            "porte",
+            "canapé",
+            "chaise"
+          ],
+          "points": 10,
+          "media": "media/v4.mp4"
+        },
+        {
+          "prompt": "Quels étaient les cinq objets de la rentrée ?",
+          "answers": [
+            "livres",
+            "crayon",
+            "cahier",
+            "sac à dos",
+            "crayon de cire"
+          ],
+          "points": 10,
+          "media": "media/v5.mp4"
+        },
+        {
+          "prompt": "Quels étaient les cinq articles à porter ?",
+          "answers": [
+            "gants",
+            "écharpe",
+            "chapeau",
+            "botte",
+            "manteau"
+          ],
+          "points": 10,
+          "media": "media/v6.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Finale",
+      "questions": [
+        {
+          "prompt": "Quels sont les cinq premiers nombres premiers ?",
+          "answers": [
+            "2",
+            "3",
+            "5",
+            "7",
+            "11"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Quels sont les cinq mois entre janvier et juillet ?",
+          "answers": [
+            "février",
+            "mars",
+            "avril",
+            "mai",
+            "juin"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Quelles sont les cinq voyelles du mot oiseau ?",
+          "answers": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Quels chiffres romains représentent 1, 5, 10, 50 et 100 ?",
+          "answers": [
+            "I",
+            "V",
+            "X",
+            "L",
+            "C"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Nomme les cinq doigts d’une main.",
+          "answers": [
+            "pouce",
+            "index",
+            "majeur",
+            "annulaire",
+            "auriculaire"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Quels sont les carrés des nombres de 1 à 5 ?",
+          "answers": [
+            "1",
+            "4",
+            "9",
+            "16",
+            "25"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Classe le requin, la grenouille, le dauphin, le serpent et le manchot parmi mammifère, oiseau, poisson, reptile et amphibien.",
+          "answers": [
+            "dauphin – mammifère",
+            "manchot – oiseau",
+            "requin – poisson",
+            "serpent – reptile",
+            "grenouille – amphibien"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Comment appelle-t-on les polygones à 3, 4, 5, 6 et 8 côtés ?",
+          "answers": [
+            "triangle",
+            "quadrilatère",
+            "pentagone",
+            "hexagone",
+            "octogone"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Combien font 10 %, 20 %, 25 %, 50 % et 75 % de 200 ?",
+          "answers": [
+            "20",
+            "40",
+            "50",
+            "100",
+            "150"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Quelles sont les cinq saveurs de base que ta langue peut reconnaître ?",
+          "answers": [
+            "sucré",
+            "acide",
+            "salé",
+            "amer",
+            "umami"
+          ],
+          "points": 20
+        }
+      ]
+    }
+  ]
+}

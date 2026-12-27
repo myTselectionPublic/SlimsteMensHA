@@ -1,0 +1,672 @@
+{
+  "title": "Junior 4 · Sports et jeux (FR)",
+  "language": "fr",
+  "start_seconds": 60,
+  "rounds": [
+    {
+      "name": "3-6-9",
+      "questions": [
+        {
+          "prompt": "Combien de joueurs par équipe commencent normalement un match de football sur le terrain ?",
+          "answers": [
+            "11"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Dans quel sport envoie-t-on un volant par-dessus un filet ?",
+          "answers": [
+            "Badminton"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Combien de points vaut un lancer franc réussi au basket ?",
+          "answers": [
+            "1"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quelle est la couleur du maillot du leader du Tour de France ?",
+          "answers": [
+            "Jaune"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quel joueur de football peut défendre son but avec les mains ?",
+          "answers": [
+            "Gardien de but"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Combien d’anneaux y a-t-il sur le drapeau olympique ?",
+          "answers": [
+            "5"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Dans quel sport peut-on entendre quinze-zéro après le premier point ?",
+          "answers": [
+            "Tennis"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Combien de mètres font quatre longueurs dans une piscine de 25 mètres ?",
+          "answers": [
+            "100 m"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quelle pièce des échecs saute en forme de L ?",
+          "answers": [
+            "Cavalier"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Comment s’appelle le disque utilisé au hockey sur glace ?",
+          "answers": [
+            "Palet"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quelle médaille reçoit le deuxième aux Jeux olympiques ?",
+          "answers": [
+            "Argent"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quelle ligne franchit-on à la fin d’une course ?",
+          "answers": [
+            "Ligne d’arrivée"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Dans quel sport fait-on un strike en renversant dix quilles d’un coup ?",
+          "answers": [
+            "Bowling"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Combien de roues ont deux vélos ordinaires en tout ?",
+          "answers": [
+            "4"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quelle nage porte le nom d’un insecte ?",
+          "answers": [
+            "Papillon"
+          ],
+          "points": 10
+        }
+      ]
+    },
+    {
+      "name": "Porte ouverte",
+      "questions": [
+        {
+          "prompt": "Nomme le prix à anses et les trois couleurs de médailles.",
+          "answers": [
+            "coupe",
+            "or",
+            "argent",
+            "bronze"
+          ],
+          "points": 20,
+          "media": "media/v1.mp4"
+        },
+        {
+          "prompt": "Quels étaient les quatre articles de sport à porter, chaussures comprises ?",
+          "answers": [
+            "basket",
+            "chaussettes",
+            "short",
+            "t-shirt"
+          ],
+          "points": 20,
+          "media": "media/v2.mp4"
+        },
+        {
+          "prompt": "Quels étaient les quatre sports d’hiver ?",
+          "answers": [
+            "snowboard",
+            "ski",
+            "luge",
+            "patinage"
+          ],
+          "points": 20,
+          "media": "media/v3.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Puzzle",
+      "questions": [
+        {
+          "prompt": "Quels sont les trois sports de ballon ou de balle ?",
+          "answers": [
+            "Football",
+            "Tennis",
+            "Basket"
+          ],
+          "points": 30,
+          "clues": [
+            "penalty",
+            "raquette",
+            "panier",
+            "gardien",
+            "set",
+            "dribble",
+            "hors-jeu",
+            "service",
+            "dunk",
+            "corner",
+            "Wimbledon",
+            "trois points"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Quels sont les trois sports ?",
+          "answers": [
+            "Natation",
+            "Cyclisme",
+            "Course à pied"
+          ],
+          "points": 30,
+          "clues": [
+            "maillot",
+            "peloton",
+            "sprint",
+            "eau",
+            "pédale",
+            "marathon",
+            "brasse",
+            "guidon",
+            "starting-block",
+            "bonnet",
+            "maillot jaune",
+            "baskets"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Qui sont les trois personnes au match de foot ?",
+          "answers": [
+            "Arbitre",
+            "Supporter",
+            "Entraîneur"
+          ],
+          "points": 30,
+          "clues": [
+            "sifflet",
+            "écharpe",
+            "exercices",
+            "carton rouge",
+            "encourager",
+            "tactique",
+            "règles",
+            "tribune",
+            "remplacement",
+            "faute",
+            "fan",
+            "coach"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Galerie",
+      "questions": [
+        {
+          "prompt": "De quel sport s’agit-il ? (1/10)",
+          "answers": [
+            "football"
+          ],
+          "points": 15,
+          "media": "media/g01.png"
+        },
+        {
+          "prompt": "De quel sport s’agit-il ? (2/10)",
+          "answers": [
+            "basket"
+          ],
+          "points": 15,
+          "media": "media/g02.png"
+        },
+        {
+          "prompt": "De quel sport s’agit-il ? (3/10)",
+          "answers": [
+            "football américain"
+          ],
+          "points": 15,
+          "media": "media/g03.png"
+        },
+        {
+          "prompt": "De quel sport s’agit-il ? (4/10)",
+          "answers": [
+            "baseball"
+          ],
+          "points": 15,
+          "media": "media/g04.png"
+        },
+        {
+          "prompt": "De quel sport s’agit-il ? (5/10)",
+          "answers": [
+            "tennis"
+          ],
+          "points": 15,
+          "media": "media/g05.png"
+        },
+        {
+          "prompt": "De quel sport s’agit-il ? (6/10)",
+          "answers": [
+            "volley"
+          ],
+          "points": 15,
+          "media": "media/g06.png"
+        },
+        {
+          "prompt": "De quel sport s’agit-il ? (7/10)",
+          "answers": [
+            "rugby"
+          ],
+          "points": 15,
+          "media": "media/g07.png"
+        },
+        {
+          "prompt": "De quel sport s’agit-il ? (8/10)",
+          "answers": [
+            "billard américain"
+          ],
+          "points": 15,
+          "media": "media/g08.png"
+        },
+        {
+          "prompt": "De quel sport s’agit-il ? (9/10)",
+          "answers": [
+            "tennis de table"
+          ],
+          "points": 15,
+          "media": "media/g09.png"
+        },
+        {
+          "prompt": "De quel sport s’agit-il ? (10/10)",
+          "answers": [
+            "badminton"
+          ],
+          "points": 15,
+          "media": "media/g10.png"
+        },
+        {
+          "prompt": "Quel sport pratique cette personne ? (1/10)",
+          "answers": [
+            "natation"
+          ],
+          "points": 15,
+          "media": "media/g11.png"
+        },
+        {
+          "prompt": "Quel sport pratique cette personne ? (2/10)",
+          "answers": [
+            "cyclisme"
+          ],
+          "points": 15,
+          "media": "media/g12.png"
+        },
+        {
+          "prompt": "Quel sport pratique cette personne ? (3/10)",
+          "answers": [
+            "surf"
+          ],
+          "points": 15,
+          "media": "media/g13.png"
+        },
+        {
+          "prompt": "Quel sport pratique cette personne ? (4/10)",
+          "answers": [
+            "course hippique"
+          ],
+          "points": 15,
+          "media": "media/g14.png"
+        },
+        {
+          "prompt": "Quel sport pratique cette personne ? (5/10)",
+          "answers": [
+            "escrime"
+          ],
+          "points": 15,
+          "media": "media/g15.png"
+        },
+        {
+          "prompt": "Quel sport pratique cette personne ? (6/10)",
+          "answers": [
+            "gymnastique"
+          ],
+          "points": 15,
+          "media": "media/g16.png"
+        },
+        {
+          "prompt": "Quel sport pratique cette personne ? (7/10)",
+          "answers": [
+            "lutte"
+          ],
+          "points": 15,
+          "media": "media/g17.png"
+        },
+        {
+          "prompt": "Quel sport pratique cette personne ? (8/10)",
+          "answers": [
+            "haltérophilie"
+          ],
+          "points": 15,
+          "media": "media/g18.png"
+        },
+        {
+          "prompt": "Quel sport pratique cette personne ? (9/10)",
+          "answers": [
+            "handball"
+          ],
+          "points": 15,
+          "media": "media/g19.png"
+        },
+        {
+          "prompt": "Quel sport pratique cette personne ? (10/10)",
+          "answers": [
+            "water-polo"
+          ],
+          "points": 15,
+          "media": "media/g20.png"
+        },
+        {
+          "prompt": "Quel est cet équipement sportif ? (1/10)",
+          "answers": [
+            "patin à glace"
+          ],
+          "points": 15,
+          "media": "media/g21.png"
+        },
+        {
+          "prompt": "Quel est cet équipement sportif ? (2/10)",
+          "answers": [
+            "gant de boxe"
+          ],
+          "points": 15,
+          "media": "media/g22.png"
+        },
+        {
+          "prompt": "Quel est cet équipement sportif ? (3/10)",
+          "answers": [
+            "kimono"
+          ],
+          "points": 15,
+          "media": "media/g23.png"
+        },
+        {
+          "prompt": "Quel est cet équipement sportif ? (4/10)",
+          "answers": [
+            "skateboard"
+          ],
+          "points": 15,
+          "media": "media/g24.png"
+        },
+        {
+          "prompt": "Quel est cet équipement sportif ? (5/10)",
+          "answers": [
+            "arc et flèche"
+          ],
+          "points": 15,
+          "media": "media/g25.png"
+        },
+        {
+          "prompt": "Quel est cet équipement sportif ? (6/10)",
+          "answers": [
+            "but"
+          ],
+          "points": 15,
+          "media": "media/g26.png"
+        },
+        {
+          "prompt": "Quel est cet équipement sportif ? (7/10)",
+          "answers": [
+            "skis"
+          ],
+          "points": 15,
+          "media": "media/g27.png"
+        },
+        {
+          "prompt": "Quel est cet équipement sportif ? (8/10)",
+          "answers": [
+            "pierre de curling"
+          ],
+          "points": 15,
+          "media": "media/g28.png"
+        },
+        {
+          "prompt": "Quel est cet équipement sportif ? (9/10)",
+          "answers": [
+            "crosse de hockey sur glace"
+          ],
+          "points": 15,
+          "media": "media/g29.png"
+        },
+        {
+          "prompt": "Quel est cet équipement sportif ? (10/10)",
+          "answers": [
+            "luge"
+          ],
+          "points": 15,
+          "media": "media/g30.png"
+        }
+      ]
+    },
+    {
+      "name": "Mémoire collective",
+      "questions": [
+        {
+          "prompt": "Quelles étaient les cinq images de l’entraînement ?",
+          "answers": [
+            "banane",
+            "goutte d’eau",
+            "sac à dos",
+            "casquette",
+            "chronomètre"
+          ],
+          "points": 10,
+          "media": "media/v4.mp4"
+        },
+        {
+          "prompt": "Quels sont les cinq sports associés à ces crosses, battes et raquettes ?",
+          "answers": [
+            "cricket",
+            "crosse",
+            "hockey sur gazon",
+            "tennis de table",
+            "tennis"
+          ],
+          "points": 10,
+          "media": "media/v5.mp4"
+        },
+        {
+          "prompt": "Quels étaient les cinq sports de plein air ?",
+          "answers": [
+            "escalade",
+            "aviron",
+            "course",
+            "plongée",
+            "patin à roulettes"
+          ],
+          "points": 10,
+          "media": "media/v6.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Finale",
+      "questions": [
+        {
+          "prompt": "Quelles sont les cinq couleurs des anneaux olympiques ?",
+          "answers": [
+            "bleu",
+            "jaune",
+            "noir",
+            "vert",
+            "rouge"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Quels sports utilisent un palet, un volant, une épée, une planche de surf et un gant de boxe ?",
+          "answers": [
+            "hockey sur glace",
+            "badminton",
+            "escrime",
+            "surf",
+            "boxe"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Quelles sont les cinq pièces des échecs en dehors du pion ?",
+          "answers": [
+            "roi",
+            "dame",
+            "tour",
+            "fou",
+            "cavalier"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Nomme les quatre nages du quatre nages et la course où quatre nageurs d’une équipe se succèdent.",
+          "answers": [
+            "papillon",
+            "dos",
+            "brasse",
+            "nage libre",
+            "relais"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Quels scores obtient-on avec un à cinq paniers à trois points ?",
+          "answers": [
+            "3",
+            "6",
+            "9",
+            "12",
+            "15"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Quels sports associes-tu à un dunk, un penalty à 11 mètres, un maillot jaune à Paris, Wimbledon et un ippon sur le tatami ?",
+          "answers": [
+            "basket",
+            "football",
+            "cyclisme",
+            "tennis",
+            "judo"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Combien de joueurs par équipe sont en jeu au football, au basket, au volley en salle, au handball et au beach-volley ?",
+          "answers": [
+            "football 11",
+            "basket 5",
+            "volley 6",
+            "handball 7",
+            "beach-volley 2"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Quels sports pratique-t-on avec un cheval sur un hippodrome, un canoë, des patins à roulettes, un arc et un parachute ?",
+          "answers": [
+            "course hippique",
+            "canoë",
+            "patin à roulettes",
+            "tir à l’arc",
+            "parachutisme"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Combien de mètres parcours-tu en 1, 2, 3, 4 et 5 tours de 400 mètres ?",
+          "answers": [
+            "400",
+            "800",
+            "1200",
+            "1600",
+            "2000"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Quels sports utilisent une raquette de ping-pong, dix quilles, un tee de golf, une poutre et des patins de vitesse à lame articulée ?",
+          "answers": [
+            "tennis de table",
+            "bowling",
+            "golf",
+            "gymnastique",
+            "patinage de vitesse"
+          ],
+          "points": 20
+        }
+      ]
+    }
+  ]
+}

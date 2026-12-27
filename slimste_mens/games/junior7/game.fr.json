@@ -1,0 +1,672 @@
+{
+  "title": "Junior 7 · Jeux, jouets et spectacles (FR)",
+  "language": "fr",
+  "start_seconds": 60,
+  "rounds": [
+    {
+      "name": "3-6-9",
+      "questions": [
+        {
+          "prompt": "Quel est le plus grand nombre sur un dé classique à six faces ?",
+          "answers": [
+            "6"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Au UNO, que cries-tu quand il te reste une seule carte ?",
+          "answers": [
+            "UNO"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Comment s’appelle le frère de Mario à la casquette verte ?",
+          "answers": [
+            "Luigi"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Dans quel jeu construit-on avec des blocs en croisant des Creepers ?",
+          "answers": [
+            "Minecraft"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quelle est la couleur principale de Pikachu ?",
+          "answers": [
+            "Jaune"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Combien de cases compte un échiquier classique ?",
+          "answers": [
+            "64"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quel jouet monte et descend le long d’une ficelle ?",
+          "answers": [
+            "Yoyo"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Combien de jetons faut-il aligner pour gagner à Puissance 4 ?",
+          "answers": [
+            "4"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Dans quel jeu retire-t-on les blocs d’une tour en bois un par un ?",
+          "answers": [
+            "Jenga"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Que tourne-t-on sur une guitare pour accorder les cordes ?",
+          "answers": [
+            "Mécaniques"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quel jouet danois utilise des briques à tenons ?",
+          "answers": [
+            "LEGO"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Combien de couleurs a un Rubik’s Cube classique résolu ?",
+          "answers": [
+            "6"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quelle est la somme de deux faces opposées d’un dé classique ?",
+          "answers": [
+            "7"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Comment appelle-t-on le fait de chanter en suivant les paroles sur un écran ?",
+          "answers": [
+            "Karaoké"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Dans quel jeu gagne-t-on en faisant échec et mat ?",
+          "answers": [
+            "Échecs"
+          ],
+          "points": 10
+        }
+      ]
+    },
+    {
+      "name": "Porte ouverte",
+      "questions": [
+        {
+          "prompt": "Quelles étaient les quatre enseignes des cartes à jouer ?",
+          "answers": [
+            "pique",
+            "cœur",
+            "carreau",
+            "trèfle"
+          ],
+          "points": 20,
+          "media": "media/v1.mp4"
+        },
+        {
+          "prompt": "Quelles étaient les quatre directions des flèches ?",
+          "answers": [
+            "haut",
+            "droite",
+            "bas",
+            "gauche"
+          ],
+          "points": 20,
+          "media": "media/v2.mp4"
+        },
+        {
+          "prompt": "Quelles étaient les quatre formes du jeu ?",
+          "answers": [
+            "carré",
+            "cercle",
+            "triangle",
+            "étoile"
+          ],
+          "points": 20,
+          "media": "media/v3.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Puzzle",
+      "questions": [
+        {
+          "prompt": "Quels sont les trois jeux sur la table ?",
+          "answers": [
+            "Échecs",
+            "Dominos",
+            "Puzzle"
+          ],
+          "points": 30,
+          "clues": [
+            "roi",
+            "points",
+            "pièces",
+            "tour",
+            "plaquettes",
+            "coins",
+            "mat",
+            "chute",
+            "assembler",
+            "fou",
+            "double six",
+            "image"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Quels sont les trois instruments du groupe ?",
+          "answers": [
+            "Guitare",
+            "Tambour",
+            "Piano"
+          ],
+          "points": 30,
+          "clues": [
+            "cordes",
+            "baguettes",
+            "touches",
+            "médiator",
+            "peau",
+            "marteaux",
+            "manche",
+            "roulement",
+            "pédales",
+            "accord",
+            "rythme",
+            "à queue"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Quels sont les trois jeux de la récréation ?",
+          "answers": [
+            "Cache-cache",
+            "Corde à sauter",
+            "Billes"
+          ],
+          "points": 30,
+          "clues": [
+            "compter",
+            "tourner",
+            "boules de verre",
+            "chercher",
+            "ficelle",
+            "trou",
+            "yeux fermés",
+            "sauter",
+            "rouler",
+            "cachette",
+            "poignées",
+            "pouce"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Galerie",
+      "questions": [
+        {
+          "prompt": "Avec quoi joues-tu ? (1/10)",
+          "answers": [
+            "ours en peluche"
+          ],
+          "points": 15,
+          "media": "media/g01.png"
+        },
+        {
+          "prompt": "Avec quoi joues-tu ? (2/10)",
+          "answers": [
+            "yo-yo"
+          ],
+          "points": 15,
+          "media": "media/g02.png"
+        },
+        {
+          "prompt": "Avec quoi joues-tu ? (3/10)",
+          "answers": [
+            "cerf-volant"
+          ],
+          "points": 15,
+          "media": "media/g03.png"
+        },
+        {
+          "prompt": "Avec quoi joues-tu ? (4/10)",
+          "answers": [
+            "manette"
+          ],
+          "points": 15,
+          "media": "media/g04.png"
+        },
+        {
+          "prompt": "Avec quoi joues-tu ? (5/10)",
+          "answers": [
+            "dé"
+          ],
+          "points": 15,
+          "media": "media/g05.png"
+        },
+        {
+          "prompt": "Avec quoi joues-tu ? (6/10)",
+          "answers": [
+            "pièce de puzzle"
+          ],
+          "points": 15,
+          "media": "media/g06.png"
+        },
+        {
+          "prompt": "Avec quoi joues-tu ? (7/10)",
+          "answers": [
+            "poupée russe"
+          ],
+          "points": 15,
+          "media": "media/g07.png"
+        },
+        {
+          "prompt": "Avec quoi joues-tu ? (8/10)",
+          "answers": [
+            "toboggan"
+          ],
+          "points": 15,
+          "media": "media/g08.png"
+        },
+        {
+          "prompt": "Avec quoi joues-tu ? (9/10)",
+          "answers": [
+            "bulles"
+          ],
+          "points": 15,
+          "media": "media/g09.png"
+        },
+        {
+          "prompt": "Avec quoi joues-tu ? (10/10)",
+          "answers": [
+            "ballon"
+          ],
+          "points": 15,
+          "media": "media/g10.png"
+        },
+        {
+          "prompt": "Quel est cet instrument ? (1/10)",
+          "answers": [
+            "guitare"
+          ],
+          "points": 15,
+          "media": "media/g11.png"
+        },
+        {
+          "prompt": "Quel est cet instrument ? (2/10)",
+          "answers": [
+            "tambour"
+          ],
+          "points": 15,
+          "media": "media/g12.png"
+        },
+        {
+          "prompt": "Quel est cet instrument ? (3/10)",
+          "answers": [
+            "trompette"
+          ],
+          "points": 15,
+          "media": "media/g13.png"
+        },
+        {
+          "prompt": "Quel est cet instrument ? (4/10)",
+          "answers": [
+            "violon"
+          ],
+          "points": 15,
+          "media": "media/g14.png"
+        },
+        {
+          "prompt": "Quel est cet instrument ? (5/10)",
+          "answers": [
+            "saxophone"
+          ],
+          "points": 15,
+          "media": "media/g15.png"
+        },
+        {
+          "prompt": "Quel est cet instrument ? (6/10)",
+          "answers": [
+            "banjo"
+          ],
+          "points": 15,
+          "media": "media/g16.png"
+        },
+        {
+          "prompt": "Quel est cet instrument ? (7/10)",
+          "answers": [
+            "accordéon"
+          ],
+          "points": 15,
+          "media": "media/g17.png"
+        },
+        {
+          "prompt": "Quel est cet instrument ? (8/10)",
+          "answers": [
+            "clavier"
+          ],
+          "points": 15,
+          "media": "media/g18.png"
+        },
+        {
+          "prompt": "Quel est cet instrument ? (9/10)",
+          "answers": [
+            "maracas"
+          ],
+          "points": 15,
+          "media": "media/g19.png"
+        },
+        {
+          "prompt": "Quel est cet instrument ? (10/10)",
+          "answers": [
+            "flûte"
+          ],
+          "points": 15,
+          "media": "media/g20.png"
+        },
+        {
+          "prompt": "Que vois-tu à la fête foraine ou au cirque ? (1/10)",
+          "answers": [
+            "montagnes russes"
+          ],
+          "points": 15,
+          "media": "media/g21.png"
+        },
+        {
+          "prompt": "Que vois-tu à la fête foraine ou au cirque ? (2/10)",
+          "answers": [
+            "manège"
+          ],
+          "points": 15,
+          "media": "media/g22.png"
+        },
+        {
+          "prompt": "Que vois-tu à la fête foraine ou au cirque ? (3/10)",
+          "answers": [
+            "chapiteau"
+          ],
+          "points": 15,
+          "media": "media/g23.png"
+        },
+        {
+          "prompt": "Que vois-tu à la fête foraine ou au cirque ? (4/10)",
+          "answers": [
+            "jonglage"
+          ],
+          "points": 15,
+          "media": "media/g24.png"
+        },
+        {
+          "prompt": "Que vois-tu à la fête foraine ou au cirque ? (5/10)",
+          "answers": [
+            "clown"
+          ],
+          "points": 15,
+          "media": "media/g25.png"
+        },
+        {
+          "prompt": "Que vois-tu à la fête foraine ou au cirque ? (6/10)",
+          "answers": [
+            "bowling"
+          ],
+          "points": 15,
+          "media": "media/g26.png"
+        },
+        {
+          "prompt": "Que vois-tu à la fête foraine ou au cirque ? (7/10)",
+          "answers": [
+            "cible de fléchettes"
+          ],
+          "points": 15,
+          "media": "media/g27.png"
+        },
+        {
+          "prompt": "Que vois-tu à la fête foraine ou au cirque ? (8/10)",
+          "answers": [
+            "machine à 777"
+          ],
+          "points": 15,
+          "media": "media/g28.png"
+        },
+        {
+          "prompt": "Que vois-tu à la fête foraine ou au cirque ? (9/10)",
+          "answers": [
+            "billet"
+          ],
+          "points": 15,
+          "media": "media/g29.png"
+        },
+        {
+          "prompt": "Que vois-tu à la fête foraine ou au cirque ? (10/10)",
+          "answers": [
+            "feu d’artifice"
+          ],
+          "points": 15,
+          "media": "media/g30.png"
+        }
+      ]
+    },
+    {
+      "name": "Mémoire collective",
+      "questions": [
+        {
+          "prompt": "Quels étaient les cinq objets ramassés dans le jeu ?",
+          "answers": [
+            "sac d’argent",
+            "clé",
+            "diamant",
+            "bouclier",
+            "potion ou tube à essai"
+          ],
+          "points": 10,
+          "media": "media/v4.mp4"
+        },
+        {
+          "prompt": "Quels étaient les cinq accessoires du magicien ?",
+          "answers": [
+            "haut-de-forme",
+            "lapin",
+            "baguette magique",
+            "joker",
+            "rose"
+          ],
+          "points": 10,
+          "media": "media/v5.mp4"
+        },
+        {
+          "prompt": "Quels étaient les cinq en-cas ou boissons du cinéma ?",
+          "answers": [
+            "pop-corn",
+            "soda",
+            "sucette",
+            "beignet",
+            "glace"
+          ],
+          "points": 10,
+          "media": "media/v6.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Finale",
+      "questions": [
+        {
+          "prompt": "Quelles cinq couleurs reste-t-il si on enlève le blanc d’un Rubik’s Cube classique ?",
+          "answers": [
+            "jaune",
+            "rouge",
+            "orange",
+            "bleu",
+            "vert"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Quels sont les cinq totaux inférieurs à sept possibles avec deux dés classiques ?",
+          "answers": [
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Nomme les quatre couleurs des cartes numérotées du UNO et le mot à crier quand il reste une carte.",
+          "answers": [
+            "rouge",
+            "jaune",
+            "vert",
+            "bleu",
+            "UNO"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Associe un archet, un médiator, deux baguettes, un clavier à pédales et une coulisse de cuivre à des instruments.",
+          "answers": [
+            "violon",
+            "guitare",
+            "tambour",
+            "piano",
+            "trombone"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Quelles sont les cinq valeurs au-dessus du neuf si l’as est le plus fort et qu’il n’y a pas de joker ?",
+          "answers": [
+            "dix",
+            "valet",
+            "dame",
+            "roi",
+            "as"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Nomme le Pokémon jaune à queue en éclair, le plombier en rouge, son frère en vert, le hérisson bleu rapide et la boule rose qui avale ses ennemis.",
+          "answers": [
+            "Pikachu",
+            "Mario",
+            "Luigi",
+            "Sonic",
+            "Kirby"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Quels jeux associes-tu à une tour en bois, un tapis à pois, un meurtre au manoir, l’achat de rues et des blocs qui tombent en lignes ?",
+          "answers": [
+            "Jenga",
+            "Twister",
+            "Cluedo",
+            "Monopoly",
+            "Tetris"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Quelles sont les cinq premières notes de la gamme de do ?",
+          "answers": [
+            "do",
+            "ré",
+            "mi",
+            "fa",
+            "sol"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Quels jouets reconnais-tu ? Il remonte sa ficelle, sa queue vole au vent, c’est un ours tout doux, une poupée dans une poupée et un cube aux faces colorées qui tournent.",
+          "answers": [
+            "yoyo",
+            "cerf-volant",
+            "ours en peluche",
+            "poupée russe",
+            "Rubik’s Cube"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Quelles activités évoquent un clap, un nez de clown, une baguette magique, une baguette de chef d’orchestre et trois balles en l’air ?",
+          "answers": [
+            "filmer",
+            "faire le clown",
+            "faire de la magie",
+            "diriger un orchestre",
+            "jongler"
+          ],
+          "points": 20
+        }
+      ]
+    }
+  ]
+}

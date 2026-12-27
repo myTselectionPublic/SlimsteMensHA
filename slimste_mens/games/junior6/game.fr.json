@@ -1,0 +1,672 @@
+{
+  "title": "Junior 6 · La Flandre et la Belgique (FR)",
+  "language": "fr",
+  "start_seconds": 60,
+  "rounds": [
+    {
+      "name": "3-6-9",
+      "questions": [
+        {
+          "prompt": "Quelle est la capitale de la Belgique ?",
+          "answers": [
+            "Bruxelles"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quelle mer borde Ostende ?",
+          "answers": [
+            "Mer du Nord"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Combien de boules compte l’Atomium ?",
+          "answers": [
+            "9"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quelle couleur est au milieu du drapeau belge ?",
+          "answers": [
+            "Jaune"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quel fleuve traverse Anvers ?",
+          "answers": [
+            "Escaut"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Comment s’appelle la petite statue d’un garçon qui fait pipi à Bruxelles ?",
+          "answers": [
+            "Manneken Pis"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quelle monnaie utilise-t-on en Belgique ?",
+          "answers": [
+            "Euro"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quel est le surnom de l’équipe nationale belge de football masculin ?",
+          "answers": [
+            "Diables rouges"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Dans quelle ville se trouve le château des Comtes de Flandre ?",
+          "answers": [
+            "Gand"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quelle langue parle la majorité des habitants de Flandre ?",
+          "answers": [
+            "Néerlandais"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quel est le mois de la fête nationale belge ?",
+          "answers": [
+            "Juillet"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quelle ville flamande est célèbre pour ses canaux et le lac d’Amour ?",
+          "answers": [
+            "Bruges"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Qui a dessiné Les Aventures de Tintin ?",
+          "answers": [
+            "Hergé"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "De quelle province flamande Hasselt est-elle le chef-lieu ?",
+          "answers": [
+            "Limbourg"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quel animal figure sur le drapeau flamand ?",
+          "answers": [
+            "Lion"
+          ],
+          "points": 10
+        }
+      ]
+    },
+    {
+      "name": "Porte ouverte",
+      "questions": [
+        {
+          "prompt": "Quels étaient les quatre ingrédients à la côte belge ?",
+          "answers": [
+            "crevette",
+            "poisson",
+            "citron",
+            "tomate"
+          ],
+          "points": 20,
+          "media": "media/v1.mp4"
+        },
+        {
+          "prompt": "Quelles étaient les quatre images de la course cycliste ?",
+          "answers": [
+            "vélo",
+            "drapeau à damier",
+            "coupe",
+            "montagne"
+          ],
+          "points": 20,
+          "media": "media/v2.mp4"
+        },
+        {
+          "prompt": "Quelles étaient les quatre images du royaume de Belgique ?",
+          "answers": [
+            "couronne",
+            "lion",
+            "château",
+            "drapeau belge"
+          ],
+          "points": 20,
+          "media": "media/v3.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Puzzle",
+      "questions": [
+        {
+          "prompt": "Quelles sont les trois villes belges ?",
+          "answers": [
+            "Bruxelles",
+            "Anvers",
+            "Gand"
+          ],
+          "points": 30,
+          "clues": [
+            "Atomium",
+            "Escaut",
+            "château des Comtes",
+            "Manneken Pis",
+            "diamants",
+            "Lys",
+            "Grand-Place",
+            "zoo",
+            "Graslei",
+            "capitale",
+            "Het Steen",
+            "fêtes de juillet"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Quelles sont les trois régions de Belgique ?",
+          "answers": [
+            "Côte",
+            "Ardennes",
+            "Polders"
+          ],
+          "points": 30,
+          "clues": [
+            "mer",
+            "sanglier",
+            "terres basses",
+            "plage",
+            "collines",
+            "digues",
+            "dunes",
+            "forêts",
+            "drainage",
+            "crevette",
+            "Ourthe",
+            "plat"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Quelles sont les trois spécialités belges ?",
+          "answers": [
+            "Frites",
+            "Gaufre",
+            "Chocolat"
+          ],
+          "points": 30,
+          "clues": [
+            "pomme de terre",
+            "pâte",
+            "cacao",
+            "mayonnaise",
+            "carreaux",
+            "praline",
+            "friterie",
+            "Liège",
+            "tablette",
+            "cornet",
+            "fer",
+            "fondre"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Galerie",
+      "questions": [
+        {
+          "prompt": "Quel pays ou quelle union a ce drapeau ? (1/10)",
+          "answers": [
+            "Belgique"
+          ],
+          "points": 15,
+          "media": "media/g01.png"
+        },
+        {
+          "prompt": "Quel pays ou quelle union a ce drapeau ? (2/10)",
+          "answers": [
+            "Pays-Bas"
+          ],
+          "points": 15,
+          "media": "media/g02.png"
+        },
+        {
+          "prompt": "Quel pays ou quelle union a ce drapeau ? (3/10)",
+          "answers": [
+            "Luxembourg"
+          ],
+          "points": 15,
+          "media": "media/g03.png"
+        },
+        {
+          "prompt": "Quel pays ou quelle union a ce drapeau ? (4/10)",
+          "answers": [
+            "Union européenne"
+          ],
+          "points": 15,
+          "media": "media/g04.png"
+        },
+        {
+          "prompt": "Quel pays ou quelle union a ce drapeau ? (5/10)",
+          "answers": [
+            "Danemark"
+          ],
+          "points": 15,
+          "media": "media/g05.png"
+        },
+        {
+          "prompt": "Quel pays ou quelle union a ce drapeau ? (6/10)",
+          "answers": [
+            "Suède"
+          ],
+          "points": 15,
+          "media": "media/g06.png"
+        },
+        {
+          "prompt": "Quel pays ou quelle union a ce drapeau ? (7/10)",
+          "answers": [
+            "Pologne"
+          ],
+          "points": 15,
+          "media": "media/g07.png"
+        },
+        {
+          "prompt": "Quel pays ou quelle union a ce drapeau ? (8/10)",
+          "answers": [
+            "Portugal"
+          ],
+          "points": 15,
+          "media": "media/g08.png"
+        },
+        {
+          "prompt": "Quel pays ou quelle union a ce drapeau ? (9/10)",
+          "answers": [
+            "Irlande"
+          ],
+          "points": 15,
+          "media": "media/g09.png"
+        },
+        {
+          "prompt": "Quel pays ou quelle union a ce drapeau ? (10/10)",
+          "answers": [
+            "Autriche"
+          ],
+          "points": 15,
+          "media": "media/g10.png"
+        },
+        {
+          "prompt": "Que trouve-t-on au marché belge ? (1/10)",
+          "answers": [
+            "gaufre"
+          ],
+          "points": 15,
+          "media": "media/g11.png"
+        },
+        {
+          "prompt": "Que trouve-t-on au marché belge ? (2/10)",
+          "answers": [
+            "frites"
+          ],
+          "points": 15,
+          "media": "media/g12.png"
+        },
+        {
+          "prompt": "Que trouve-t-on au marché belge ? (3/10)",
+          "answers": [
+            "chocolat"
+          ],
+          "points": 15,
+          "media": "media/g13.png"
+        },
+        {
+          "prompt": "Que trouve-t-on au marché belge ? (4/10)",
+          "answers": [
+            "croissant"
+          ],
+          "points": 15,
+          "media": "media/g14.png"
+        },
+        {
+          "prompt": "Que trouve-t-on au marché belge ? (5/10)",
+          "answers": [
+            "fromage"
+          ],
+          "points": 15,
+          "media": "media/g15.png"
+        },
+        {
+          "prompt": "Que trouve-t-on au marché belge ? (6/10)",
+          "answers": [
+            "fraise"
+          ],
+          "points": 15,
+          "media": "media/g16.png"
+        },
+        {
+          "prompt": "Que trouve-t-on au marché belge ? (7/10)",
+          "answers": [
+            "poire"
+          ],
+          "points": 15,
+          "media": "media/g17.png"
+        },
+        {
+          "prompt": "Que trouve-t-on au marché belge ? (8/10)",
+          "answers": [
+            "pomme verte"
+          ],
+          "points": 15,
+          "media": "media/g18.png"
+        },
+        {
+          "prompt": "Que trouve-t-on au marché belge ? (9/10)",
+          "answers": [
+            "pomme de terre"
+          ],
+          "points": 15,
+          "media": "media/g19.png"
+        },
+        {
+          "prompt": "Que trouve-t-on au marché belge ? (10/10)",
+          "answers": [
+            "carotte"
+          ],
+          "points": 15,
+          "media": "media/g20.png"
+        },
+        {
+          "prompt": "Quel véhicule vois-tu en Belgique ? (1/10)",
+          "answers": [
+            "tram"
+          ],
+          "points": 15,
+          "media": "media/g21.png"
+        },
+        {
+          "prompt": "Quel véhicule vois-tu en Belgique ? (2/10)",
+          "answers": [
+            "vélo"
+          ],
+          "points": 15,
+          "media": "media/g22.png"
+        },
+        {
+          "prompt": "Quel véhicule vois-tu en Belgique ? (3/10)",
+          "answers": [
+            "train"
+          ],
+          "points": 15,
+          "media": "media/g23.png"
+        },
+        {
+          "prompt": "Quel véhicule vois-tu en Belgique ? (4/10)",
+          "answers": [
+            "bus"
+          ],
+          "points": 15,
+          "media": "media/g24.png"
+        },
+        {
+          "prompt": "Quel véhicule vois-tu en Belgique ? (5/10)",
+          "answers": [
+            "tracteur"
+          ],
+          "points": 15,
+          "media": "media/g25.png"
+        },
+        {
+          "prompt": "Quel véhicule vois-tu en Belgique ? (6/10)",
+          "answers": [
+            "ambulance"
+          ],
+          "points": 15,
+          "media": "media/g26.png"
+        },
+        {
+          "prompt": "Quel véhicule vois-tu en Belgique ? (7/10)",
+          "answers": [
+            "camion de pompiers"
+          ],
+          "points": 15,
+          "media": "media/g27.png"
+        },
+        {
+          "prompt": "Quel véhicule vois-tu en Belgique ? (8/10)",
+          "answers": [
+            "voiture de police"
+          ],
+          "points": 15,
+          "media": "media/g28.png"
+        },
+        {
+          "prompt": "Quel véhicule vois-tu en Belgique ? (9/10)",
+          "answers": [
+            "navire"
+          ],
+          "points": 15,
+          "media": "media/g29.png"
+        },
+        {
+          "prompt": "Quel véhicule vois-tu en Belgique ? (10/10)",
+          "answers": [
+            "hélicoptère"
+          ],
+          "points": 15,
+          "media": "media/g30.png"
+        }
+      ]
+    },
+    {
+      "name": "Mémoire collective",
+      "questions": [
+        {
+          "prompt": "Quels étaient les cinq aliments du petit déjeuner ?",
+          "answers": [
+            "baguette",
+            "œuf",
+            "lait",
+            "beurre",
+            "miel"
+          ],
+          "points": 10,
+          "media": "media/v4.mp4"
+        },
+        {
+          "prompt": "Quelles étaient les cinq choses vues pendant la promenade au village ?",
+          "answers": [
+            "église",
+            "feu de circulation",
+            "poste",
+            "arbre",
+            "arrêt de bus"
+          ],
+          "points": 10,
+          "media": "media/v5.mp4"
+        },
+        {
+          "prompt": "Quels étaient les cinq éléments de la ferme ?",
+          "answers": [
+            "cheval",
+            "vache",
+            "cochon",
+            "céréales",
+            "tracteur"
+          ],
+          "points": 10,
+          "media": "media/v6.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Finale",
+      "questions": [
+        {
+          "prompt": "Nomme les cinq provinces flamandes.",
+          "answers": [
+            "Anvers",
+            "Limbourg",
+            "Flandre-Orientale",
+            "Flandre-Occidentale",
+            "Brabant flamand"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Quels sont les quatre pays et la mer qui bordent la Belgique ?",
+          "answers": [
+            "Pays-Bas",
+            "Allemagne",
+            "Luxembourg",
+            "France",
+            "mer du Nord"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Quels sont les cinq chefs-lieux des provinces flamandes ?",
+          "answers": [
+            "Anvers",
+            "Hasselt",
+            "Gand",
+            "Bruges",
+            "Louvain"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Donne les trois couleurs du drapeau belge et les deux couleurs du drapeau européen en précisant chaque fois le drapeau.",
+          "answers": [
+            "BE noir",
+            "BE jaune",
+            "BE rouge",
+            "UE bleu",
+            "UE jaune"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Nomme les trois langues officielles de la Belgique, sa capitale et sa monnaie.",
+          "answers": [
+            "néerlandais",
+            "français",
+            "allemand",
+            "Bruxelles",
+            "euro"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Nomme les cinq provinces wallonnes.",
+          "answers": [
+            "Hainaut",
+            "Liège",
+            "Luxembourg",
+            "Namur",
+            "Brabant wallon"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Quelles villes belges abritent l’Atomium, le château des Comtes, le musée MAS, le lac d’Amour et la porte de Menin ?",
+          "answers": [
+            "Bruxelles",
+            "Gand",
+            "Anvers",
+            "Bruges",
+            "Ypres"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Trouve les ingrédients. On tire les frites des …, le chocolat du …, le fromage du …, le pain de froment du … moulu et le jus de pomme des …",
+          "answers": [
+            "pommes de terre",
+            "cacao",
+            "lait",
+            "blé",
+            "pommes"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Donne les cinq plus petites pièces en centimes d’euro.",
+          "answers": [
+            "1",
+            "2",
+            "5",
+            "10",
+            "20"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Nomme les capitales de la Belgique et de ses quatre pays voisins.",
+          "answers": [
+            "Bruxelles",
+            "Amsterdam",
+            "Paris",
+            "Berlin",
+            "Luxembourg"
+          ],
+          "points": 20
+        }
+      ]
+    }
+  ]
+}

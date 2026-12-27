@@ -1,0 +1,672 @@
+{
+  "title": "Junior 4 · Sport en spel (NL)",
+  "language": "nl",
+  "start_seconds": 60,
+  "rounds": [
+    {
+      "name": "3-6-9",
+      "questions": [
+        {
+          "prompt": "Hoeveel spelers staan bij de aftrap van een gewone voetbalmatch per ploeg op het veld?",
+          "answers": [
+            "11"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Bij welke sport sla je een shuttle over een net?",
+          "answers": [
+            "Badminton"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoeveel punten is een geslaagde vrije worp bij basketbal waard?",
+          "answers": [
+            "1"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welke kleur heeft de leiderstrui in de Ronde van Frankrijk?",
+          "answers": [
+            "Geel"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoe heet de speler die bij voetbal het doel verdedigt met zijn handen?",
+          "answers": [
+            "Doelman"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoeveel ringen zie je op de olympische vlag?",
+          "answers": [
+            "5"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "In welke sport hoor je de stand vijftien-nul na het eerste punt?",
+          "answers": [
+            "Tennis"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoeveel meter zwem je als je vier lengtes zwemt in een bad van 25 meter?",
+          "answers": [
+            "100 m"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welk schaakstuk springt in een L-vorm?",
+          "answers": [
+            "Paard"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoe heet de ronde schijf bij ijshockey?",
+          "answers": [
+            "Puck"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welke medaille krijgt de tweede op de Olympische Spelen?",
+          "answers": [
+            "Zilver"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoe heet de lijn die je als laatste oversteekt bij een loopwedstrijd?",
+          "answers": [
+            "Finishlijn"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Bij welke sport maak je een strike door tien kegels in één worp om te gooien?",
+          "answers": [
+            "Bowlen"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoeveel wielen hebben twee gewone fietsen samen?",
+          "answers": [
+            "4"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welke zwemslag is genoemd naar een insect?",
+          "answers": [
+            "Vlinderslag"
+          ],
+          "points": 10
+        }
+      ]
+    },
+    {
+      "name": "Open deur",
+      "questions": [
+        {
+          "prompt": "Noem de prijs met handvatten en de drie medaillekleuren.",
+          "answers": [
+            "beker",
+            "goud",
+            "zilver",
+            "brons"
+          ],
+          "points": 20,
+          "media": "media/v1.mp4"
+        },
+        {
+          "prompt": "Welke vier stukken sportkleding zag je, schoenen inbegrepen?",
+          "answers": [
+            "sportschoen",
+            "sokken",
+            "short",
+            "T-shirt"
+          ],
+          "points": 20,
+          "media": "media/v2.mp4"
+        },
+        {
+          "prompt": "Welke vier wintersporten herken je?",
+          "answers": [
+            "snowboarden",
+            "skiën",
+            "sleeën",
+            "schaatsen"
+          ],
+          "points": 20,
+          "media": "media/v3.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Puzzel",
+      "questions": [
+        {
+          "prompt": "Welke drie balsporten herken je?",
+          "answers": [
+            "Voetbal",
+            "Tennis",
+            "Basketbal"
+          ],
+          "points": 30,
+          "clues": [
+            "strafschop",
+            "racket",
+            "ring",
+            "keeper",
+            "set",
+            "dribbelen",
+            "buitenspel",
+            "opslag",
+            "dunk",
+            "hoekschop",
+            "Wimbledon",
+            "driepunter"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Welke drie sporten zoeken we?",
+          "answers": [
+            "Zwemmen",
+            "Wielrennen",
+            "Hardlopen"
+          ],
+          "points": 30,
+          "clues": [
+            "badpak",
+            "peloton",
+            "sprint",
+            "water",
+            "pedaal",
+            "marathon",
+            "schoolslag",
+            "stuur",
+            "startblok",
+            "badmuts",
+            "gele trui",
+            "loopschoenen"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Welke drie mensen zie je bij een voetbalwedstrijd?",
+          "answers": [
+            "Scheidsrechter",
+            "Supporter",
+            "Trainer"
+          ],
+          "points": 30,
+          "clues": [
+            "fluitje",
+            "sjaal",
+            "oefeningen",
+            "rode kaart",
+            "juichen",
+            "tactiek",
+            "regels",
+            "tribune",
+            "wissel",
+            "overtreding",
+            "fan",
+            "coach"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Galerij",
+      "questions": [
+        {
+          "prompt": "Bij welke sport hoort dit? (1/10)",
+          "answers": [
+            "voetbal"
+          ],
+          "points": 15,
+          "media": "media/g01.png"
+        },
+        {
+          "prompt": "Bij welke sport hoort dit? (2/10)",
+          "answers": [
+            "basketbal"
+          ],
+          "points": 15,
+          "media": "media/g02.png"
+        },
+        {
+          "prompt": "Bij welke sport hoort dit? (3/10)",
+          "answers": [
+            "American football"
+          ],
+          "points": 15,
+          "media": "media/g03.png"
+        },
+        {
+          "prompt": "Bij welke sport hoort dit? (4/10)",
+          "answers": [
+            "honkbal"
+          ],
+          "points": 15,
+          "media": "media/g04.png"
+        },
+        {
+          "prompt": "Bij welke sport hoort dit? (5/10)",
+          "answers": [
+            "tennis"
+          ],
+          "points": 15,
+          "media": "media/g05.png"
+        },
+        {
+          "prompt": "Bij welke sport hoort dit? (6/10)",
+          "answers": [
+            "volleybal"
+          ],
+          "points": 15,
+          "media": "media/g06.png"
+        },
+        {
+          "prompt": "Bij welke sport hoort dit? (7/10)",
+          "answers": [
+            "rugby"
+          ],
+          "points": 15,
+          "media": "media/g07.png"
+        },
+        {
+          "prompt": "Bij welke sport hoort dit? (8/10)",
+          "answers": [
+            "poolbiljart"
+          ],
+          "points": 15,
+          "media": "media/g08.png"
+        },
+        {
+          "prompt": "Bij welke sport hoort dit? (9/10)",
+          "answers": [
+            "tafeltennis"
+          ],
+          "points": 15,
+          "media": "media/g09.png"
+        },
+        {
+          "prompt": "Bij welke sport hoort dit? (10/10)",
+          "answers": [
+            "badminton"
+          ],
+          "points": 15,
+          "media": "media/g10.png"
+        },
+        {
+          "prompt": "Welke sport doet deze persoon? (1/10)",
+          "answers": [
+            "zwemmen"
+          ],
+          "points": 15,
+          "media": "media/g11.png"
+        },
+        {
+          "prompt": "Welke sport doet deze persoon? (2/10)",
+          "answers": [
+            "wielrennen"
+          ],
+          "points": 15,
+          "media": "media/g12.png"
+        },
+        {
+          "prompt": "Welke sport doet deze persoon? (3/10)",
+          "answers": [
+            "surfen"
+          ],
+          "points": 15,
+          "media": "media/g13.png"
+        },
+        {
+          "prompt": "Welke sport doet deze persoon? (4/10)",
+          "answers": [
+            "paardenrennen"
+          ],
+          "points": 15,
+          "media": "media/g14.png"
+        },
+        {
+          "prompt": "Welke sport doet deze persoon? (5/10)",
+          "answers": [
+            "schermen"
+          ],
+          "points": 15,
+          "media": "media/g15.png"
+        },
+        {
+          "prompt": "Welke sport doet deze persoon? (6/10)",
+          "answers": [
+            "turnen"
+          ],
+          "points": 15,
+          "media": "media/g16.png"
+        },
+        {
+          "prompt": "Welke sport doet deze persoon? (7/10)",
+          "answers": [
+            "worstelen"
+          ],
+          "points": 15,
+          "media": "media/g17.png"
+        },
+        {
+          "prompt": "Welke sport doet deze persoon? (8/10)",
+          "answers": [
+            "gewichtheffen"
+          ],
+          "points": 15,
+          "media": "media/g18.png"
+        },
+        {
+          "prompt": "Welke sport doet deze persoon? (9/10)",
+          "answers": [
+            "handbal"
+          ],
+          "points": 15,
+          "media": "media/g19.png"
+        },
+        {
+          "prompt": "Welke sport doet deze persoon? (10/10)",
+          "answers": [
+            "waterpolo"
+          ],
+          "points": 15,
+          "media": "media/g20.png"
+        },
+        {
+          "prompt": "Welk sportmateriaal zie je? (1/10)",
+          "answers": [
+            "schaats"
+          ],
+          "points": 15,
+          "media": "media/g21.png"
+        },
+        {
+          "prompt": "Welk sportmateriaal zie je? (2/10)",
+          "answers": [
+            "bokshandschoen"
+          ],
+          "points": 15,
+          "media": "media/g22.png"
+        },
+        {
+          "prompt": "Welk sportmateriaal zie je? (3/10)",
+          "answers": [
+            "vechtsportpak"
+          ],
+          "points": 15,
+          "media": "media/g23.png"
+        },
+        {
+          "prompt": "Welk sportmateriaal zie je? (4/10)",
+          "answers": [
+            "skateboard"
+          ],
+          "points": 15,
+          "media": "media/g24.png"
+        },
+        {
+          "prompt": "Welk sportmateriaal zie je? (5/10)",
+          "answers": [
+            "pijl en boog"
+          ],
+          "points": 15,
+          "media": "media/g25.png"
+        },
+        {
+          "prompt": "Welk sportmateriaal zie je? (6/10)",
+          "answers": [
+            "doel"
+          ],
+          "points": 15,
+          "media": "media/g26.png"
+        },
+        {
+          "prompt": "Welk sportmateriaal zie je? (7/10)",
+          "answers": [
+            "ski’s"
+          ],
+          "points": 15,
+          "media": "media/g27.png"
+        },
+        {
+          "prompt": "Welk sportmateriaal zie je? (8/10)",
+          "answers": [
+            "curlingsteen"
+          ],
+          "points": 15,
+          "media": "media/g28.png"
+        },
+        {
+          "prompt": "Welk sportmateriaal zie je? (9/10)",
+          "answers": [
+            "ijshockeystick"
+          ],
+          "points": 15,
+          "media": "media/g29.png"
+        },
+        {
+          "prompt": "Welk sportmateriaal zie je? (10/10)",
+          "answers": [
+            "slee"
+          ],
+          "points": 15,
+          "media": "media/g30.png"
+        }
+      ]
+    },
+    {
+      "name": "Collectief geheugen",
+      "questions": [
+        {
+          "prompt": "Welke vijf beelden zag je bij de training?",
+          "answers": [
+            "banaan",
+            "waterdruppel",
+            "rugzak",
+            "pet",
+            "stopwatch"
+          ],
+          "points": 10,
+          "media": "media/v4.mp4"
+        },
+        {
+          "prompt": "Welke vijf sporten horen bij deze sticks en rackets?",
+          "answers": [
+            "cricket",
+            "lacrosse",
+            "hockey",
+            "tafeltennis",
+            "tennis"
+          ],
+          "points": 10,
+          "media": "media/v5.mp4"
+        },
+        {
+          "prompt": "Welke vijf sporten zag je in de buitenlucht?",
+          "answers": [
+            "klimmen",
+            "roeien",
+            "lopen",
+            "duiken",
+            "rolschaatsen"
+          ],
+          "points": 10,
+          "media": "media/v6.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Finale",
+      "questions": [
+        {
+          "prompt": "Welke vijf kleuren hebben de olympische ringen?",
+          "answers": [
+            "blauw",
+            "geel",
+            "zwart",
+            "groen",
+            "rood"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Welke sport hoort bij een puck, shuttle, degen, surfplank en bokshandschoen?",
+          "answers": [
+            "ijshockey",
+            "badminton",
+            "schermen",
+            "surfen",
+            "boksen"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Welke vijf schaakstukken zijn er naast de pion?",
+          "answers": [
+            "koning",
+            "dame",
+            "toren",
+            "loper",
+            "paard"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Welke vier slagen zwem je in de wisselslag en hoe heet de wedstrijd waarin vier zwemmers van één team elkaar aflossen?",
+          "answers": [
+            "vlinderslag",
+            "rugslag",
+            "schoolslag",
+            "vrije slag",
+            "estafette"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Welke scores krijg je voor 1 tot 5 geslaagde driepunters?",
+          "answers": [
+            "3",
+            "6",
+            "9",
+            "12",
+            "15"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Bij welke sporten horen een dunk, een strafschop op 11 meter, een gele trui in Parijs, Wimbledon en een ippon op de tatami?",
+          "answers": [
+            "basketbal",
+            "voetbal",
+            "wielrennen",
+            "tennis",
+            "judo"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Hoeveel spelers per ploeg staan normaal tegelijk in het veld bij voetbal, basketbal, zaalvolleybal, handbal en beachvolleybal?",
+          "answers": [
+            "voetbal 11",
+            "basketbal 5",
+            "volleybal 6",
+            "handbal 7",
+            "beachvolleybal 2"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Welke sport doe je met een paard op de renbaan, een kano, rolschaatsen, een boog en een parachute?",
+          "answers": [
+            "paardenrennen",
+            "kanoën",
+            "rolschaatsen",
+            "boogschieten",
+            "parachutespringen"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Hoeveel meter loop je na 1, 2, 3, 4 en 5 rondjes van 400 meter?",
+          "answers": [
+            "400",
+            "800",
+            "1200",
+            "1600",
+            "2000"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Welke sport zie je bij een smash met een pingpongbatje, een strike met kegels, een hole-in-one, een salto op de balk en een sprint op het ijs met klapschaatsen?",
+          "answers": [
+            "tafeltennis",
+            "bowlen",
+            "golf",
+            "turnen",
+            "schaatsen"
+          ],
+          "points": 20
+        }
+      ]
+    }
+  ]
+}

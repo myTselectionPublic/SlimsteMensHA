@@ -1,0 +1,672 @@
+{
+  "title": "Junior 8 · General knowledge (EN)",
+  "language": "en",
+  "start_seconds": 60,
+  "rounds": [
+    {
+      "name": "3-6-9",
+      "questions": [
+        {
+          "prompt": "What is a quarter of 120?",
+          "answers": [
+            "30"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which organ pumps blood around your body?",
+          "answers": [
+            "Heart"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "How many days are in a leap year?",
+          "answers": [
+            "366"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which Roman numeral stands for 50?",
+          "answers": [
+            "L"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What is the smallest prime number?",
+          "answers": [
+            "2"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which country gave the Statue of Liberty to the United States?",
+          "answers": [
+            "France"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "How many degrees are in a right angle?",
+          "answers": [
+            "90°"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Who painted the Mona Lisa?",
+          "answers": [
+            "Leonardo da Vinci"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What do we call a word with the opposite meaning to another word?",
+          "answers": [
+            "Antonym"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "How many grams are in two and a half kilograms?",
+          "answers": [
+            "2500 g"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What colour do you get by mixing blue and yellow paint?",
+          "answers": [
+            "Green"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "How many faces does a cube have?",
+          "answers": [
+            "6"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which planet is closest to the Sun?",
+          "answers": [
+            "Mercury"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What do we call an animal that eats both plants and animals?",
+          "answers": [
+            "Omnivore"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Your train leaves at 13:45 and takes 50 minutes. When do you arrive?",
+          "answers": [
+            "14:35"
+          ],
+          "points": 10
+        }
+      ]
+    },
+    {
+      "name": "Open door",
+      "questions": [
+        {
+          "prompt": "Which four seasons do the pictures represent?",
+          "answers": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "points": 20,
+          "media": "media/v1.mp4"
+        },
+        {
+          "prompt": "Which four times did the clocks show? Use the 12-hour clock.",
+          "answers": [
+            "one",
+            "four",
+            "seven",
+            "ten"
+          ],
+          "points": 20,
+          "media": "media/v2.mp4"
+        },
+        {
+          "prompt": "What do the four symbols mean?",
+          "answers": [
+            "prohibited",
+            "recycling",
+            "warning",
+            "no smoking"
+          ],
+          "points": 20,
+          "media": "media/v3.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Puzzle",
+      "questions": [
+        {
+          "prompt": "Which three buildings are we visiting?",
+          "answers": [
+            "Library",
+            "Museum",
+            "Hospital"
+          ],
+          "points": 30,
+          "clues": [
+            "books",
+            "exhibition",
+            "doctor",
+            "borrow",
+            "collection",
+            "operation",
+            "quiet",
+            "guide",
+            "nurse",
+            "reading room",
+            "artwork",
+            "patient"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Which three geometric shapes fit?",
+          "answers": [
+            "Triangle",
+            "Circle",
+            "Cube"
+          ],
+          "points": 30,
+          "clues": [
+            "three sides",
+            "radius",
+            "six faces",
+            "180 degrees",
+            "diameter",
+            "die",
+            "three angles",
+            "round",
+            "eight vertices",
+            "three points",
+            "centre",
+            "twelve edges"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Which three quantities can you measure?",
+          "answers": [
+            "Time",
+            "Length",
+            "Mass"
+          ],
+          "points": 30,
+          "clues": [
+            "second",
+            "metre",
+            "kilogram",
+            "clock",
+            "ruler",
+            "scales",
+            "minute",
+            "distance",
+            "gram",
+            "hour",
+            "centimetre",
+            "tonne"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Gallery",
+      "questions": [
+        {
+          "prompt": "What part of the body is this? (1/10)",
+          "answers": [
+            "brain"
+          ],
+          "points": 15,
+          "media": "media/g01.png"
+        },
+        {
+          "prompt": "What part of the body is this? (2/10)",
+          "answers": [
+            "heart"
+          ],
+          "points": 15,
+          "media": "media/g02.png"
+        },
+        {
+          "prompt": "What part of the body is this? (3/10)",
+          "answers": [
+            "lungs"
+          ],
+          "points": 15,
+          "media": "media/g03.png"
+        },
+        {
+          "prompt": "What part of the body is this? (4/10)",
+          "answers": [
+            "tooth"
+          ],
+          "points": 15,
+          "media": "media/g04.png"
+        },
+        {
+          "prompt": "What part of the body is this? (5/10)",
+          "answers": [
+            "ear"
+          ],
+          "points": 15,
+          "media": "media/g05.png"
+        },
+        {
+          "prompt": "What part of the body is this? (6/10)",
+          "answers": [
+            "nose"
+          ],
+          "points": 15,
+          "media": "media/g06.png"
+        },
+        {
+          "prompt": "What part of the body is this? (7/10)",
+          "answers": [
+            "tongue"
+          ],
+          "points": 15,
+          "media": "media/g07.png"
+        },
+        {
+          "prompt": "What part of the body is this? (8/10)",
+          "answers": [
+            "eye"
+          ],
+          "points": 15,
+          "media": "media/g08.png"
+        },
+        {
+          "prompt": "What part of the body is this? (9/10)",
+          "answers": [
+            "bone"
+          ],
+          "points": 15,
+          "media": "media/g09.png"
+        },
+        {
+          "prompt": "What part of the body is this? (10/10)",
+          "answers": [
+            "foot"
+          ],
+          "points": 15,
+          "media": "media/g10.png"
+        },
+        {
+          "prompt": "What is this fruit or vegetable? (1/10)",
+          "answers": [
+            "kiwi"
+          ],
+          "points": 15,
+          "media": "media/g11.png"
+        },
+        {
+          "prompt": "What is this fruit or vegetable? (2/10)",
+          "answers": [
+            "pineapple"
+          ],
+          "points": 15,
+          "media": "media/g12.png"
+        },
+        {
+          "prompt": "What is this fruit or vegetable? (3/10)",
+          "answers": [
+            "avocado"
+          ],
+          "points": 15,
+          "media": "media/g13.png"
+        },
+        {
+          "prompt": "What is this fruit or vegetable? (4/10)",
+          "answers": [
+            "watermelon"
+          ],
+          "points": 15,
+          "media": "media/g14.png"
+        },
+        {
+          "prompt": "What is this fruit or vegetable? (5/10)",
+          "answers": [
+            "coconut"
+          ],
+          "points": 15,
+          "media": "media/g15.png"
+        },
+        {
+          "prompt": "What is this fruit or vegetable? (6/10)",
+          "answers": [
+            "aubergine"
+          ],
+          "points": 15,
+          "media": "media/g16.png"
+        },
+        {
+          "prompt": "What is this fruit or vegetable? (7/10)",
+          "answers": [
+            "broccoli"
+          ],
+          "points": 15,
+          "media": "media/g17.png"
+        },
+        {
+          "prompt": "What is this fruit or vegetable? (8/10)",
+          "answers": [
+            "corn"
+          ],
+          "points": 15,
+          "media": "media/g18.png"
+        },
+        {
+          "prompt": "What is this fruit or vegetable? (9/10)",
+          "answers": [
+            "bell pepper"
+          ],
+          "points": 15,
+          "media": "media/g19.png"
+        },
+        {
+          "prompt": "What is this fruit or vegetable? (10/10)",
+          "answers": [
+            "garlic"
+          ],
+          "points": 15,
+          "media": "media/g20.png"
+        },
+        {
+          "prompt": "Which object is this? (1/10)",
+          "answers": [
+            "compass"
+          ],
+          "points": 15,
+          "media": "media/g21.png"
+        },
+        {
+          "prompt": "Which object is this? (2/10)",
+          "answers": [
+            "hourglass"
+          ],
+          "points": 15,
+          "media": "media/g22.png"
+        },
+        {
+          "prompt": "Which object is this? (3/10)",
+          "answers": [
+            "scales"
+          ],
+          "points": 15,
+          "media": "media/g23.png"
+        },
+        {
+          "prompt": "Which object is this? (4/10)",
+          "answers": [
+            "key"
+          ],
+          "points": 15,
+          "media": "media/g24.png"
+        },
+        {
+          "prompt": "Which object is this? (5/10)",
+          "answers": [
+            "fire extinguisher"
+          ],
+          "points": 15,
+          "media": "media/g25.png"
+        },
+        {
+          "prompt": "Which object is this? (6/10)",
+          "answers": [
+            "stethoscope"
+          ],
+          "points": 15,
+          "media": "media/g26.png"
+        },
+        {
+          "prompt": "Which object is this? (7/10)",
+          "answers": [
+            "screwdriver"
+          ],
+          "points": 15,
+          "media": "media/g27.png"
+        },
+        {
+          "prompt": "Which object is this? (8/10)",
+          "answers": [
+            "torch"
+          ],
+          "points": 15,
+          "media": "media/g28.png"
+        },
+        {
+          "prompt": "Which object is this? (9/10)",
+          "answers": [
+            "ladder"
+          ],
+          "points": 15,
+          "media": "media/g29.png"
+        },
+        {
+          "prompt": "Which object is this? (10/10)",
+          "answers": [
+            "toolbox"
+          ],
+          "points": 15,
+          "media": "media/g30.png"
+        }
+      ]
+    },
+    {
+      "name": "Collective memory",
+      "questions": [
+        {
+          "prompt": "Which five things did you see in the house?",
+          "answers": [
+            "bed",
+            "bath",
+            "door",
+            "sofa",
+            "chair"
+          ],
+          "points": 10,
+          "media": "media/v4.mp4"
+        },
+        {
+          "prompt": "Which five things went with the first day of school?",
+          "answers": [
+            "books",
+            "pencil",
+            "notebook",
+            "backpack",
+            "crayon"
+          ],
+          "points": 10,
+          "media": "media/v5.mp4"
+        },
+        {
+          "prompt": "What five things could you wear?",
+          "answers": [
+            "gloves",
+            "scarf",
+            "hat",
+            "boot",
+            "coat"
+          ],
+          "points": 10,
+          "media": "media/v6.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Final",
+      "questions": [
+        {
+          "prompt": "What are the first five prime numbers?",
+          "answers": [
+            "2",
+            "3",
+            "5",
+            "7",
+            "11"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Which five months come between January and July?",
+          "answers": [
+            "February",
+            "March",
+            "April",
+            "May",
+            "June"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Which five vowels are in the word education?",
+          "answers": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Which Roman numerals stand for 1, 5, 10, 50 and 100?",
+          "answers": [
+            "I",
+            "V",
+            "X",
+            "L",
+            "C"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Name all five digits on one hand.",
+          "answers": [
+            "thumb",
+            "index finger",
+            "middle finger",
+            "ring finger",
+            "little finger"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What are the squares of the numbers 1 to 5?",
+          "answers": [
+            "1",
+            "4",
+            "9",
+            "16",
+            "25"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Match shark, frog, dolphin, snake and penguin to mammal, bird, fish, reptile and amphibian.",
+          "answers": [
+            "dolphin – mammal",
+            "penguin – bird",
+            "shark – fish",
+            "snake – reptile",
+            "frog – amphibian"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What are polygons with 3, 4, 5, 6 and 8 sides called?",
+          "answers": [
+            "triangle",
+            "quadrilateral",
+            "pentagon",
+            "hexagon",
+            "octagon"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What are 10%, 20%, 25%, 50% and 75% of 200?",
+          "answers": [
+            "20",
+            "40",
+            "50",
+            "100",
+            "150"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What five basic tastes can your tongue detect?",
+          "answers": [
+            "sweet",
+            "sour",
+            "salty",
+            "bitter",
+            "umami"
+          ],
+          "points": 20
+        }
+      ]
+    }
+  ]
+}

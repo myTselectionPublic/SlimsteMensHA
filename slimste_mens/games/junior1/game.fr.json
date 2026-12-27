@@ -1,0 +1,672 @@
+{
+  "title": "Junior 1 · Animaux et nature (FR)",
+  "language": "fr",
+  "start_seconds": 60,
+  "rounds": [
+    {
+      "name": "3-6-9",
+      "questions": [
+        {
+          "prompt": "Combien de pattes a une araignée ?",
+          "answers": [
+            "8"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quel animal construit des barrages avec des branches ?",
+          "answers": [
+            "Castor"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Que devient une chenille après la chrysalide ?",
+          "answers": [
+            "Papillon"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quel oiseau chante son nom en deux notes ?",
+          "answers": [
+            "Coucou"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Avec quoi un poisson respire-t-il sous l’eau ?",
+          "answers": [
+            "Branchies"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quel animal porte sa maison et laisse une trace de bave ?",
+          "answers": [
+            "Escargot"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Comment appelle-t-on un bébé cheval ?",
+          "answers": [
+            "Poulain"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Que fabriquent les abeilles avec le nectar ?",
+          "answers": [
+            "Miel"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quel est le plus grand animal terrestre ?",
+          "answers": [
+            "Éléphant d’Afrique"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "En quelle saison tombent la plupart des feuilles en Belgique ?",
+          "answers": [
+            "Automne"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "De quelle couleur nous paraît un ours polaire ?",
+          "answers": [
+            "Blanc"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quelle partie de la plante absorbe l’eau du sol ?",
+          "answers": [
+            "Racines"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quel animal noir et blanc mange surtout du bambou ?",
+          "answers": [
+            "Panda géant"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Comment s’appelle la larve de la grenouille qui a une queue et pas de pattes ?",
+          "answers": [
+            "Têtard"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quel mammifère marin est le plus grand animal du monde ?",
+          "answers": [
+            "Baleine bleue"
+          ],
+          "points": 10
+        }
+      ]
+    },
+    {
+      "name": "Porte ouverte",
+      "questions": [
+        {
+          "prompt": "Quels étaient les quatre animaux de la ferme ?",
+          "answers": [
+            "vache",
+            "cochon",
+            "mouton",
+            "poule ou coq"
+          ],
+          "points": 20,
+          "media": "media/v1.mp4"
+        },
+        {
+          "prompt": "Quels étaient les quatre oiseaux ?",
+          "answers": [
+            "hibou",
+            "canard",
+            "perroquet",
+            "manchot"
+          ],
+          "points": 20,
+          "media": "media/v2.mp4"
+        },
+        {
+          "prompt": "Quelles étaient les quatre plantes du jardin ?",
+          "answers": [
+            "tournesol",
+            "tulipe",
+            "rose",
+            "cactus"
+          ],
+          "points": 20,
+          "media": "media/v3.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Puzzle",
+      "questions": [
+        {
+          "prompt": "Quels sont les trois animaux ?",
+          "answers": [
+            "Chat",
+            "Chien",
+            "Lapin"
+          ],
+          "points": 30,
+          "clues": [
+            "moustaches",
+            "laisse",
+            "longues oreilles",
+            "miaou",
+            "aboiement",
+            "carotte",
+            "ronron",
+            "remuer la queue",
+            "bondir",
+            "griffes",
+            "os",
+            "terrier"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Quelles sont les trois choses qui poussent en forêt ou au jardin ?",
+          "answers": [
+            "Arbre",
+            "Fleur",
+            "Champignon"
+          ],
+          "points": 30,
+          "clues": [
+            "tronc",
+            "pétales",
+            "chapeau",
+            "écorce",
+            "nectar",
+            "pied",
+            "branches",
+            "vase",
+            "spores",
+            "cime",
+            "bouquet",
+            "forêt"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Quels sont les trois animaux ou groupes d’animaux ?",
+          "answers": [
+            "Oiseau",
+            "Poisson",
+            "Araignée"
+          ],
+          "points": 30,
+          "clues": [
+            "plumes",
+            "écailles",
+            "huit pattes",
+            "bec",
+            "nageoires",
+            "toile",
+            "nid",
+            "branchies",
+            "fil",
+            "ailes",
+            "aquarium",
+            "attraper des mouches"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Galerie",
+      "questions": [
+        {
+          "prompt": "Quel est cet animal ? (1/10)",
+          "answers": [
+            "éléphant"
+          ],
+          "points": 15,
+          "media": "media/g01.png"
+        },
+        {
+          "prompt": "Quel est cet animal ? (2/10)",
+          "answers": [
+            "girafe"
+          ],
+          "points": 15,
+          "media": "media/g02.png"
+        },
+        {
+          "prompt": "Quel est cet animal ? (3/10)",
+          "answers": [
+            "zèbre"
+          ],
+          "points": 15,
+          "media": "media/g03.png"
+        },
+        {
+          "prompt": "Quel est cet animal ? (4/10)",
+          "answers": [
+            "rhinocéros"
+          ],
+          "points": 15,
+          "media": "media/g04.png"
+        },
+        {
+          "prompt": "Quel est cet animal ? (5/10)",
+          "answers": [
+            "hippopotame"
+          ],
+          "points": 15,
+          "media": "media/g05.png"
+        },
+        {
+          "prompt": "Quel est cet animal ? (6/10)",
+          "answers": [
+            "lion"
+          ],
+          "points": 15,
+          "media": "media/g06.png"
+        },
+        {
+          "prompt": "Quel est cet animal ? (7/10)",
+          "answers": [
+            "léopard"
+          ],
+          "points": 15,
+          "media": "media/g07.png"
+        },
+        {
+          "prompt": "Quel est cet animal ? (8/10)",
+          "answers": [
+            "gorille"
+          ],
+          "points": 15,
+          "media": "media/g08.png"
+        },
+        {
+          "prompt": "Quel est cet animal ? (9/10)",
+          "answers": [
+            "crocodile"
+          ],
+          "points": 15,
+          "media": "media/g09.png"
+        },
+        {
+          "prompt": "Quel est cet animal ? (10/10)",
+          "answers": [
+            "flamant rose"
+          ],
+          "points": 15,
+          "media": "media/g10.png"
+        },
+        {
+          "prompt": "Quel est cet animal marin ? (1/10)",
+          "answers": [
+            "poulpe"
+          ],
+          "points": 15,
+          "media": "media/g11.png"
+        },
+        {
+          "prompt": "Quel est cet animal marin ? (2/10)",
+          "answers": [
+            "dauphin"
+          ],
+          "points": 15,
+          "media": "media/g12.png"
+        },
+        {
+          "prompt": "Quel est cet animal marin ? (3/10)",
+          "answers": [
+            "poisson"
+          ],
+          "points": 15,
+          "media": "media/g13.png"
+        },
+        {
+          "prompt": "Quel est cet animal marin ? (4/10)",
+          "answers": [
+            "requin"
+          ],
+          "points": 15,
+          "media": "media/g14.png"
+        },
+        {
+          "prompt": "Quel est cet animal marin ? (5/10)",
+          "answers": [
+            "crabe"
+          ],
+          "points": 15,
+          "media": "media/g15.png"
+        },
+        {
+          "prompt": "Quel est cet animal marin ? (6/10)",
+          "answers": [
+            "baleine"
+          ],
+          "points": 15,
+          "media": "media/g16.png"
+        },
+        {
+          "prompt": "Quel est cet animal marin ? (7/10)",
+          "answers": [
+            "calmar"
+          ],
+          "points": 15,
+          "media": "media/g17.png"
+        },
+        {
+          "prompt": "Quel est cet animal marin ? (8/10)",
+          "answers": [
+            "homard"
+          ],
+          "points": 15,
+          "media": "media/g18.png"
+        },
+        {
+          "prompt": "Quel est cet animal marin ? (9/10)",
+          "answers": [
+            "méduse"
+          ],
+          "points": 15,
+          "media": "media/g19.png"
+        },
+        {
+          "prompt": "Quel est cet animal marin ? (10/10)",
+          "answers": [
+            "phoque"
+          ],
+          "points": 15,
+          "media": "media/g20.png"
+        },
+        {
+          "prompt": "Quelle est cette petite bête ? (1/10)",
+          "answers": [
+            "coccinelle"
+          ],
+          "points": 15,
+          "media": "media/g21.png"
+        },
+        {
+          "prompt": "Quelle est cette petite bête ? (2/10)",
+          "answers": [
+            "fourmi"
+          ],
+          "points": 15,
+          "media": "media/g22.png"
+        },
+        {
+          "prompt": "Quelle est cette petite bête ? (3/10)",
+          "answers": [
+            "escargot"
+          ],
+          "points": 15,
+          "media": "media/g23.png"
+        },
+        {
+          "prompt": "Quelle est cette petite bête ? (4/10)",
+          "answers": [
+            "araignée"
+          ],
+          "points": 15,
+          "media": "media/g24.png"
+        },
+        {
+          "prompt": "Quelle est cette petite bête ? (5/10)",
+          "answers": [
+            "papillon"
+          ],
+          "points": 15,
+          "media": "media/g25.png"
+        },
+        {
+          "prompt": "Quelle est cette petite bête ? (6/10)",
+          "answers": [
+            "abeille"
+          ],
+          "points": 15,
+          "media": "media/g26.png"
+        },
+        {
+          "prompt": "Quelle est cette petite bête ? (7/10)",
+          "answers": [
+            "ver de terre"
+          ],
+          "points": 15,
+          "media": "media/g27.png"
+        },
+        {
+          "prompt": "Quelle est cette petite bête ? (8/10)",
+          "answers": [
+            "grillon"
+          ],
+          "points": 15,
+          "media": "media/g28.png"
+        },
+        {
+          "prompt": "Quelle est cette petite bête ? (9/10)",
+          "answers": [
+            "mouche"
+          ],
+          "points": 15,
+          "media": "media/g29.png"
+        },
+        {
+          "prompt": "Quelle est cette petite bête ? (10/10)",
+          "answers": [
+            "moustique"
+          ],
+          "points": 15,
+          "media": "media/g30.png"
+        }
+      ]
+    },
+    {
+      "name": "Mémoire collective",
+      "questions": [
+        {
+          "prompt": "Quels étaient les cinq animaux de la forêt ?",
+          "answers": [
+            "renard",
+            "écureuil",
+            "hérisson",
+            "cerf",
+            "lapin"
+          ],
+          "points": 10,
+          "media": "media/v4.mp4"
+        },
+        {
+          "prompt": "Quels étaient les cinq animaux de compagnie ?",
+          "answers": [
+            "chat",
+            "chien",
+            "hamster",
+            "tortue",
+            "poisson"
+          ],
+          "points": 10,
+          "media": "media/v5.mp4"
+        },
+        {
+          "prompt": "Quelles étaient les cinq trouvailles de la promenade en forêt ?",
+          "answers": [
+            "champignon",
+            "feuille d’érable",
+            "plume",
+            "nid",
+            "toile d’araignée"
+          ],
+          "points": 10,
+          "media": "media/v6.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Finale",
+      "questions": [
+        {
+          "prompt": "Qui aboie, miaule, meugle, hennit et grogne ?",
+          "answers": [
+            "chien",
+            "chat",
+            "vache",
+            "cheval",
+            "cochon"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Qui a une trompe, un long cou, des rayures noires et blanches, une crinière ou une corne sur le nez ?",
+          "answers": [
+            "éléphant",
+            "girafe",
+            "zèbre",
+            "lion",
+            "rhinocéros"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Nomme les petits de la vache, du cheval, du mouton, du chien et du chat.",
+          "answers": [
+            "veau",
+            "poulain",
+            "agneau",
+            "chiot",
+            "chaton"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Quels sont les cinq sens qui te permettent d’explorer la nature ?",
+          "answers": [
+            "vue",
+            "ouïe",
+            "odorat",
+            "goût",
+            "toucher"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Qui fabrique une toile, des alvéoles de miel, un barrage, une taupinière ou une fourmilière ?",
+          "answers": [
+            "araignée",
+            "abeille",
+            "castor",
+            "taupe",
+            "fourmi"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "De quelle couleur sont normalement les fraises, bananes, carottes, concombres et mûres à maturité ?",
+          "answers": [
+            "rouge",
+            "jaune",
+            "orange",
+            "vert",
+            "noir"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Associe la laine, les piquants, les plumes, les écailles et la carapace au poisson, au hérisson, à la tortue, au mouton et à la poule.",
+          "answers": [
+            "mouton – laine",
+            "hérisson – piquants",
+            "poule – plumes",
+            "poisson – écailles",
+            "tortue – carapace"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Qui mange du bambou, cache des glands, ronge des arbres pour les abattre, fabrique du miel ou dort la tête en bas dans une grotte ?",
+          "answers": [
+            "panda",
+            "écureuil",
+            "castor",
+            "abeille",
+            "chauve-souris"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Nomme le fruit jaune courbé, le fruit rouge avec des grains à l’extérieur, le fruit vert à peau brune poilue, les grappes violettes et l’agrume orange.",
+          "answers": [
+            "banane",
+            "fraise",
+            "kiwi",
+            "raisin",
+            "orange"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Combien de pattes ont un serpent, un canard, un chat, une fourmi et une araignée ? Associe chaque animal à un nombre.",
+          "answers": [
+            "serpent 0",
+            "canard 2",
+            "chat 4",
+            "fourmi 6",
+            "araignée 8"
+          ],
+          "points": 20
+        }
+      ]
+    }
+  ]
+}

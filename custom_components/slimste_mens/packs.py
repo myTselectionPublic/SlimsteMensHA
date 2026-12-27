@@ -43,6 +43,21 @@ class Pack:
     questions: list[Question]
     start_seconds: int
     language: str | None = None
+    source_key: str | None = None
+
+    @property
+    def quiz_key(self):
+        """One picker entry per source, independent of the saved translation key."""
+        return self.source_key or self.key
+
+
+def quiz_groups(packs, default_language):
+    """Only offer variants that passed validation, in original-first order."""
+    groups = {}
+    for pack in packs.values():
+        variants = groups.setdefault(pack.quiz_key, {})
+        variants.setdefault(pack.language or default_language, pack)
+    return groups
 
 
 def label(value, limit):
@@ -113,7 +128,8 @@ def parse_pack(folder, language=None):
                        or any((folder / f"game.{code}.json").is_file() for code in ("en", "fr"))):
         locale = "nl"
     return Pack(key, title, hashlib.sha256(raw).hexdigest(), questions, start_seconds,
-                locale if locale in ("nl", "en", "fr") else None)
+                locale if locale in ("nl", "en", "fr") else None,
+                folder.name if language else None)
 
 
 def load_packs(root):

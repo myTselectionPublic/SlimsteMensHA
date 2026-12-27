@@ -177,8 +177,8 @@ const messages = {
   replay: ["Herhaal video op TV","Replay video on TV","Revoir la vidéo sur la TV"],
   cancel: ["Annuleren","Cancel","Annuler"],
   pack: ["Spelset","Question set","Quiz"],
-  gameLanguage: ["Taal voor quizmaster en spelers","Language for quizmaster and players","Langue de l’animateur et des joueurs"],
-  languageHint: ["De vragen en antwoorden blijven in de taal van de spelset.","Questions and answers stay in the language of the selected set.","Les questions et les réponses restent dans la langue du quiz."],
+  gameLanguage: ["Speltaal","Game language","Langue du jeu"],
+  languageHint: ["Deze taal geldt voor de vragen, antwoorden en beide schermen.","This language applies to questions, answers and both screens.","Cette langue s’applique aux questions, aux réponses et aux deux écrans."],
   reloadSets: ["Spelsets opnieuw inlezen","Reload question sets","Recharger les quiz"],
   names: ["Spelers of teams (1–6, gescheiden door komma’s)","Players or teams (1–6, separated by commas)","Joueurs ou équipes (1 à 6, séparés par des virgules)"],
   resetHint: ["Een nieuw spel zet alle scores terug op de beginstand.","A new game resets all scores.","Une nouvelle partie réinitialise tous les scores."],
@@ -199,6 +199,8 @@ const messages = {
   castFailed: ["Cast mislukt. Controleer de Google Cast-integratie.","Casting failed. Check the Google Cast integration.","Diffusion impossible. Vérifiez l’intégration Google Cast."],
 };
 const languages = ["nl", "en", "fr"];
+const languageNames = {nl:"Nederlands", en:"English", fr:"Français"};
+const quizTitle = title => title.replace(/\s+(?:\((?:NL|EN|FR)\)|· (?:Nederlands|English|Français))$/i, "");
 const labels = Object.fromEntries(languages.map((lang, index) => [
   lang, Object.fromEntries(Object.entries(messages).map(([key, row]) => [key, row[index]]))
 ]));
@@ -1068,6 +1070,14 @@ const deskCSS = `
   time{font-weight:bold;font-variant-numeric:tabular-nums;font-size:2.6em;color:var(--gold)}
   time.last{color:#ff7373}
   .error{margin:12px 0;white-space:pre-line}
+  #issues{display:grid;grid-template-columns:1fr auto auto;align-items:start;gap:12px;white-space:normal}
+  #issues span{white-space:pre-line;overflow-wrap:anywhere;align-self:center}
+  #issues [data-action="dismiss-issues"]{font-size:24px;padding:0;width:44px}
+  @media(max-width:600px){
+    #issues{grid-template-columns:1fr auto}
+    #issues [data-action="dismiss-issues"]{grid-area:1/2}
+    #issues [data-action="reload"]{justify-self:start}
+  }
   dialog{width:min(94vw,480px);color:inherit}
   dialog.editor{width:min(94vw,760px);max-height:90vh}
   .editor fieldset{min-width:0;margin:16px 0;padding:16px;border:1px solid #ffffff36;border-radius:14px}
@@ -1309,6 +1319,7 @@ class Host extends QuizCard {
       const {key,title} = await response.json();
       this.data.sets[key] = title;
       (this.data.set_languages ??= {})[key] = language(this.ha);
+      (this.data.set_variants ??= {})[key] = {[language(this.ha)]:title};
       this.clickAction({dataset:{action:"setup", value:key}});
       form.elements.names.value = this.draftNames;
       form.elements.names.focus();
@@ -1419,7 +1430,10 @@ class Host extends QuizCard {
         ${button("lights", t.lights)}${button("cast", t.cast)}${button("setup", t.newGame, "", "primary")}</nav></header>
         <div role="alert" class="error" hidden></div>
         <div id="cast-status" role="status" hidden></div>
-        <div id="issues" class="error" hidden></div>
+        <div id="issues" class="error" hidden>
+          <span role="status"></span>${button("reload", t.reload)}
+          <button type="button" data-action="dismiss-issues" aria-label="${t.closePanel}" title="${t.closePanel}">×</button>
+        </div>
         <div class="layout"><section><div id="question"></div><div class="tv-controls row" hidden></div><div class="asset"></div>
         <div id="answers"></div></section><aside></aside></div>
         <dialog><form></form></dialog></main>`;
@@ -1439,8 +1453,11 @@ class Host extends QuizCard {
     const lightButton = root.querySelector('[data-action="lights"]');
     lightButton.textContent = d.lights?.length ? t.lights + " · " + d.lights.length : t.lights;
     lightButton.classList.toggle("lit", !!d.lights?.length);
-    issues.hidden = !d.errors.length;
-    issues.innerHTML = escapeHTML(d.errors.map(error => this.message(error)).join("\n")) + " " + button("reload", t.reload);
+    if (this.dismissedIssues !== JSON.stringify(d.errors)) this.dismissedIssues = null;
+    issues.hidden = !d.errors.length || !!this.dismissedIssues;
+    const warning = issues.querySelector("span");
+    const message = d.errors.map(error => this.message(error)).join("\n");
+    if (warning.textContent !== message) warning.textContent = message;
     root.querySelector(".layout").hidden = !d.total;
     if (!d.total) return;
     const opening = d.screen === "title";
@@ -1584,6 +1601,14 @@ class Host extends QuizCard {
     switch (action) {
       case "finalists": this.send(action, {value}); break;
       case "close": this.shadowRoot.querySelector("dialog").close(); break;
+      case "dismiss-issues":
+        this.dismissedIssues = JSON.stringify(d.errors);
+        this.shadowRoot.querySelector("#issues").hidden = true;
+        break;
+      case "reload":
+        this.dismissedIssues = null;
+        this.send("reload", {});
+        break;
       case "restore-lights": this.send("lights", {entities:[]}); break;
       case "lights": {
         const selected = new Set(d.lights || []);
@@ -1656,22 +1681,32 @@ class Host extends QuizCard {
         const selected = value || d.pack;
         this.showDialog(t.newGame, `
           <label>${t.pack}<select name="pack" required>${Object.entries(d.sets).map(([id,title]) =>
-            `<option value="${escapeHTML(id)}" ${id === selected ? "selected" : ""}>${escapeHTML(title)}</option>`
+            `<option value="${escapeHTML(id)}" ${id === selected ? "selected" : ""}>${escapeHTML(quizTitle(title))}</option>`
           ).join("")}</select></label>
           <div class="row">${button("create",t.createPack,"","gold")}${button("reload",t.reloadSets)}</div>
-          <p><label>${t.gameLanguage}<select name="player_language" required>
-            <option value="nl">Nederlands</option>
-            <option value="en">English</option>
-            <option value="fr">Français</option>
-          </select></label><small>${t.languageHint}</small></p>
+          <p><label>${t.gameLanguage}<select name="player_language" required></select></label>
+          <small>${t.languageHint}</small></p>
           <p><label>${t.names}
           <input required name="names" value="${escapeHTML(d.names?.join(", "))}"></label></p>
           <small>${t.resetHint}</small>`, "start", t.start);
         const fields = this.shadowRoot.querySelector("dialog form").elements;
+        const updateTitles = () => {
+          for (const option of fields.pack.options) {
+            const title = d.set_variants?.[option.value]?.[fields.player_language.value];
+            option.textContent = quizTitle(title || d.sets[option.value]);
+          }
+        };
         const useSetLanguage = () => {
-          fields.player_language.value = this.data.set_languages?.[fields.pack.value] || this.lang;
+          const key = fields.pack.value;
+          const preferred = d.set_languages?.[key] || this.lang;
+          const variants = d.set_variants?.[key] || {[preferred]:d.sets[key]};
+          const options = languages.filter(code => variants[code]).map(code =>
+            new Option(languageNames[code], code, false, code === preferred));
+          fields.player_language.replaceChildren(...options);
+          updateTitles();
         };
         fields.pack.onchange = useSetLanguage;
+        fields.player_language.onchange = updateTitles;
         useSetLanguage();
         break;
       }

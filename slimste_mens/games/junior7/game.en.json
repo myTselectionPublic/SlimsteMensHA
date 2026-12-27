@@ -1,0 +1,672 @@
+{
+  "title": "Junior 7 · Games, toys and entertainment (EN)",
+  "language": "en",
+  "start_seconds": 60,
+  "rounds": [
+    {
+      "name": "3-6-9",
+      "questions": [
+        {
+          "prompt": "What is the highest number on a normal six-sided die?",
+          "answers": [
+            "6"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "In UNO, what do you shout when you have one card left?",
+          "answers": [
+            "UNO"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Who is Mario’s brother in the green cap?",
+          "answers": [
+            "Luigi"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "In which game do you build with blocks and meet Creepers?",
+          "answers": [
+            "Minecraft"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What is Pikachu’s main colour?",
+          "answers": [
+            "Yellow"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "How many squares make up a standard chessboard?",
+          "answers": [
+            "64"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which toy goes up and down a string?",
+          "answers": [
+            "Yo-yo"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "How many discs in a row win Connect Four?",
+          "answers": [
+            "4"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which game has a tower of wooden blocks that you pull out one at a time?",
+          "answers": [
+            "Jenga"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What do you turn on a guitar to tune the strings?",
+          "answers": [
+            "Tuning pegs"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which Danish toy uses building bricks with studs?",
+          "answers": [
+            "LEGO"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "How many colours are on a solved classic Rubik’s Cube?",
+          "answers": [
+            "6"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What do opposite faces of a standard die add up to?",
+          "answers": [
+            "7"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What is singing along to words on a screen called?",
+          "answers": [
+            "Karaoke"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "In which game do you win by checkmating the other king?",
+          "answers": [
+            "Chess"
+          ],
+          "points": 10
+        }
+      ]
+    },
+    {
+      "name": "Open door",
+      "questions": [
+        {
+          "prompt": "Which four card suits did you see?",
+          "answers": [
+            "spades",
+            "hearts",
+            "diamonds",
+            "clubs"
+          ],
+          "points": 20,
+          "media": "media/v1.mp4"
+        },
+        {
+          "prompt": "Which four directions did the arrows point in?",
+          "answers": [
+            "up",
+            "right",
+            "down",
+            "left"
+          ],
+          "points": 20,
+          "media": "media/v2.mp4"
+        },
+        {
+          "prompt": "Which four shapes were in the shape sorter?",
+          "answers": [
+            "square",
+            "circle",
+            "triangle",
+            "star"
+          ],
+          "points": 20,
+          "media": "media/v3.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Puzzle",
+      "questions": [
+        {
+          "prompt": "Which three games are on the table?",
+          "answers": [
+            "Chess",
+            "Dominoes",
+            "Jigsaw"
+          ],
+          "points": 30,
+          "clues": [
+            "king",
+            "dots",
+            "pieces",
+            "rook",
+            "tiles",
+            "corners",
+            "mate",
+            "falling over",
+            "fit together",
+            "bishop",
+            "double six",
+            "picture"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Which three instruments are in the band?",
+          "answers": [
+            "Guitar",
+            "Drum",
+            "Piano"
+          ],
+          "points": 30,
+          "clues": [
+            "strings",
+            "sticks",
+            "keys",
+            "pick",
+            "skin",
+            "hammers",
+            "neck",
+            "roll",
+            "pedals",
+            "chord",
+            "rhythm",
+            "grand"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Which three games do you play in the playground?",
+          "answers": [
+            "Hide-and-seek",
+            "Skipping rope",
+            "Marbles"
+          ],
+          "points": 30,
+          "clues": [
+            "count",
+            "turn",
+            "glass balls",
+            "search",
+            "cord",
+            "hole",
+            "eyes closed",
+            "jump",
+            "roll",
+            "hiding place",
+            "handles",
+            "thumb"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Gallery",
+      "questions": [
+        {
+          "prompt": "What do you play with here? (1/10)",
+          "answers": [
+            "teddy bear"
+          ],
+          "points": 15,
+          "media": "media/g01.png"
+        },
+        {
+          "prompt": "What do you play with here? (2/10)",
+          "answers": [
+            "yo-yo"
+          ],
+          "points": 15,
+          "media": "media/g02.png"
+        },
+        {
+          "prompt": "What do you play with here? (3/10)",
+          "answers": [
+            "kite"
+          ],
+          "points": 15,
+          "media": "media/g03.png"
+        },
+        {
+          "prompt": "What do you play with here? (4/10)",
+          "answers": [
+            "controller"
+          ],
+          "points": 15,
+          "media": "media/g04.png"
+        },
+        {
+          "prompt": "What do you play with here? (5/10)",
+          "answers": [
+            "die"
+          ],
+          "points": 15,
+          "media": "media/g05.png"
+        },
+        {
+          "prompt": "What do you play with here? (6/10)",
+          "answers": [
+            "puzzle piece"
+          ],
+          "points": 15,
+          "media": "media/g06.png"
+        },
+        {
+          "prompt": "What do you play with here? (7/10)",
+          "answers": [
+            "nesting doll"
+          ],
+          "points": 15,
+          "media": "media/g07.png"
+        },
+        {
+          "prompt": "What do you play with here? (8/10)",
+          "answers": [
+            "slide"
+          ],
+          "points": 15,
+          "media": "media/g08.png"
+        },
+        {
+          "prompt": "What do you play with here? (9/10)",
+          "answers": [
+            "bubbles"
+          ],
+          "points": 15,
+          "media": "media/g09.png"
+        },
+        {
+          "prompt": "What do you play with here? (10/10)",
+          "answers": [
+            "balloon"
+          ],
+          "points": 15,
+          "media": "media/g10.png"
+        },
+        {
+          "prompt": "Which instrument is this? (1/10)",
+          "answers": [
+            "guitar"
+          ],
+          "points": 15,
+          "media": "media/g11.png"
+        },
+        {
+          "prompt": "Which instrument is this? (2/10)",
+          "answers": [
+            "drum"
+          ],
+          "points": 15,
+          "media": "media/g12.png"
+        },
+        {
+          "prompt": "Which instrument is this? (3/10)",
+          "answers": [
+            "trumpet"
+          ],
+          "points": 15,
+          "media": "media/g13.png"
+        },
+        {
+          "prompt": "Which instrument is this? (4/10)",
+          "answers": [
+            "violin"
+          ],
+          "points": 15,
+          "media": "media/g14.png"
+        },
+        {
+          "prompt": "Which instrument is this? (5/10)",
+          "answers": [
+            "saxophone"
+          ],
+          "points": 15,
+          "media": "media/g15.png"
+        },
+        {
+          "prompt": "Which instrument is this? (6/10)",
+          "answers": [
+            "banjo"
+          ],
+          "points": 15,
+          "media": "media/g16.png"
+        },
+        {
+          "prompt": "Which instrument is this? (7/10)",
+          "answers": [
+            "accordion"
+          ],
+          "points": 15,
+          "media": "media/g17.png"
+        },
+        {
+          "prompt": "Which instrument is this? (8/10)",
+          "answers": [
+            "keyboard"
+          ],
+          "points": 15,
+          "media": "media/g18.png"
+        },
+        {
+          "prompt": "Which instrument is this? (9/10)",
+          "answers": [
+            "maracas"
+          ],
+          "points": 15,
+          "media": "media/g19.png"
+        },
+        {
+          "prompt": "Which instrument is this? (10/10)",
+          "answers": [
+            "flute"
+          ],
+          "points": 15,
+          "media": "media/g20.png"
+        },
+        {
+          "prompt": "What do you see at the fair or circus? (1/10)",
+          "answers": [
+            "roller coaster"
+          ],
+          "points": 15,
+          "media": "media/g21.png"
+        },
+        {
+          "prompt": "What do you see at the fair or circus? (2/10)",
+          "answers": [
+            "carousel"
+          ],
+          "points": 15,
+          "media": "media/g22.png"
+        },
+        {
+          "prompt": "What do you see at the fair or circus? (3/10)",
+          "answers": [
+            "circus tent"
+          ],
+          "points": 15,
+          "media": "media/g23.png"
+        },
+        {
+          "prompt": "What do you see at the fair or circus? (4/10)",
+          "answers": [
+            "juggling"
+          ],
+          "points": 15,
+          "media": "media/g24.png"
+        },
+        {
+          "prompt": "What do you see at the fair or circus? (5/10)",
+          "answers": [
+            "clown"
+          ],
+          "points": 15,
+          "media": "media/g25.png"
+        },
+        {
+          "prompt": "What do you see at the fair or circus? (6/10)",
+          "answers": [
+            "bowling"
+          ],
+          "points": 15,
+          "media": "media/g26.png"
+        },
+        {
+          "prompt": "What do you see at the fair or circus? (7/10)",
+          "answers": [
+            "dartboard"
+          ],
+          "points": 15,
+          "media": "media/g27.png"
+        },
+        {
+          "prompt": "What do you see at the fair or circus? (8/10)",
+          "answers": [
+            "777 machine"
+          ],
+          "points": 15,
+          "media": "media/g28.png"
+        },
+        {
+          "prompt": "What do you see at the fair or circus? (9/10)",
+          "answers": [
+            "ticket"
+          ],
+          "points": 15,
+          "media": "media/g29.png"
+        },
+        {
+          "prompt": "What do you see at the fair or circus? (10/10)",
+          "answers": [
+            "fireworks"
+          ],
+          "points": 15,
+          "media": "media/g30.png"
+        }
+      ]
+    },
+    {
+      "name": "Collective memory",
+      "questions": [
+        {
+          "prompt": "Which five items did you collect in the game?",
+          "answers": [
+            "money bag",
+            "key",
+            "diamond",
+            "shield",
+            "potion or test tube"
+          ],
+          "points": 10,
+          "media": "media/v4.mp4"
+        },
+        {
+          "prompt": "Which five things did the magician use?",
+          "answers": [
+            "top hat",
+            "rabbit",
+            "magic wand",
+            "joker",
+            "rose"
+          ],
+          "points": 10,
+          "media": "media/v5.mp4"
+        },
+        {
+          "prompt": "Which five snacks or drinks did you see at the cinema?",
+          "answers": [
+            "popcorn",
+            "soft drink",
+            "lollipop",
+            "doughnut",
+            "ice cream"
+          ],
+          "points": 10,
+          "media": "media/v6.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Final",
+      "questions": [
+        {
+          "prompt": "Which five colours remain if you leave out white on a standard Rubik’s Cube?",
+          "answers": [
+            "yellow",
+            "red",
+            "orange",
+            "blue",
+            "green"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Which five totals below seven can you roll with two normal dice?",
+          "answers": [
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Name the four colours of UNO number cards and what you shout when you have one card left.",
+          "answers": [
+            "red",
+            "yellow",
+            "green",
+            "blue",
+            "UNO"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Match a bow, guitar pick, drumsticks, piano keys with pedals and a brass slide to instruments.",
+          "answers": [
+            "violin",
+            "guitar",
+            "drum",
+            "piano",
+            "trombone"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What five ranks come above nine when aces are high and there are no jokers?",
+          "answers": [
+            "ten",
+            "jack",
+            "queen",
+            "king",
+            "ace"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Name the yellow Pokémon with a lightning tail, the plumber in red, his brother in green, the speedy blue hedgehog and the pink ball who swallows enemies.",
+          "answers": [
+            "Pikachu",
+            "Mario",
+            "Luigi",
+            "Sonic",
+            "Kirby"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Which games use a wooden tower, a coloured dot mat, a mansion murder mystery, buying streets and falling blocks in rows?",
+          "answers": [
+            "Jenga",
+            "Twister",
+            "Cluedo",
+            "Monopoly",
+            "Tetris"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Give the first five solfège notes starting with do.",
+          "answers": [
+            "do",
+            "re",
+            "mi",
+            "fa",
+            "sol"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Name the toys. Up and down a string, a tail in the wind, a cuddly bear, a doll inside a doll and a cube with twisting coloured faces.",
+          "answers": [
+            "yo-yo",
+            "kite",
+            "teddy bear",
+            "nesting doll",
+            "Rubik’s Cube"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Name the activities suggested by a clapperboard, a clown nose, a magic wand, a conductor’s baton and three balls in the air.",
+          "answers": [
+            "filming",
+            "clowning",
+            "magic",
+            "conducting",
+            "juggling"
+          ],
+          "points": 20
+        }
+      ]
+    }
+  ]
+}

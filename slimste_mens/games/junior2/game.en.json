@@ -1,0 +1,672 @@
+{
+  "title": "Junior 2 · Disney and cartoons (EN)",
+  "language": "en",
+  "start_seconds": 60,
+  "rounds": [
+    {
+      "name": "3-6-9",
+      "questions": [
+        {
+          "prompt": "Who is Elsa’s sister in Frozen?",
+          "answers": [
+            "Anna"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What kind of animal is Simba?",
+          "answers": [
+            "Lion"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What does Cinderella lose at the ball?",
+          "answers": [
+            "Glass slipper"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What colour are the Smurfs?",
+          "answers": [
+            "Blue"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What is the cowboy called in Toy Story?",
+          "answers": [
+            "Woody"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What grows when Pinocchio tells a lie?",
+          "answers": [
+            "His nose"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What is the name of Nemo’s dad in Finding Nemo?",
+          "answers": [
+            "Marlin"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What fruit does SpongeBob live in under the sea?",
+          "answers": [
+            "Pineapple"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What kind of animal wants to cook in Ratatouille?",
+          "answers": [
+            "Rat"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "How many dwarfs live with Snow White?",
+          "answers": [
+            "7"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What colour is Lightning McQueen most of the time?",
+          "answers": [
+            "Red"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What does Dumbo use to fly?",
+          "answers": [
+            "His ears"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What animal is Baloo in The Jungle Book?",
+          "answers": [
+            "Bear"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What is the little mermaid called in Disney’s 1989 film?",
+          "answers": [
+            "Ariel"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What is it called when actors record a cartoon’s voices in another language?",
+          "answers": [
+            "Dubbing"
+          ],
+          "points": 10
+        }
+      ]
+    },
+    {
+      "name": "Open door",
+      "questions": [
+        {
+          "prompt": "What four clues pointed to Cinderella? Include the time on the clock.",
+          "answers": [
+            "shoe",
+            "pumpkin",
+            "mouse",
+            "twelve o’clock"
+          ],
+          "points": 20,
+          "media": "media/v1.mp4"
+        },
+        {
+          "prompt": "What four things were on the pirate ship?",
+          "answers": [
+            "pirate flag",
+            "anchor",
+            "map",
+            "diamond"
+          ],
+          "points": 20,
+          "media": "media/v2.mp4"
+        },
+        {
+          "prompt": "What four clues pointed to Snow White?",
+          "answers": [
+            "apple",
+            "mirror",
+            "crown",
+            "pickaxe"
+          ],
+          "points": 20,
+          "media": "media/v3.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Puzzle",
+      "questions": [
+        {
+          "prompt": "Who are the three film heroes?",
+          "answers": [
+            "Aladdin",
+            "Peter Pan",
+            "Rapunzel"
+          ],
+          "points": 30,
+          "clues": [
+            "lamp",
+            "flying",
+            "tower",
+            "carpet",
+            "Hook",
+            "long hair",
+            "Jasmine",
+            "never grows up",
+            "braid",
+            "wishes",
+            "Tinker Bell",
+            "chameleon"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Who are the three characters in the story?",
+          "answers": [
+            "Pirate",
+            "Knight",
+            "Witch"
+          ],
+          "points": 30,
+          "clues": [
+            "treasure",
+            "armour",
+            "broom",
+            "eye patch",
+            "sword",
+            "cauldron",
+            "ship",
+            "horse",
+            "spell",
+            "hook",
+            "shield",
+            "pointy hat"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Where can you enjoy a story? Find three forms of entertainment.",
+          "answers": [
+            "Cinema",
+            "Comic",
+            "Theatre"
+          ],
+          "points": 30,
+          "clues": [
+            "big screen",
+            "speech bubble",
+            "curtain",
+            "popcorn",
+            "drawings",
+            "stage",
+            "dark room",
+            "panels",
+            "applause",
+            "film",
+            "ink",
+            "play"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Gallery",
+      "questions": [
+        {
+          "prompt": "What do you recognise from fairy tales? (1/10)",
+          "answers": [
+            "crown"
+          ],
+          "points": 15,
+          "media": "media/g01.png"
+        },
+        {
+          "prompt": "What do you recognise from fairy tales? (2/10)",
+          "answers": [
+            "magic wand"
+          ],
+          "points": 15,
+          "media": "media/g02.png"
+        },
+        {
+          "prompt": "What do you recognise from fairy tales? (3/10)",
+          "answers": [
+            "castle"
+          ],
+          "points": 15,
+          "media": "media/g03.png"
+        },
+        {
+          "prompt": "What do you recognise from fairy tales? (4/10)",
+          "answers": [
+            "dragon"
+          ],
+          "points": 15,
+          "media": "media/g04.png"
+        },
+        {
+          "prompt": "What do you recognise from fairy tales? (5/10)",
+          "answers": [
+            "fairy"
+          ],
+          "points": 15,
+          "media": "media/g05.png"
+        },
+        {
+          "prompt": "What do you recognise from fairy tales? (6/10)",
+          "answers": [
+            "mermaid or merman"
+          ],
+          "points": 15,
+          "media": "media/g06.png"
+        },
+        {
+          "prompt": "What do you recognise from fairy tales? (7/10)",
+          "answers": [
+            "wizard"
+          ],
+          "points": 15,
+          "media": "media/g07.png"
+        },
+        {
+          "prompt": "What do you recognise from fairy tales? (8/10)",
+          "answers": [
+            "unicorn"
+          ],
+          "points": 15,
+          "media": "media/g08.png"
+        },
+        {
+          "prompt": "What do you recognise from fairy tales? (9/10)",
+          "answers": [
+            "genie"
+          ],
+          "points": 15,
+          "media": "media/g09.png"
+        },
+        {
+          "prompt": "What do you recognise from fairy tales? (10/10)",
+          "answers": [
+            "elf"
+          ],
+          "points": 15,
+          "media": "media/g10.png"
+        },
+        {
+          "prompt": "What is this face feeling or doing? (1/10)",
+          "answers": [
+            "laughing until you cry"
+          ],
+          "points": 15,
+          "media": "media/g11.png"
+        },
+        {
+          "prompt": "What is this face feeling or doing? (2/10)",
+          "answers": [
+            "sadness"
+          ],
+          "points": 15,
+          "media": "media/g12.png"
+        },
+        {
+          "prompt": "What is this face feeling or doing? (3/10)",
+          "answers": [
+            "anger"
+          ],
+          "points": 15,
+          "media": "media/g13.png"
+        },
+        {
+          "prompt": "What is this face feeling or doing? (4/10)",
+          "answers": [
+            "fright"
+          ],
+          "points": 15,
+          "media": "media/g14.png"
+        },
+        {
+          "prompt": "What is this face feeling or doing? (5/10)",
+          "answers": [
+            "sleeping"
+          ],
+          "points": 15,
+          "media": "media/g15.png"
+        },
+        {
+          "prompt": "What is this face feeling or doing? (6/10)",
+          "answers": [
+            "feeling sick"
+          ],
+          "points": 15,
+          "media": "media/g16.png"
+        },
+        {
+          "prompt": "What is this face feeling or doing? (7/10)",
+          "answers": [
+            "freezing"
+          ],
+          "points": 15,
+          "media": "media/g17.png"
+        },
+        {
+          "prompt": "What is this face feeling or doing? (8/10)",
+          "answers": [
+            "too hot"
+          ],
+          "points": 15,
+          "media": "media/g18.png"
+        },
+        {
+          "prompt": "What is this face feeling or doing? (9/10)",
+          "answers": [
+            "in love"
+          ],
+          "points": 15,
+          "media": "media/g19.png"
+        },
+        {
+          "prompt": "What is this face feeling or doing? (10/10)",
+          "answers": [
+            "thinking"
+          ],
+          "points": 15,
+          "media": "media/g20.png"
+        },
+        {
+          "prompt": "What do you recognise from the world of film? (1/10)",
+          "answers": [
+            "clapperboard"
+          ],
+          "points": 15,
+          "media": "media/g21.png"
+        },
+        {
+          "prompt": "What do you recognise from the world of film? (2/10)",
+          "answers": [
+            "popcorn"
+          ],
+          "points": 15,
+          "media": "media/g22.png"
+        },
+        {
+          "prompt": "What do you recognise from the world of film? (3/10)",
+          "answers": [
+            "movie camera"
+          ],
+          "points": 15,
+          "media": "media/g23.png"
+        },
+        {
+          "prompt": "What do you recognise from the world of film? (4/10)",
+          "answers": [
+            "tickets"
+          ],
+          "points": 15,
+          "media": "media/g24.png"
+        },
+        {
+          "prompt": "What do you recognise from the world of film? (5/10)",
+          "answers": [
+            "microphone"
+          ],
+          "points": 15,
+          "media": "media/g25.png"
+        },
+        {
+          "prompt": "What do you recognise from the world of film? (6/10)",
+          "answers": [
+            "theatre masks"
+          ],
+          "points": 15,
+          "media": "media/g26.png"
+        },
+        {
+          "prompt": "What do you recognise from the world of film? (7/10)",
+          "answers": [
+            "palette"
+          ],
+          "points": 15,
+          "media": "media/g27.png"
+        },
+        {
+          "prompt": "What do you recognise from the world of film? (8/10)",
+          "answers": [
+            "paintbrush"
+          ],
+          "points": 15,
+          "media": "media/g28.png"
+        },
+        {
+          "prompt": "What do you recognise from the world of film? (9/10)",
+          "answers": [
+            "pencil"
+          ],
+          "points": 15,
+          "media": "media/g29.png"
+        },
+        {
+          "prompt": "What do you recognise from the world of film? (10/10)",
+          "answers": [
+            "television"
+          ],
+          "points": 15,
+          "media": "media/g30.png"
+        }
+      ]
+    },
+    {
+      "name": "Collective memory",
+      "questions": [
+        {
+          "prompt": "What five pictures went with Little Red Riding Hood?",
+          "answers": [
+            "wolf",
+            "basket",
+            "pine tree",
+            "grandmother",
+            "house"
+          ],
+          "points": 10,
+          "media": "media/v4.mp4"
+        },
+        {
+          "prompt": "What did the knight come across? Name the five pictures.",
+          "answers": [
+            "frog",
+            "bow and arrow",
+            "shield",
+            "dagger",
+            "key"
+          ],
+          "points": 10,
+          "media": "media/v5.mp4"
+        },
+        {
+          "prompt": "What five pictures were in the space adventure?",
+          "answers": [
+            "robot",
+            "alien",
+            "flying saucer",
+            "moon",
+            "star"
+          ],
+          "points": 10,
+          "media": "media/v6.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Final",
+      "questions": [
+        {
+          "prompt": "Name the five emotions in the first Inside Out film.",
+          "answers": [
+            "Joy",
+            "Sadness",
+            "Anger",
+            "Fear",
+            "Disgust"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What animals are Mickey, Donald, Dumbo, Bambi and Simba?",
+          "answers": [
+            "mouse",
+            "duck",
+            "elephant",
+            "deer",
+            "lion"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "In Frozen, name the snow queen, her sister, the snowman, the ice seller and his reindeer.",
+          "answers": [
+            "Elsa",
+            "Anna",
+            "Olaf",
+            "Kristoff",
+            "Sven"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Who loses a slipper, eats a poisoned apple, has a long braid, sleeps a hundred years or wears a red hood?",
+          "answers": [
+            "Cinderella",
+            "Snow White",
+            "Rapunzel",
+            "Sleeping Beauty",
+            "Little Red Riding Hood"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Name the films with Woody, Lightning McQueen, Remy the rat, a rubbish-compacting robot and a house lifted by balloons.",
+          "answers": [
+            "Toy Story",
+            "Cars",
+            "Ratatouille",
+            "WALL-E",
+            "Up"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Complete the pairs. Tom and …, Asterix and …, Tintin and his dog …, Lilo and …, Batman and …",
+          "answers": [
+            "Jerry",
+            "Obelix",
+            "Snowy",
+            "Stitch",
+            "Robin"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Name the cowboy, space ranger, dinosaur, spring dog and boy who owns them in the first Toy Story.",
+          "answers": [
+            "Woody",
+            "Buzz Lightyear",
+            "Rex",
+            "Slinky",
+            "Andy"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Who has a flying carpet, a flying umbrella, ears for flying, a growing nose and a hook for a hand?",
+          "answers": [
+            "Aladdin",
+            "Mary Poppins",
+            "Dumbo",
+            "Pinocchio",
+            "Captain Hook"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What colours are a Smurf, Shrek, Pikachu, the Pink Panther and Olaf?",
+          "answers": [
+            "blue",
+            "green",
+            "yellow",
+            "pink",
+            "white"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "In The Lion King, name the lion cub, his father, his uncle, the meerkat and the warthog.",
+          "answers": [
+            "Simba",
+            "Mufasa",
+            "Scar",
+            "Timon",
+            "Pumbaa"
+          ],
+          "points": 20
+        }
+      ]
+    }
+  ]
+}

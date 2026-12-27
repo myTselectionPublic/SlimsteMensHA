@@ -1,0 +1,672 @@
+{
+  "title": "Junior 6 · Vlaanderen en België (NL)",
+  "language": "nl",
+  "start_seconds": 60,
+  "rounds": [
+    {
+      "name": "3-6-9",
+      "questions": [
+        {
+          "prompt": "Wat is de hoofdstad van België?",
+          "answers": [
+            "Brussel"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Aan welke zee ligt Oostende?",
+          "answers": [
+            "Noordzee"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoeveel bollen heeft het Atomium?",
+          "answers": [
+            "9"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welke kleur staat in het midden van de Belgische vlag?",
+          "answers": [
+            "Geel"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welke rivier stroomt door Antwerpen?",
+          "answers": [
+            "Schelde"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoe heet het Brusselse beeldje van een plassend jongetje?",
+          "answers": [
+            "Manneken Pis"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welke munt gebruiken we in België?",
+          "answers": [
+            "Euro"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoe heet de Belgische nationale voetbalploeg bij de mannen?",
+          "answers": [
+            "Rode Duivels"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "In welke stad staat het Gravensteen?",
+          "answers": [
+            "Gent"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welke taal spreken de meeste mensen in Vlaanderen?",
+          "answers": [
+            "Nederlands"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "In welke maand valt de Belgische nationale feestdag?",
+          "answers": [
+            "Juli"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welke Vlaamse stad is bekend om haar reien en het Minnewater?",
+          "answers": [
+            "Brugge"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Wie tekende de avonturen van Kuifje?",
+          "answers": [
+            "Hergé"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welke Vlaamse provincie heeft Hasselt als hoofdstad?",
+          "answers": [
+            "Limburg"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welk dier staat op de Vlaamse vlag?",
+          "answers": [
+            "Leeuw"
+          ],
+          "points": 10
+        }
+      ]
+    },
+    {
+      "name": "Open deur",
+      "questions": [
+        {
+          "prompt": "Welke vier ingrediënten lagen klaar aan de Belgische kust?",
+          "answers": [
+            "garnaal",
+            "vis",
+            "citroen",
+            "tomaat"
+          ],
+          "points": 20,
+          "media": "media/v1.mp4"
+        },
+        {
+          "prompt": "Welke vier beelden hoorden bij de wielerwedstrijd?",
+          "answers": [
+            "fiets",
+            "finishvlag",
+            "beker",
+            "berg"
+          ],
+          "points": 20,
+          "media": "media/v2.mp4"
+        },
+        {
+          "prompt": "Welke vier beelden hoorden bij het koninkrijk België?",
+          "answers": [
+            "kroon",
+            "leeuw",
+            "kasteel",
+            "Belgische vlag"
+          ],
+          "points": 20,
+          "media": "media/v3.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Puzzel",
+      "questions": [
+        {
+          "prompt": "Welke drie Belgische steden zoeken we?",
+          "answers": [
+            "Brussel",
+            "Antwerpen",
+            "Gent"
+          ],
+          "points": 30,
+          "clues": [
+            "Atomium",
+            "Schelde",
+            "Gravensteen",
+            "Manneken Pis",
+            "diamant",
+            "Leie",
+            "Grote Markt",
+            "Zoo",
+            "Graslei",
+            "hoofdstad",
+            "Het Steen",
+            "julifeesten"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Welke drie Belgische streken herken je?",
+          "answers": [
+            "Kust",
+            "Ardennen",
+            "Polders"
+          ],
+          "points": 30,
+          "clues": [
+            "zee",
+            "everzwijn",
+            "laagland",
+            "strand",
+            "heuvels",
+            "dijken",
+            "duinen",
+            "bossen",
+            "afwatering",
+            "garnaal",
+            "Ourthe",
+            "vlak"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Welke drie Belgische lekkernijen zoeken we?",
+          "answers": [
+            "Frietjes",
+            "Wafel",
+            "Chocolade"
+          ],
+          "points": 30,
+          "clues": [
+            "aardappel",
+            "beslag",
+            "cacao",
+            "mayonaise",
+            "ruitjes",
+            "praline",
+            "frituur",
+            "Luik",
+            "reep",
+            "puntzak",
+            "ijzer",
+            "smelten"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Galerij",
+      "questions": [
+        {
+          "prompt": "Van welk land of welke unie is deze vlag? (1/10)",
+          "answers": [
+            "België"
+          ],
+          "points": 15,
+          "media": "media/g01.png"
+        },
+        {
+          "prompt": "Van welk land of welke unie is deze vlag? (2/10)",
+          "answers": [
+            "Nederland"
+          ],
+          "points": 15,
+          "media": "media/g02.png"
+        },
+        {
+          "prompt": "Van welk land of welke unie is deze vlag? (3/10)",
+          "answers": [
+            "Luxemburg"
+          ],
+          "points": 15,
+          "media": "media/g03.png"
+        },
+        {
+          "prompt": "Van welk land of welke unie is deze vlag? (4/10)",
+          "answers": [
+            "Europese Unie"
+          ],
+          "points": 15,
+          "media": "media/g04.png"
+        },
+        {
+          "prompt": "Van welk land of welke unie is deze vlag? (5/10)",
+          "answers": [
+            "Denemarken"
+          ],
+          "points": 15,
+          "media": "media/g05.png"
+        },
+        {
+          "prompt": "Van welk land of welke unie is deze vlag? (6/10)",
+          "answers": [
+            "Zweden"
+          ],
+          "points": 15,
+          "media": "media/g06.png"
+        },
+        {
+          "prompt": "Van welk land of welke unie is deze vlag? (7/10)",
+          "answers": [
+            "Polen"
+          ],
+          "points": 15,
+          "media": "media/g07.png"
+        },
+        {
+          "prompt": "Van welk land of welke unie is deze vlag? (8/10)",
+          "answers": [
+            "Portugal"
+          ],
+          "points": 15,
+          "media": "media/g08.png"
+        },
+        {
+          "prompt": "Van welk land of welke unie is deze vlag? (9/10)",
+          "answers": [
+            "Ierland"
+          ],
+          "points": 15,
+          "media": "media/g09.png"
+        },
+        {
+          "prompt": "Van welk land of welke unie is deze vlag? (10/10)",
+          "answers": [
+            "Oostenrijk"
+          ],
+          "points": 15,
+          "media": "media/g10.png"
+        },
+        {
+          "prompt": "Wat ligt er op de Belgische markt? (1/10)",
+          "answers": [
+            "wafel"
+          ],
+          "points": 15,
+          "media": "media/g11.png"
+        },
+        {
+          "prompt": "Wat ligt er op de Belgische markt? (2/10)",
+          "answers": [
+            "frietjes"
+          ],
+          "points": 15,
+          "media": "media/g12.png"
+        },
+        {
+          "prompt": "Wat ligt er op de Belgische markt? (3/10)",
+          "answers": [
+            "chocolade"
+          ],
+          "points": 15,
+          "media": "media/g13.png"
+        },
+        {
+          "prompt": "Wat ligt er op de Belgische markt? (4/10)",
+          "answers": [
+            "croissant"
+          ],
+          "points": 15,
+          "media": "media/g14.png"
+        },
+        {
+          "prompt": "Wat ligt er op de Belgische markt? (5/10)",
+          "answers": [
+            "kaas"
+          ],
+          "points": 15,
+          "media": "media/g15.png"
+        },
+        {
+          "prompt": "Wat ligt er op de Belgische markt? (6/10)",
+          "answers": [
+            "aardbei"
+          ],
+          "points": 15,
+          "media": "media/g16.png"
+        },
+        {
+          "prompt": "Wat ligt er op de Belgische markt? (7/10)",
+          "answers": [
+            "peer"
+          ],
+          "points": 15,
+          "media": "media/g17.png"
+        },
+        {
+          "prompt": "Wat ligt er op de Belgische markt? (8/10)",
+          "answers": [
+            "groene appel"
+          ],
+          "points": 15,
+          "media": "media/g18.png"
+        },
+        {
+          "prompt": "Wat ligt er op de Belgische markt? (9/10)",
+          "answers": [
+            "aardappel"
+          ],
+          "points": 15,
+          "media": "media/g19.png"
+        },
+        {
+          "prompt": "Wat ligt er op de Belgische markt? (10/10)",
+          "answers": [
+            "wortel"
+          ],
+          "points": 15,
+          "media": "media/g20.png"
+        },
+        {
+          "prompt": "Welk voertuig zie je in België? (1/10)",
+          "answers": [
+            "tram"
+          ],
+          "points": 15,
+          "media": "media/g21.png"
+        },
+        {
+          "prompt": "Welk voertuig zie je in België? (2/10)",
+          "answers": [
+            "fiets"
+          ],
+          "points": 15,
+          "media": "media/g22.png"
+        },
+        {
+          "prompt": "Welk voertuig zie je in België? (3/10)",
+          "answers": [
+            "trein"
+          ],
+          "points": 15,
+          "media": "media/g23.png"
+        },
+        {
+          "prompt": "Welk voertuig zie je in België? (4/10)",
+          "answers": [
+            "bus"
+          ],
+          "points": 15,
+          "media": "media/g24.png"
+        },
+        {
+          "prompt": "Welk voertuig zie je in België? (5/10)",
+          "answers": [
+            "tractor"
+          ],
+          "points": 15,
+          "media": "media/g25.png"
+        },
+        {
+          "prompt": "Welk voertuig zie je in België? (6/10)",
+          "answers": [
+            "ziekenwagen"
+          ],
+          "points": 15,
+          "media": "media/g26.png"
+        },
+        {
+          "prompt": "Welk voertuig zie je in België? (7/10)",
+          "answers": [
+            "brandweerwagen"
+          ],
+          "points": 15,
+          "media": "media/g27.png"
+        },
+        {
+          "prompt": "Welk voertuig zie je in België? (8/10)",
+          "answers": [
+            "politiewagen"
+          ],
+          "points": 15,
+          "media": "media/g28.png"
+        },
+        {
+          "prompt": "Welk voertuig zie je in België? (9/10)",
+          "answers": [
+            "schip"
+          ],
+          "points": 15,
+          "media": "media/g29.png"
+        },
+        {
+          "prompt": "Welk voertuig zie je in België? (10/10)",
+          "answers": [
+            "helikopter"
+          ],
+          "points": 15,
+          "media": "media/g30.png"
+        }
+      ]
+    },
+    {
+      "name": "Collectief geheugen",
+      "questions": [
+        {
+          "prompt": "Welke vijf dingen stonden op de ontbijttafel?",
+          "answers": [
+            "stokbrood",
+            "ei",
+            "melk",
+            "boter",
+            "honing"
+          ],
+          "points": 10,
+          "media": "media/v4.mp4"
+        },
+        {
+          "prompt": "Wat zag je tijdens je wandeling door het dorp? Noem er vijf.",
+          "answers": [
+            "kerk",
+            "verkeerslicht",
+            "postkantoor",
+            "boom",
+            "bushalte"
+          ],
+          "points": 10,
+          "media": "media/v5.mp4"
+        },
+        {
+          "prompt": "Welke vijf dingen zag je op de boerderij?",
+          "answers": [
+            "paard",
+            "koe",
+            "varken",
+            "graan",
+            "tractor"
+          ],
+          "points": 10,
+          "media": "media/v6.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Finale",
+      "questions": [
+        {
+          "prompt": "Noem de vijf Vlaamse provincies.",
+          "answers": [
+            "Antwerpen",
+            "Limburg",
+            "Oost-Vlaanderen",
+            "West-Vlaanderen",
+            "Vlaams-Brabant"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Welke vier landen en welke zee grenzen aan België?",
+          "answers": [
+            "Nederland",
+            "Duitsland",
+            "Luxemburg",
+            "Frankrijk",
+            "Noordzee"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat zijn de vijf Vlaamse provinciehoofdsteden?",
+          "answers": [
+            "Antwerpen",
+            "Hasselt",
+            "Gent",
+            "Brugge",
+            "Leuven"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Geef de drie kleuren van de Belgische vlag en de twee kleuren van de Europese vlag. Noem telkens de vlag erbij.",
+          "answers": [
+            "BE zwart",
+            "BE geel",
+            "BE rood",
+            "EU blauw",
+            "EU geel"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Noem de drie officiële talen van België, de hoofdstad en de munteenheid.",
+          "answers": [
+            "Nederlands",
+            "Frans",
+            "Duits",
+            "Brussel",
+            "euro"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Hoe heten de vijf Waalse provincies?",
+          "answers": [
+            "Henegouwen",
+            "Luik",
+            "Luxemburg",
+            "Namen",
+            "Waals-Brabant"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Welke Belgische steden horen bij het Atomium, het Gravensteen, het MAS-museum, het Minnewater en de Menenpoort?",
+          "answers": [
+            "Brussel",
+            "Gent",
+            "Antwerpen",
+            "Brugge",
+            "Ieper"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Welke ingrediënten zoeken we? Frieten komen van …, chocolade van …, kaas van …, brood van gemalen … en appelsap van …",
+          "answers": [
+            "aardappelen",
+            "cacao",
+            "melk",
+            "graan of tarwe",
+            "appels"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Geef de vijf kleinste euromunten in cent.",
+          "answers": [
+            "1",
+            "2",
+            "5",
+            "10",
+            "20"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Geef de hoofdsteden van België en zijn vier buurlanden.",
+          "answers": [
+            "Brussel",
+            "Amsterdam",
+            "Parijs",
+            "Berlijn",
+            "Luxemburg"
+          ],
+          "points": 20
+        }
+      ]
+    }
+  ]
+}

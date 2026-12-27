@@ -1,0 +1,672 @@
+{
+  "title": "Junior 2 · Disney en tekenfilms (NL)",
+  "language": "nl",
+  "start_seconds": 60,
+  "rounds": [
+    {
+      "name": "3-6-9",
+      "questions": [
+        {
+          "prompt": "Hoe heet de zus van Elsa in Frozen?",
+          "answers": [
+            "Anna"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welk dier is Simba?",
+          "answers": [
+            "Leeuw"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Wat verliest Assepoester op het bal?",
+          "answers": [
+            "Glazen muiltje"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welke kleur hebben de Smurfen?",
+          "answers": [
+            "Blauw"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoe heet de cowboy in Toy Story?",
+          "answers": [
+            "Woody"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Wat groeit er als Pinokkio liegt?",
+          "answers": [
+            "Zijn neus"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoe heet de vader die zijn zoon zoekt in Finding Nemo?",
+          "answers": [
+            "Marlin"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Waarin woont SpongeBob op de bodem van de zee?",
+          "answers": [
+            "Ananas"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welk dier wil leren koken in Ratatouille?",
+          "answers": [
+            "Rat"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoeveel dwergen wonen bij Sneeuwwitje?",
+          "answers": [
+            "7"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welke kleur heeft de raceauto Bliksem McQueen meestal?",
+          "answers": [
+            "Rood"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Waarmee kan Dombo vliegen?",
+          "answers": [
+            "Zijn oren"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welk dier is Baloe in Jungle Boek?",
+          "answers": [
+            "Beer"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoe heet de kleine zeemeermin in de Disneyfilm uit 1989?",
+          "answers": [
+            "Ariël"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoe heet het als iemand de stem van een tekenfilmfiguur inspreekt in een andere taal?",
+          "answers": [
+            "Nasynchronisatie"
+          ],
+          "points": 10
+        }
+      ]
+    },
+    {
+      "name": "Open deur",
+      "questions": [
+        {
+          "prompt": "Welke vier hints voor Assepoester zag je? Geef ook het uur op de klok.",
+          "answers": [
+            "schoen",
+            "pompoen",
+            "muis",
+            "twaalf uur of middernacht"
+          ],
+          "points": 20,
+          "media": "media/v1.mp4"
+        },
+        {
+          "prompt": "Welke vier dingen zag je op het piratenschip?",
+          "answers": [
+            "piratenvlag",
+            "anker",
+            "kaart",
+            "diamant"
+          ],
+          "points": 20,
+          "media": "media/v2.mp4"
+        },
+        {
+          "prompt": "Welke vier hints voor Sneeuwwitje zag je?",
+          "answers": [
+            "appel",
+            "spiegel",
+            "kroon",
+            "houweel"
+          ],
+          "points": 20,
+          "media": "media/v3.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Puzzel",
+      "questions": [
+        {
+          "prompt": "Welke drie filmhelden herken je?",
+          "answers": [
+            "Aladdin",
+            "Peter Pan",
+            "Rapunzel"
+          ],
+          "points": 30,
+          "clues": [
+            "lamp",
+            "vliegen",
+            "toren",
+            "tapijt",
+            "Haak",
+            "lang haar",
+            "Jasmine",
+            "nooit groot",
+            "vlecht",
+            "wensen",
+            "Tinkelbel",
+            "kameleon"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Wie ontmoet je in het verhaal?",
+          "answers": [
+            "Piraat",
+            "Ridder",
+            "Heks"
+          ],
+          "points": 30,
+          "clues": [
+            "schat",
+            "harnas",
+            "bezem",
+            "ooglap",
+            "zwaard",
+            "ketel",
+            "schip",
+            "paard",
+            "spreuk",
+            "haak",
+            "schild",
+            "punthoed"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Waar beleef je een verhaal? Zoek drie vormen van vermaak.",
+          "answers": [
+            "Bioscoop",
+            "Strip",
+            "Theater"
+          ],
+          "points": 30,
+          "clues": [
+            "groot scherm",
+            "tekstballon",
+            "gordijn",
+            "popcorn",
+            "prentjes",
+            "podium",
+            "donkere zaal",
+            "album",
+            "applaus",
+            "film",
+            "vakjes",
+            "toneel"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Galerij",
+      "questions": [
+        {
+          "prompt": "Wat herken je uit een sprookje? (1/10)",
+          "answers": [
+            "kroon"
+          ],
+          "points": 15,
+          "media": "media/g01.png"
+        },
+        {
+          "prompt": "Wat herken je uit een sprookje? (2/10)",
+          "answers": [
+            "toverstaf"
+          ],
+          "points": 15,
+          "media": "media/g02.png"
+        },
+        {
+          "prompt": "Wat herken je uit een sprookje? (3/10)",
+          "answers": [
+            "kasteel"
+          ],
+          "points": 15,
+          "media": "media/g03.png"
+        },
+        {
+          "prompt": "Wat herken je uit een sprookje? (4/10)",
+          "answers": [
+            "draak"
+          ],
+          "points": 15,
+          "media": "media/g04.png"
+        },
+        {
+          "prompt": "Wat herken je uit een sprookje? (5/10)",
+          "answers": [
+            "fee"
+          ],
+          "points": 15,
+          "media": "media/g05.png"
+        },
+        {
+          "prompt": "Wat herken je uit een sprookje? (6/10)",
+          "answers": [
+            "zeemeermin of meerman"
+          ],
+          "points": 15,
+          "media": "media/g06.png"
+        },
+        {
+          "prompt": "Wat herken je uit een sprookje? (7/10)",
+          "answers": [
+            "tovenaar"
+          ],
+          "points": 15,
+          "media": "media/g07.png"
+        },
+        {
+          "prompt": "Wat herken je uit een sprookje? (8/10)",
+          "answers": [
+            "eenhoorn"
+          ],
+          "points": 15,
+          "media": "media/g08.png"
+        },
+        {
+          "prompt": "Wat herken je uit een sprookje? (9/10)",
+          "answers": [
+            "geest uit de lamp"
+          ],
+          "points": 15,
+          "media": "media/g09.png"
+        },
+        {
+          "prompt": "Wat herken je uit een sprookje? (10/10)",
+          "answers": [
+            "elf"
+          ],
+          "points": 15,
+          "media": "media/g10.png"
+        },
+        {
+          "prompt": "Wat voelt of doet dit gezichtje? (1/10)",
+          "answers": [
+            "lachen tot je huilt"
+          ],
+          "points": 15,
+          "media": "media/g11.png"
+        },
+        {
+          "prompt": "Wat voelt of doet dit gezichtje? (2/10)",
+          "answers": [
+            "verdriet"
+          ],
+          "points": 15,
+          "media": "media/g12.png"
+        },
+        {
+          "prompt": "Wat voelt of doet dit gezichtje? (3/10)",
+          "answers": [
+            "boosheid"
+          ],
+          "points": 15,
+          "media": "media/g13.png"
+        },
+        {
+          "prompt": "Wat voelt of doet dit gezichtje? (4/10)",
+          "answers": [
+            "schrik"
+          ],
+          "points": 15,
+          "media": "media/g14.png"
+        },
+        {
+          "prompt": "Wat voelt of doet dit gezichtje? (5/10)",
+          "answers": [
+            "slapen"
+          ],
+          "points": 15,
+          "media": "media/g15.png"
+        },
+        {
+          "prompt": "Wat voelt of doet dit gezichtje? (6/10)",
+          "answers": [
+            "misselijkheid"
+          ],
+          "points": 15,
+          "media": "media/g16.png"
+        },
+        {
+          "prompt": "Wat voelt of doet dit gezichtje? (7/10)",
+          "answers": [
+            "kou"
+          ],
+          "points": 15,
+          "media": "media/g17.png"
+        },
+        {
+          "prompt": "Wat voelt of doet dit gezichtje? (8/10)",
+          "answers": [
+            "hitte"
+          ],
+          "points": 15,
+          "media": "media/g18.png"
+        },
+        {
+          "prompt": "Wat voelt of doet dit gezichtje? (9/10)",
+          "answers": [
+            "verliefdheid"
+          ],
+          "points": 15,
+          "media": "media/g19.png"
+        },
+        {
+          "prompt": "Wat voelt of doet dit gezichtje? (10/10)",
+          "answers": [
+            "nadenken"
+          ],
+          "points": 15,
+          "media": "media/g20.png"
+        },
+        {
+          "prompt": "Wat herken je uit de filmwereld? (1/10)",
+          "answers": [
+            "filmklapper"
+          ],
+          "points": 15,
+          "media": "media/g21.png"
+        },
+        {
+          "prompt": "Wat herken je uit de filmwereld? (2/10)",
+          "answers": [
+            "popcorn"
+          ],
+          "points": 15,
+          "media": "media/g22.png"
+        },
+        {
+          "prompt": "Wat herken je uit de filmwereld? (3/10)",
+          "answers": [
+            "filmcamera"
+          ],
+          "points": 15,
+          "media": "media/g23.png"
+        },
+        {
+          "prompt": "Wat herken je uit de filmwereld? (4/10)",
+          "answers": [
+            "tickets"
+          ],
+          "points": 15,
+          "media": "media/g24.png"
+        },
+        {
+          "prompt": "Wat herken je uit de filmwereld? (5/10)",
+          "answers": [
+            "microfoon"
+          ],
+          "points": 15,
+          "media": "media/g25.png"
+        },
+        {
+          "prompt": "Wat herken je uit de filmwereld? (6/10)",
+          "answers": [
+            "theatermaskers"
+          ],
+          "points": 15,
+          "media": "media/g26.png"
+        },
+        {
+          "prompt": "Wat herken je uit de filmwereld? (7/10)",
+          "answers": [
+            "palet"
+          ],
+          "points": 15,
+          "media": "media/g27.png"
+        },
+        {
+          "prompt": "Wat herken je uit de filmwereld? (8/10)",
+          "answers": [
+            "penseel"
+          ],
+          "points": 15,
+          "media": "media/g28.png"
+        },
+        {
+          "prompt": "Wat herken je uit de filmwereld? (9/10)",
+          "answers": [
+            "potlood"
+          ],
+          "points": 15,
+          "media": "media/g29.png"
+        },
+        {
+          "prompt": "Wat herken je uit de filmwereld? (10/10)",
+          "answers": [
+            "televisie"
+          ],
+          "points": 15,
+          "media": "media/g30.png"
+        }
+      ]
+    },
+    {
+      "name": "Collectief geheugen",
+      "questions": [
+        {
+          "prompt": "Welke vijf beelden hoorden bij Roodkapje?",
+          "answers": [
+            "wolf",
+            "mand",
+            "dennenboom",
+            "grootmoeder",
+            "huis"
+          ],
+          "points": 10,
+          "media": "media/v4.mp4"
+        },
+        {
+          "prompt": "Wat kwam de ridder tegen? Noem de vijf beelden.",
+          "answers": [
+            "kikker",
+            "pijl en boog",
+            "schild",
+            "dolk",
+            "sleutel"
+          ],
+          "points": 10,
+          "media": "media/v5.mp4"
+        },
+        {
+          "prompt": "Welke vijf beelden zag je in het ruimteavontuur?",
+          "answers": [
+            "robot",
+            "ruimtewezen",
+            "vliegende schotel",
+            "maan",
+            "ster"
+          ],
+          "points": 10,
+          "media": "media/v6.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Finale",
+      "questions": [
+        {
+          "prompt": "Noem de vijf emoties in de eerste film Inside Out.",
+          "answers": [
+            "Plezier / Vreugde",
+            "Verdriet",
+            "Woede",
+            "Angst",
+            "Afkeer"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Welk dier zijn Mickey, Donald, Dumbo, Bambi en Simba?",
+          "answers": [
+            "muis",
+            "eend",
+            "olifant",
+            "hert",
+            "leeuw"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Hoe heten in Frozen de sneeuwkoningin, haar zus, de sneeuwman, de ijsverkoper en zijn rendier?",
+          "answers": [
+            "Elsa",
+            "Anna",
+            "Olaf",
+            "Kristoff",
+            "Sven"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wie verliest een muiltje, eet een giftige appel, heeft een lange vlecht, slaapt honderd jaar of draagt een rode kap?",
+          "answers": [
+            "Assepoester",
+            "Sneeuwwitje",
+            "Rapunzel",
+            "Doornroosje",
+            "Roodkapje"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Welke films horen bij Woody, Bliksem McQueen, Remy de rat, de robot die afval perst en het huis met ballonnen?",
+          "answers": [
+            "Toy Story",
+            "Cars",
+            "Ratatouille",
+            "WALL-E",
+            "Up"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Maak de duo’s af. Tom en …, Asterix en …, Kuifje en zijn hond …, Lilo en …, Batman en …",
+          "answers": [
+            "Jerry",
+            "Obelix",
+            "Bobbie",
+            "Stitch",
+            "Robin"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wie zijn de cowboy, de ruimteheld, de dinosaurus, de hond met een veer en het jongetje in de eerste Toy Story?",
+          "answers": [
+            "Woody",
+            "Buzz Lightyear",
+            "Rex",
+            "Slinky",
+            "Andy"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Bij wie horen een vliegend tapijt, een vliegende paraplu, vliegende oren, een groeiende neus en een haak in plaats van een hand?",
+          "answers": [
+            "Aladdin",
+            "Mary Poppins",
+            "Dombo",
+            "Pinokkio",
+            "Kapitein Haak"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Welke kleur hebben een Smurf, Shrek, Pikachu, de Pink Panther en Olaf?",
+          "answers": [
+            "blauw",
+            "groen",
+            "geel",
+            "roze",
+            "wit"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Hoe heten in De Leeuwenkoning de jonge leeuw, zijn vader, zijn oom, het stokstaartje en het wrattenzwijn?",
+          "answers": [
+            "Simba",
+            "Mufasa",
+            "Scar",
+            "Timon",
+            "Pumbaa"
+          ],
+          "points": 20
+        }
+      ]
+    }
+  ]
+}

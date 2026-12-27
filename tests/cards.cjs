@@ -85,6 +85,20 @@ const path = require("node:path");
     await push(data);
     assert.equal(await page.evaluate(() => sub.host), true);
     await snap("host");
+    const issues = page.locator("#issues");
+    const missing = {...data, errors:["quizavond/game.en.json · Vraag 16 · Bestand ontbreekt media/en-deur1.mp4"]};
+    await push(missing);
+    await issues.getByRole("button",{name:"Sluiten"}).click();
+    assert.ok(await issues.isHidden());
+    await push({...missing, scores:[80,120,65], revision:5});
+    assert.ok(await issues.isHidden());
+    assert.equal(await page.evaluate(() => sent.length),0);
+    await push({...missing, errors:[...missing.errors,"quizavond/game.fr.json · Vraag 16 · Bestand ontbreekt media/fr-deur1.mp4"]});
+    assert.ok(await issues.isVisible());
+    await issues.locator('[data-action="reload"]').click();
+    assert.equal(await page.evaluate(() => sent.pop().action),"reload");
+    await push(data);
+    assert.ok(await issues.isHidden());
     const lights = page.locator('[data-action="lights"]');
     await lights.click();
     assert.ok(await page.locator("dialog button[type=submit]").isDisabled());
@@ -383,15 +397,26 @@ const path = require("node:path");
     assert.equal(await page.locator("dialog .cast-row button:disabled").count(),4);
     assert.ok(await page.locator("dialog .open-tv").isVisible());
     await page.locator('[data-action="close"]').click();
-    await push({...data, sets:{quizavond:"Quizavond", french:"Soirée quiz", english:"Quiz night"},
-      set_languages:{quizavond:"nl", french:"fr", english:"en"}, pack:"french"});
+    await push({...data, sets:{quizavond:"Quizavond",junior1:"Junior 1 · Dieren (NL)",english:"Quiz night"},
+      set_languages:{quizavond:"nl",junior1:"nl",english:"en"}, pack:"junior1",
+      set_variants:{quizavond:{nl:"Quizavond",en:"Quiz night",fr:"Soirée quiz"},
+        junior1:{nl:"Junior 1 · Dieren (NL)",fr:"Junior 1 · Animaux (FR)"},english:{en:"Quiz night"}}});
     await page.locator('[data-action="setup"]').click();
     const playerLanguage = page.locator("select[name=player_language]");
-    assert.equal(await playerLanguage.inputValue(), "fr");
-    await playerLanguage.selectOption("nl");
+    const quizPicker = page.locator("select[name=pack]");
+    assert.deepEqual(await quizPicker.locator("option").allTextContents(), ["Quizavond","Junior 1 · Dieren","Quiz night"]);
+    assert.deepEqual(await playerLanguage.locator("option").allTextContents(), ["Nederlands","Français"]);
+    assert.equal(await playerLanguage.inputValue(), "nl");
+    await playerLanguage.selectOption("fr");
+    assert.equal(await quizPicker.locator("option:checked").textContent(), "Junior 1 · Animaux");
+    await page.locator('dialog button[type=submit]').click();
+    assert.deepEqual(await page.evaluate(() => sent.pop().args), {pack:"junior1",player_language:"fr",names:data.names});
+    await page.locator('[data-action="setup"]').click();
     await page.selectOption("select[name=pack]", "english");
+    assert.deepEqual(await playerLanguage.locator("option").allTextContents(), ["English"]);
     assert.equal(await playerLanguage.inputValue(), "en");
     await page.selectOption("select[name=pack]", "quizavond");
+    assert.deepEqual(await playerLanguage.locator("option").allTextContents(), ["Nederlands","English","Français"]);
     assert.equal(await playerLanguage.inputValue(), "nl");
     await page.fill("input[name=names]","A, B");
     await page.evaluate(() => {
@@ -457,10 +482,10 @@ const path = require("node:path");
     assert.deepEqual(game.rounds[1].questions[0].answers,["Vos","Bos"]);
     assert.equal(await page.inputValue("select[name=pack]"),"created");
     assert.equal(await playerLanguage.inputValue(), "nl");
-    await playerLanguage.selectOption("fr");
+    assert.equal(await playerLanguage.locator("option").count(), 1);
     assert.equal(await page.inputValue("input[name=names]"),"A, B");
     await page.locator('dialog button[type=submit]').click();
-    assert.deepEqual(await page.evaluate(() => sent.pop().args), {pack:"created", player_language:"fr", names:["A","B"]});
+    assert.deepEqual(await page.evaluate(() => sent.pop().args), {pack:"created", player_language:"nl", names:["A","B"]});
     await page.evaluate(() => loadCard("tv"));
     assert.equal(await page.evaluate(() => sub.host), false);
     await push({...data, screen:"title", cast_check:"attempt"});
@@ -789,9 +814,9 @@ const path = require("node:path");
     assert.deepEqual(errors, []);
     await page.evaluate(() => loadCard("host"));
     for (const [player_language, setup, label] of [
-      ["fr", "Nouvelle partie", "Langue de l’animateur et des joueurs"],
-      ["en", "New game", "Language for quizmaster and players"],
-      ["nl", "Nieuw spel", "Taal voor quizmaster en spelers"],
+      ["fr", "Nouvelle partie", "Langue du jeu"],
+      ["en", "New game", "Game language"],
+      ["nl", "Nieuw spel", "Speltaal"],
     ]) {
       await push({...data, player_language, set_languages:{quizavond:"nl"}});
       await page.evaluate(() => {

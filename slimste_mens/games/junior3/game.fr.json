@@ -1,0 +1,672 @@
+{
+  "title": "Junior 3 · Autour du monde (FR)",
+  "language": "fr",
+  "start_seconds": 60,
+  "rounds": [
+    {
+      "name": "3-6-9",
+      "questions": [
+        {
+          "prompt": "Quelle est la capitale de l’Espagne ?",
+          "answers": [
+            "Madrid"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quel pays a la forme d’une botte ?",
+          "answers": [
+            "Italie"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Dans quelle ville se trouve la tour Eiffel ?",
+          "answers": [
+            "Paris"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quel océan sépare l’Europe de l’Amérique du Nord ?",
+          "answers": [
+            "Océan Atlantique"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Sur quel continent se trouve le Kenya ?",
+          "answers": [
+            "Afrique"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quelle langue parle la majorité des Brésiliens ?",
+          "answers": [
+            "Portugais"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quelle ligne imaginaire sépare les hémisphères nord et sud ?",
+          "answers": [
+            "Équateur"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quel fleuve traverse Londres ?",
+          "answers": [
+            "Tamise"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Dans quel pays se trouvent les pyramides de Gizeh ?",
+          "answers": [
+            "Égypte"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quelle montagne a le plus haut sommet au-dessus du niveau de la mer ?",
+          "answers": [
+            "Everest"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quel point cardinal est à l’opposé de l’ouest ?",
+          "answers": [
+            "Est"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Dans quel pays se trouve Sydney ?",
+          "answers": [
+            "Australie"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Comment appelle-t-on une terre entourée d’eau de tous côtés ?",
+          "answers": [
+            "Île"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quelle est la capitale du Japon ?",
+          "answers": [
+            "Tokyo"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quelles montagnes séparent l’Espagne et la France ?",
+          "answers": [
+            "Pyrénées"
+          ],
+          "points": 10
+        }
+      ]
+    },
+    {
+      "name": "Porte ouverte",
+      "questions": [
+        {
+          "prompt": "Quelles étaient les quatre images du voyage en avion ?",
+          "answers": [
+            "valise",
+            "contrôle des passeports",
+            "avion",
+            "hôtel"
+          ],
+          "points": 20,
+          "media": "media/v1.mp4"
+        },
+        {
+          "prompt": "Quels étaient les quatre aliments du tour du monde ?",
+          "answers": [
+            "pizza",
+            "sushi",
+            "taco",
+            "bretzel"
+          ],
+          "points": 20,
+          "media": "media/v2.mp4"
+        },
+        {
+          "prompt": "Quels étaient les quatre animaux du tour du monde ?",
+          "answers": [
+            "chameau",
+            "kangourou",
+            "panda",
+            "paresseux"
+          ],
+          "points": 20,
+          "media": "media/v3.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Puzzle",
+      "questions": [
+        {
+          "prompt": "Quels sont les trois pays ?",
+          "answers": [
+            "Italie",
+            "Égypte",
+            "Japon"
+          ],
+          "points": 30,
+          "clues": [
+            "Rome",
+            "Nil",
+            "Tokyo",
+            "pizza",
+            "pyramide",
+            "sushi",
+            "Venise",
+            "pharaon",
+            "Fuji",
+            "botte",
+            "Le Caire",
+            "kimono"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Où commence le voyage ? Trouve trois lieux de départ.",
+          "answers": [
+            "Aéroport",
+            "Gare",
+            "Port"
+          ],
+          "points": 30,
+          "clues": [
+            "pilote",
+            "voie",
+            "phare",
+            "porte",
+            "quai",
+            "navire",
+            "piste",
+            "train",
+            "ancre",
+            "tapis à bagages",
+            "contrôleur",
+            "conteneur"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Quels sont les trois endroits sur Terre ?",
+          "answers": [
+            "Désert",
+            "Forêt tropicale",
+            "Pôle Nord"
+          ],
+          "points": 30,
+          "clues": [
+            "sable",
+            "lianes",
+            "ours blanc",
+            "dune",
+            "humide",
+            "extrême nord",
+            "oasis",
+            "toucan",
+            "banquise",
+            "sécheresse",
+            "jungle",
+            "longue nuit"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Galerie",
+      "questions": [
+        {
+          "prompt": "Quel pays a ce drapeau ? (1/10)",
+          "answers": [
+            "Japon"
+          ],
+          "points": 15,
+          "media": "media/g01.png"
+        },
+        {
+          "prompt": "Quel pays a ce drapeau ? (2/10)",
+          "answers": [
+            "Brésil"
+          ],
+          "points": 15,
+          "media": "media/g02.png"
+        },
+        {
+          "prompt": "Quel pays a ce drapeau ? (3/10)",
+          "answers": [
+            "Canada"
+          ],
+          "points": 15,
+          "media": "media/g03.png"
+        },
+        {
+          "prompt": "Quel pays a ce drapeau ? (4/10)",
+          "answers": [
+            "France"
+          ],
+          "points": 15,
+          "media": "media/g04.png"
+        },
+        {
+          "prompt": "Quel pays a ce drapeau ? (5/10)",
+          "answers": [
+            "Italie"
+          ],
+          "points": 15,
+          "media": "media/g05.png"
+        },
+        {
+          "prompt": "Quel pays a ce drapeau ? (6/10)",
+          "answers": [
+            "Espagne"
+          ],
+          "points": 15,
+          "media": "media/g06.png"
+        },
+        {
+          "prompt": "Quel pays a ce drapeau ? (7/10)",
+          "answers": [
+            "Royaume-Uni"
+          ],
+          "points": 15,
+          "media": "media/g07.png"
+        },
+        {
+          "prompt": "Quel pays a ce drapeau ? (8/10)",
+          "answers": [
+            "Allemagne"
+          ],
+          "points": 15,
+          "media": "media/g08.png"
+        },
+        {
+          "prompt": "Quel pays a ce drapeau ? (9/10)",
+          "answers": [
+            "Suisse"
+          ],
+          "points": 15,
+          "media": "media/g09.png"
+        },
+        {
+          "prompt": "Quel pays a ce drapeau ? (10/10)",
+          "answers": [
+            "Grèce"
+          ],
+          "points": 15,
+          "media": "media/g10.png"
+        },
+        {
+          "prompt": "Que vois-tu en voyage ? (1/10)",
+          "answers": [
+            "statue de la Liberté"
+          ],
+          "points": 15,
+          "media": "media/g11.png"
+        },
+        {
+          "prompt": "Que vois-tu en voyage ? (2/10)",
+          "answers": [
+            "tour de Tokyo"
+          ],
+          "points": 15,
+          "media": "media/g12.png"
+        },
+        {
+          "prompt": "Que vois-tu en voyage ? (3/10)",
+          "answers": [
+            "moaï de l’île de Pâques"
+          ],
+          "points": 15,
+          "media": "media/g13.png"
+        },
+        {
+          "prompt": "Que vois-tu en voyage ? (4/10)",
+          "answers": [
+            "mosquée"
+          ],
+          "points": 15,
+          "media": "media/g14.png"
+        },
+        {
+          "prompt": "Que vois-tu en voyage ? (5/10)",
+          "answers": [
+            "stade"
+          ],
+          "points": 15,
+          "media": "media/g15.png"
+        },
+        {
+          "prompt": "Que vois-tu en voyage ? (6/10)",
+          "answers": [
+            "portail japonais (torii)"
+          ],
+          "points": 15,
+          "media": "media/g16.png"
+        },
+        {
+          "prompt": "Que vois-tu en voyage ? (7/10)",
+          "answers": [
+            "fontaine"
+          ],
+          "points": 15,
+          "media": "media/g17.png"
+        },
+        {
+          "prompt": "Que vois-tu en voyage ? (8/10)",
+          "answers": [
+            "grande roue"
+          ],
+          "points": 15,
+          "media": "media/g18.png"
+        },
+        {
+          "prompt": "Que vois-tu en voyage ? (9/10)",
+          "answers": [
+            "pont"
+          ],
+          "points": 15,
+          "media": "media/g19.png"
+        },
+        {
+          "prompt": "Que vois-tu en voyage ? (10/10)",
+          "answers": [
+            "tente"
+          ],
+          "points": 15,
+          "media": "media/g20.png"
+        },
+        {
+          "prompt": "Que reconnais-tu dans la nature ? (1/10)",
+          "answers": [
+            "volcan"
+          ],
+          "points": 15,
+          "media": "media/g21.png"
+        },
+        {
+          "prompt": "Que reconnais-tu dans la nature ? (2/10)",
+          "answers": [
+            "île"
+          ],
+          "points": 15,
+          "media": "media/g22.png"
+        },
+        {
+          "prompt": "Que reconnais-tu dans la nature ? (3/10)",
+          "answers": [
+            "désert"
+          ],
+          "points": 15,
+          "media": "media/g23.png"
+        },
+        {
+          "prompt": "Que reconnais-tu dans la nature ? (4/10)",
+          "answers": [
+            "montagne enneigée"
+          ],
+          "points": 15,
+          "media": "media/g24.png"
+        },
+        {
+          "prompt": "Que reconnais-tu dans la nature ? (5/10)",
+          "answers": [
+            "arc-en-ciel"
+          ],
+          "points": 15,
+          "media": "media/g25.png"
+        },
+        {
+          "prompt": "Que reconnais-tu dans la nature ? (6/10)",
+          "answers": [
+            "tornade"
+          ],
+          "points": 15,
+          "media": "media/g26.png"
+        },
+        {
+          "prompt": "Que reconnais-tu dans la nature ? (7/10)",
+          "answers": [
+            "vague"
+          ],
+          "points": 15,
+          "media": "media/g27.png"
+        },
+        {
+          "prompt": "Que reconnais-tu dans la nature ? (8/10)",
+          "answers": [
+            "cactus"
+          ],
+          "points": 15,
+          "media": "media/g28.png"
+        },
+        {
+          "prompt": "Que reconnais-tu dans la nature ? (9/10)",
+          "answers": [
+            "palmier"
+          ],
+          "points": 15,
+          "media": "media/g29.png"
+        },
+        {
+          "prompt": "Que reconnais-tu dans la nature ? (10/10)",
+          "answers": [
+            "glaçon"
+          ],
+          "points": 15,
+          "media": "media/g30.png"
+        }
+      ]
+    },
+    {
+      "name": "Mémoire collective",
+      "questions": [
+        {
+          "prompt": "Quels étaient les cinq moyens de transport ?",
+          "answers": [
+            "voilier",
+            "canoë",
+            "minibus",
+            "téléphérique",
+            "scooter"
+          ],
+          "points": 10,
+          "media": "media/v4.mp4"
+        },
+        {
+          "prompt": "Quelles étaient les cinq images du bord de mer ?",
+          "answers": [
+            "plage",
+            "coquillage",
+            "tong",
+            "lunettes de soleil",
+            "seau"
+          ],
+          "points": 10,
+          "media": "media/v5.mp4"
+        },
+        {
+          "prompt": "Quels pays représentaient les cinq drapeaux ?",
+          "answers": [
+            "Mexique",
+            "Inde",
+            "États-Unis",
+            "Turquie",
+            "Australie"
+          ],
+          "points": 10,
+          "media": "media/v6.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Finale",
+      "questions": [
+        {
+          "prompt": "Nomme les capitales de la France, de l’Italie, de l’Espagne, de l’Allemagne et du Portugal.",
+          "answers": [
+            "Paris",
+            "Rome",
+            "Madrid",
+            "Berlin",
+            "Lisbonne"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Nomme les cinq océans.",
+          "answers": [
+            "Pacifique",
+            "Atlantique",
+            "Indien",
+            "Arctique",
+            "Austral"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Dans quels pays se trouvent Tokyo, Sydney, Le Caire, Toronto et Rio de Janeiro ?",
+          "answers": [
+            "Japon",
+            "Australie",
+            "Égypte",
+            "Canada",
+            "Brésil"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Nomme les cinq pays voisins de la Suisse.",
+          "answers": [
+            "France",
+            "Allemagne",
+            "Italie",
+            "Autriche",
+            "Liechtenstein"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Quelles sont les langues les plus parlées au Mexique, au Brésil, au Japon, en Allemagne et en Italie ?",
+          "answers": [
+            "espagnol",
+            "portugais",
+            "japonais",
+            "allemand",
+            "italien"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Dans quelles villes trouve-t-on Big Ben, le Colisée, l’Atomium, la tour Eiffel et la statue de la Liberté ?",
+          "answers": [
+            "Londres",
+            "Rome",
+            "Bruxelles",
+            "Paris",
+            "New York"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Nomme les cinq pays nordiques.",
+          "answers": [
+            "Islande",
+            "Norvège",
+            "Suède",
+            "Danemark",
+            "Finlande"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Quels fleuves traversent Paris, Londres, Rome, Le Caire et Anvers ?",
+          "answers": [
+            "Seine",
+            "Tamise",
+            "Tibre",
+            "Nil",
+            "Escaut"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Quels pays ont pour drapeau une feuille d’érable, un soleil rouge, une croix blanche sur un carré rouge, l’Union Jack et un losange jaune sur fond vert ?",
+          "answers": [
+            "Canada",
+            "Japon",
+            "Suisse",
+            "Royaume-Uni",
+            "Brésil"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Nomme les capitales des Pays-Bas, de la Grèce, de l’Autriche, de l’Irlande et du Royaume-Uni.",
+          "answers": [
+            "Amsterdam",
+            "Athènes",
+            "Vienne",
+            "Dublin",
+            "Londres"
+          ],
+          "points": 20
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,672 @@
+{
+  "title": "Junior 1 · Animals and nature (EN)",
+  "language": "en",
+  "start_seconds": 60,
+  "rounds": [
+    {
+      "name": "3-6-9",
+      "questions": [
+        {
+          "prompt": "How many legs does a spider have?",
+          "answers": [
+            "8"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which animal builds dams from branches?",
+          "answers": [
+            "Beaver"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What does a caterpillar turn into after the pupa stage?",
+          "answers": [
+            "Butterfly"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which bird calls its own name in two notes?",
+          "answers": [
+            "Cuckoo"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What does a fish use to breathe underwater?",
+          "answers": [
+            "Gills"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which animal carries its house and leaves a trail of slime?",
+          "answers": [
+            "Snail"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What is a baby horse called?",
+          "answers": [
+            "Foal"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What do bees make from nectar?",
+          "answers": [
+            "Honey"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What is the largest land animal?",
+          "answers": [
+            "African elephant"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "In which season do most leaves fall in Belgium?",
+          "answers": [
+            "Autumn"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What colour does a polar bear look to us?",
+          "answers": [
+            "White"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which part of a plant takes in water from the soil?",
+          "answers": [
+            "Roots"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which black and white animal eats mostly bamboo?",
+          "answers": [
+            "Giant panda"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What is a baby frog with a tail and no legs called?",
+          "answers": [
+            "Tadpole"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which marine mammal is the largest animal on Earth?",
+          "answers": [
+            "Blue whale"
+          ],
+          "points": 10
+        }
+      ]
+    },
+    {
+      "name": "Open door",
+      "questions": [
+        {
+          "prompt": "Which four farm animals did you see?",
+          "answers": [
+            "cow",
+            "pig",
+            "sheep",
+            "chicken or rooster"
+          ],
+          "points": 20,
+          "media": "media/v1.mp4"
+        },
+        {
+          "prompt": "Which four birds appeared?",
+          "answers": [
+            "owl",
+            "duck",
+            "parrot",
+            "penguin"
+          ],
+          "points": 20,
+          "media": "media/v2.mp4"
+        },
+        {
+          "prompt": "Which four plants grew in the garden?",
+          "answers": [
+            "sunflower",
+            "tulip",
+            "rose",
+            "cactus"
+          ],
+          "points": 20,
+          "media": "media/v3.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Puzzle",
+      "questions": [
+        {
+          "prompt": "Which three animals are we looking for?",
+          "answers": [
+            "Cat",
+            "Dog",
+            "Rabbit"
+          ],
+          "points": 30,
+          "clues": [
+            "whiskers",
+            "leash",
+            "long ears",
+            "meow",
+            "bark",
+            "carrot",
+            "purr",
+            "wag",
+            "hop",
+            "claws",
+            "bone",
+            "burrow"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "What three things grow in a forest or garden?",
+          "answers": [
+            "Tree",
+            "Flower",
+            "Mushroom"
+          ],
+          "points": 30,
+          "clues": [
+            "trunk",
+            "petals",
+            "cap",
+            "bark",
+            "nectar",
+            "stem",
+            "branches",
+            "vase",
+            "spores",
+            "crown",
+            "bouquet",
+            "fungus"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Which three animals or groups of animals fit?",
+          "answers": [
+            "Bird",
+            "Fish",
+            "Spider"
+          ],
+          "points": 30,
+          "clues": [
+            "feathers",
+            "scales",
+            "eight legs",
+            "beak",
+            "fins",
+            "web",
+            "nest",
+            "gills",
+            "silk",
+            "wings",
+            "tank",
+            "catching flies"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Gallery",
+      "questions": [
+        {
+          "prompt": "Which animal is this? (1/10)",
+          "answers": [
+            "elephant"
+          ],
+          "points": 15,
+          "media": "media/g01.png"
+        },
+        {
+          "prompt": "Which animal is this? (2/10)",
+          "answers": [
+            "giraffe"
+          ],
+          "points": 15,
+          "media": "media/g02.png"
+        },
+        {
+          "prompt": "Which animal is this? (3/10)",
+          "answers": [
+            "zebra"
+          ],
+          "points": 15,
+          "media": "media/g03.png"
+        },
+        {
+          "prompt": "Which animal is this? (4/10)",
+          "answers": [
+            "rhino"
+          ],
+          "points": 15,
+          "media": "media/g04.png"
+        },
+        {
+          "prompt": "Which animal is this? (5/10)",
+          "answers": [
+            "hippo"
+          ],
+          "points": 15,
+          "media": "media/g05.png"
+        },
+        {
+          "prompt": "Which animal is this? (6/10)",
+          "answers": [
+            "lion"
+          ],
+          "points": 15,
+          "media": "media/g06.png"
+        },
+        {
+          "prompt": "Which animal is this? (7/10)",
+          "answers": [
+            "leopard"
+          ],
+          "points": 15,
+          "media": "media/g07.png"
+        },
+        {
+          "prompt": "Which animal is this? (8/10)",
+          "answers": [
+            "gorilla"
+          ],
+          "points": 15,
+          "media": "media/g08.png"
+        },
+        {
+          "prompt": "Which animal is this? (9/10)",
+          "answers": [
+            "crocodile"
+          ],
+          "points": 15,
+          "media": "media/g09.png"
+        },
+        {
+          "prompt": "Which animal is this? (10/10)",
+          "answers": [
+            "flamingo"
+          ],
+          "points": 15,
+          "media": "media/g10.png"
+        },
+        {
+          "prompt": "Which sea creature is this? (1/10)",
+          "answers": [
+            "octopus"
+          ],
+          "points": 15,
+          "media": "media/g11.png"
+        },
+        {
+          "prompt": "Which sea creature is this? (2/10)",
+          "answers": [
+            "dolphin"
+          ],
+          "points": 15,
+          "media": "media/g12.png"
+        },
+        {
+          "prompt": "Which sea creature is this? (3/10)",
+          "answers": [
+            "fish"
+          ],
+          "points": 15,
+          "media": "media/g13.png"
+        },
+        {
+          "prompt": "Which sea creature is this? (4/10)",
+          "answers": [
+            "shark"
+          ],
+          "points": 15,
+          "media": "media/g14.png"
+        },
+        {
+          "prompt": "Which sea creature is this? (5/10)",
+          "answers": [
+            "crab"
+          ],
+          "points": 15,
+          "media": "media/g15.png"
+        },
+        {
+          "prompt": "Which sea creature is this? (6/10)",
+          "answers": [
+            "whale"
+          ],
+          "points": 15,
+          "media": "media/g16.png"
+        },
+        {
+          "prompt": "Which sea creature is this? (7/10)",
+          "answers": [
+            "squid"
+          ],
+          "points": 15,
+          "media": "media/g17.png"
+        },
+        {
+          "prompt": "Which sea creature is this? (8/10)",
+          "answers": [
+            "lobster"
+          ],
+          "points": 15,
+          "media": "media/g18.png"
+        },
+        {
+          "prompt": "Which sea creature is this? (9/10)",
+          "answers": [
+            "jellyfish"
+          ],
+          "points": 15,
+          "media": "media/g19.png"
+        },
+        {
+          "prompt": "Which sea creature is this? (10/10)",
+          "answers": [
+            "seal"
+          ],
+          "points": 15,
+          "media": "media/g20.png"
+        },
+        {
+          "prompt": "Which little creature is this? (1/10)",
+          "answers": [
+            "ladybird"
+          ],
+          "points": 15,
+          "media": "media/g21.png"
+        },
+        {
+          "prompt": "Which little creature is this? (2/10)",
+          "answers": [
+            "ant"
+          ],
+          "points": 15,
+          "media": "media/g22.png"
+        },
+        {
+          "prompt": "Which little creature is this? (3/10)",
+          "answers": [
+            "snail"
+          ],
+          "points": 15,
+          "media": "media/g23.png"
+        },
+        {
+          "prompt": "Which little creature is this? (4/10)",
+          "answers": [
+            "spider"
+          ],
+          "points": 15,
+          "media": "media/g24.png"
+        },
+        {
+          "prompt": "Which little creature is this? (5/10)",
+          "answers": [
+            "butterfly"
+          ],
+          "points": 15,
+          "media": "media/g25.png"
+        },
+        {
+          "prompt": "Which little creature is this? (6/10)",
+          "answers": [
+            "bee"
+          ],
+          "points": 15,
+          "media": "media/g26.png"
+        },
+        {
+          "prompt": "Which little creature is this? (7/10)",
+          "answers": [
+            "earthworm"
+          ],
+          "points": 15,
+          "media": "media/g27.png"
+        },
+        {
+          "prompt": "Which little creature is this? (8/10)",
+          "answers": [
+            "cricket"
+          ],
+          "points": 15,
+          "media": "media/g28.png"
+        },
+        {
+          "prompt": "Which little creature is this? (9/10)",
+          "answers": [
+            "fly"
+          ],
+          "points": 15,
+          "media": "media/g29.png"
+        },
+        {
+          "prompt": "Which little creature is this? (10/10)",
+          "answers": [
+            "mosquito"
+          ],
+          "points": 15,
+          "media": "media/g30.png"
+        }
+      ]
+    },
+    {
+      "name": "Collective memory",
+      "questions": [
+        {
+          "prompt": "Which five woodland animals did you see?",
+          "answers": [
+            "fox",
+            "squirrel",
+            "hedgehog",
+            "deer",
+            "rabbit"
+          ],
+          "points": 10,
+          "media": "media/v4.mp4"
+        },
+        {
+          "prompt": "Which five pets did you see?",
+          "answers": [
+            "cat",
+            "dog",
+            "hamster",
+            "turtle",
+            "fish"
+          ],
+          "points": 10,
+          "media": "media/v5.mp4"
+        },
+        {
+          "prompt": "Which five things did you find on the forest walk?",
+          "answers": [
+            "mushroom",
+            "maple leaf",
+            "feather",
+            "nest",
+            "spider web"
+          ],
+          "points": 10,
+          "media": "media/v6.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Final",
+      "questions": [
+        {
+          "prompt": "Who barks, meows, moos, neighs and oinks?",
+          "answers": [
+            "dog",
+            "cat",
+            "cow",
+            "horse",
+            "pig"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Who has a trunk, a long neck, black and white stripes, a big mane or a horn on its nose?",
+          "answers": [
+            "elephant",
+            "giraffe",
+            "zebra",
+            "lion",
+            "rhino"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Name the babies of a cow, horse, sheep, dog and cat.",
+          "answers": [
+            "calf",
+            "foal",
+            "lamb",
+            "puppy",
+            "kitten"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Which five senses help you explore nature?",
+          "answers": [
+            "sight",
+            "hearing",
+            "smell",
+            "taste",
+            "touch"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Who builds a web, a honeycomb, a dam, a molehill or an anthill?",
+          "answers": [
+            "spider",
+            "bee",
+            "beaver",
+            "mole",
+            "ant"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What colour are ripe strawberries, bananas, carrots, cucumbers and blackberries usually?",
+          "answers": [
+            "red",
+            "yellow",
+            "orange",
+            "green",
+            "black"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Match wool, spines, feathers, scales and a shell to fish, hedgehog, tortoise, sheep and hen.",
+          "answers": [
+            "sheep – wool",
+            "hedgehog – spines",
+            "hen – feathers",
+            "fish – scales",
+            "tortoise – shell"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Who eats bamboo, hides acorns, gnaws down trees, makes honey or hangs upside down in a cave?",
+          "answers": [
+            "panda",
+            "squirrel",
+            "beaver",
+            "bee",
+            "bat"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Name the curved yellow fruit, red fruit with seeds outside, green fruit with furry brown skin, purple fruit in bunches and orange citrus fruit.",
+          "answers": [
+            "banana",
+            "strawberry",
+            "kiwi",
+            "grapes",
+            "orange"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "How many legs do a snake, duck, cat, ant and spider have? Pair each animal with a number.",
+          "answers": [
+            "snake 0",
+            "duck 2",
+            "cat 4",
+            "ant 6",
+            "spider 8"
+          ],
+          "points": 20
+        }
+      ]
+    }
+  ]
+}

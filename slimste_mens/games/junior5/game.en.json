@@ -1,0 +1,672 @@
+{
+  "title": "Junior 5 · Science and technology (EN)",
+  "language": "en",
+  "start_seconds": 60,
+  "rounds": [
+    {
+      "name": "3-6-9",
+      "questions": [
+        {
+          "prompt": "At how many degrees Celsius does pure water normally freeze?",
+          "answers": [
+            "0 °C"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which planet is called the red planet?",
+          "answers": [
+            "Mars"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What force pulls an apple to the ground?",
+          "answers": [
+            "Gravity"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which travels faster through air, light or sound?",
+          "answers": [
+            "Light"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which gas do we need to breathe?",
+          "answers": [
+            "Oxygen"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "How many minutes are in an hour and a half?",
+          "answers": [
+            "90"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What is H₂O better known as?",
+          "answers": [
+            "Water"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which star is closest to Earth?",
+          "answers": [
+            "The Sun"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which two digits does a computer use in binary?",
+          "answers": [
+            "0 & 1"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What do you measure with a thermometer?",
+          "answers": [
+            "Temperature"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What bounces back when you hear an echo?",
+          "answers": [
+            "Sound"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "What is the process of liquid water turning into vapour called?",
+          "answers": [
+            "Evaporation"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which metal does a normal magnet attract, iron or gold?",
+          "answers": [
+            "Iron"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Which key puts a gap between words?",
+          "answers": [
+            "Space bar"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Roughly how long does Earth take to orbit the Sun once?",
+          "answers": [
+            "One year"
+          ],
+          "points": 10
+        }
+      ]
+    },
+    {
+      "name": "Open door",
+      "questions": [
+        {
+          "prompt": "Which four natural phenomena or forms of water did you see?",
+          "answers": [
+            "lightning",
+            "fire",
+            "water drop",
+            "snowflake"
+          ],
+          "points": 20,
+          "media": "media/v1.mp4"
+        },
+        {
+          "prompt": "Which four tools were on the workbench?",
+          "answers": [
+            "hammer",
+            "saw",
+            "wrench",
+            "clamp"
+          ],
+          "points": 20,
+          "media": "media/v2.mp4"
+        },
+        {
+          "prompt": "Which four devices carried sounds, pictures or messages?",
+          "answers": [
+            "radio",
+            "phone",
+            "fax",
+            "television"
+          ],
+          "points": 20,
+          "media": "media/v3.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Puzzle",
+      "questions": [
+        {
+          "prompt": "Which three objects in space fit?",
+          "answers": [
+            "Moon",
+            "Sun",
+            "Earth"
+          ],
+          "points": 30,
+          "clues": [
+            "craters",
+            "star",
+            "blue planet",
+            "crescent",
+            "heat",
+            "continents",
+            "tides",
+            "dawn",
+            "equator",
+            "Apollo",
+            "light",
+            "our home"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Which three objects are on the workbench?",
+          "answers": [
+            "Magnet",
+            "Battery",
+            "Lamp"
+          ],
+          "points": 30,
+          "clues": [
+            "north pole",
+            "plus",
+            "light",
+            "south pole",
+            "minus",
+            "switch",
+            "iron",
+            "recharge",
+            "bulb",
+            "attract",
+            "energy",
+            "socket"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Which three body parts fit?",
+          "answers": [
+            "Ear",
+            "Eye",
+            "Nose"
+          ],
+          "points": 30,
+          "clues": [
+            "sound",
+            "iris",
+            "odour",
+            "eardrum",
+            "pupil",
+            "sneeze",
+            "hearing",
+            "lashes",
+            "smell",
+            "lobe",
+            "sight",
+            "blow"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Gallery",
+      "questions": [
+        {
+          "prompt": "What is this lab or workshop item? (1/10)",
+          "answers": [
+            "microscope"
+          ],
+          "points": 15,
+          "media": "media/g01.png"
+        },
+        {
+          "prompt": "What is this lab or workshop item? (2/10)",
+          "answers": [
+            "telescope"
+          ],
+          "points": 15,
+          "media": "media/g02.png"
+        },
+        {
+          "prompt": "What is this lab or workshop item? (3/10)",
+          "answers": [
+            "magnet"
+          ],
+          "points": 15,
+          "media": "media/g03.png"
+        },
+        {
+          "prompt": "What is this lab or workshop item? (4/10)",
+          "answers": [
+            "test tube"
+          ],
+          "points": 15,
+          "media": "media/g04.png"
+        },
+        {
+          "prompt": "What is this lab or workshop item? (5/10)",
+          "answers": [
+            "DNA"
+          ],
+          "points": 15,
+          "media": "media/g05.png"
+        },
+        {
+          "prompt": "What is this lab or workshop item? (6/10)",
+          "answers": [
+            "thermometer"
+          ],
+          "points": 15,
+          "media": "media/g06.png"
+        },
+        {
+          "prompt": "What is this lab or workshop item? (7/10)",
+          "answers": [
+            "battery"
+          ],
+          "points": 15,
+          "media": "media/g07.png"
+        },
+        {
+          "prompt": "What is this lab or workshop item? (8/10)",
+          "answers": [
+            "light bulb"
+          ],
+          "points": 15,
+          "media": "media/g08.png"
+        },
+        {
+          "prompt": "What is this lab or workshop item? (9/10)",
+          "answers": [
+            "gear"
+          ],
+          "points": 15,
+          "media": "media/g09.png"
+        },
+        {
+          "prompt": "What is this lab or workshop item? (10/10)",
+          "answers": [
+            "plug"
+          ],
+          "points": 15,
+          "media": "media/g10.png"
+        },
+        {
+          "prompt": "What do you recognise from space? (1/10)",
+          "answers": [
+            "Saturn"
+          ],
+          "points": 15,
+          "media": "media/g11.png"
+        },
+        {
+          "prompt": "What do you recognise from space? (2/10)",
+          "answers": [
+            "Sun"
+          ],
+          "points": 15,
+          "media": "media/g12.png"
+        },
+        {
+          "prompt": "What do you recognise from space? (3/10)",
+          "answers": [
+            "full moon"
+          ],
+          "points": 15,
+          "media": "media/g13.png"
+        },
+        {
+          "prompt": "What do you recognise from space? (4/10)",
+          "answers": [
+            "comet"
+          ],
+          "points": 15,
+          "media": "media/g14.png"
+        },
+        {
+          "prompt": "What do you recognise from space? (5/10)",
+          "answers": [
+            "Earth"
+          ],
+          "points": 15,
+          "media": "media/g15.png"
+        },
+        {
+          "prompt": "What do you recognise from space? (6/10)",
+          "answers": [
+            "rocket"
+          ],
+          "points": 15,
+          "media": "media/g16.png"
+        },
+        {
+          "prompt": "What do you recognise from space? (7/10)",
+          "answers": [
+            "satellite"
+          ],
+          "points": 15,
+          "media": "media/g17.png"
+        },
+        {
+          "prompt": "What do you recognise from space? (8/10)",
+          "answers": [
+            "astronaut"
+          ],
+          "points": 15,
+          "media": "media/g18.png"
+        },
+        {
+          "prompt": "What do you recognise from space? (9/10)",
+          "answers": [
+            "night sky or Milky Way"
+          ],
+          "points": 15,
+          "media": "media/g19.png"
+        },
+        {
+          "prompt": "What do you recognise from space? (10/10)",
+          "answers": [
+            "shooting star"
+          ],
+          "points": 15,
+          "media": "media/g20.png"
+        },
+        {
+          "prompt": "What device or accessory is this? (1/10)",
+          "answers": [
+            "laptop"
+          ],
+          "points": 15,
+          "media": "media/g21.png"
+        },
+        {
+          "prompt": "What device or accessory is this? (2/10)",
+          "answers": [
+            "mouse"
+          ],
+          "points": 15,
+          "media": "media/g22.png"
+        },
+        {
+          "prompt": "What device or accessory is this? (3/10)",
+          "answers": [
+            "keyboard"
+          ],
+          "points": 15,
+          "media": "media/g23.png"
+        },
+        {
+          "prompt": "What device or accessory is this? (4/10)",
+          "answers": [
+            "printer"
+          ],
+          "points": 15,
+          "media": "media/g24.png"
+        },
+        {
+          "prompt": "What device or accessory is this? (5/10)",
+          "answers": [
+            "smartphone"
+          ],
+          "points": 15,
+          "media": "media/g25.png"
+        },
+        {
+          "prompt": "What device or accessory is this? (6/10)",
+          "answers": [
+            "floppy disk"
+          ],
+          "points": 15,
+          "media": "media/g26.png"
+        },
+        {
+          "prompt": "What device or accessory is this? (7/10)",
+          "answers": [
+            "satellite dish"
+          ],
+          "points": 15,
+          "media": "media/g27.png"
+        },
+        {
+          "prompt": "What device or accessory is this? (8/10)",
+          "answers": [
+            "camera"
+          ],
+          "points": 15,
+          "media": "media/g28.png"
+        },
+        {
+          "prompt": "What device or accessory is this? (9/10)",
+          "answers": [
+            "headphones"
+          ],
+          "points": 15,
+          "media": "media/g29.png"
+        },
+        {
+          "prompt": "What device or accessory is this? (10/10)",
+          "answers": [
+            "joystick"
+          ],
+          "points": 15,
+          "media": "media/g30.png"
+        }
+      ]
+    },
+    {
+      "name": "Collective memory",
+      "questions": [
+        {
+          "prompt": "Which five things did you see in the lab?",
+          "answers": [
+            "Petri dish",
+            "goggles",
+            "lab coat",
+            "test tube",
+            "microscope"
+          ],
+          "points": 10,
+          "media": "media/v4.mp4"
+        },
+        {
+          "prompt": "Which five weather pictures did you see?",
+          "answers": [
+            "rain",
+            "Sun behind a cloud",
+            "fog",
+            "tornado",
+            "rainbow"
+          ],
+          "points": 10,
+          "media": "media/v5.mp4"
+        },
+        {
+          "prompt": "What five things were on the school desk?",
+          "answers": [
+            "ruler",
+            "set square",
+            "abacus",
+            "scissors",
+            "paper clip"
+          ],
+          "points": 10,
+          "media": "media/v6.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Final",
+      "questions": [
+        {
+          "prompt": "Name the five planets closest to the Sun.",
+          "answers": [
+            "Mercury",
+            "Venus",
+            "Earth",
+            "Mars",
+            "Jupiter"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What do a thermometer, scales, stopwatch, speedometer and rain gauge measure?",
+          "answers": [
+            "temperature",
+            "mass",
+            "time",
+            "speed",
+            "rainfall"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Which elements are H, O, C, Fe and Au?",
+          "answers": [
+            "hydrogen",
+            "oxygen",
+            "carbon",
+            "iron",
+            "gold"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What devices let you see tiny cells, observe stars, print pages, take photos and pick up sound?",
+          "answers": [
+            "microscope",
+            "telescope",
+            "printer",
+            "camera",
+            "microphone"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Name water when frozen, as a gas, falling in drops, falling in flakes and falling as balls of ice.",
+          "answers": [
+            "ice",
+            "water vapour",
+            "rain",
+            "snow",
+            "hail"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "How many minutes are 15, 30, 45, 60 and 90 seconds? Give fractions or decimals.",
+          "answers": [
+            "1/4",
+            "1/2",
+            "3/4",
+            "1",
+            "1½"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Which organs pump blood, take oxygen from air, control your body, filter blood to make urine and churn swallowed food?",
+          "answers": [
+            "heart",
+            "lungs",
+            "brain",
+            "kidneys",
+            "stomach"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "What are the next five numbers after 1 if you keep doubling?",
+          "answers": [
+            "2",
+            "4",
+            "8",
+            "16",
+            "32"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Name the units written m, kg, s, L and °C.",
+          "answers": [
+            "metre",
+            "kilogram",
+            "second",
+            "litre",
+            "degree Celsius"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Name our star, our natural satellite, the red planet, the biggest planet and the planet with the most visible rings.",
+          "answers": [
+            "Sun",
+            "Moon",
+            "Mars",
+            "Jupiter",
+            "Saturn"
+          ],
+          "points": 20
+        }
+      ]
+    }
+  ]
+}

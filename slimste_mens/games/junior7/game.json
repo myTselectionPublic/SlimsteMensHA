@@ -1,0 +1,672 @@
+{
+  "title": "Junior 7 · Games, speelgoed en entertainment (NL)",
+  "language": "nl",
+  "start_seconds": 60,
+  "rounds": [
+    {
+      "name": "3-6-9",
+      "questions": [
+        {
+          "prompt": "Wat is het hoogste getal op een gewone dobbelsteen?",
+          "answers": [
+            "6"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Wat roep je bij UNO als je nog één kaart hebt?",
+          "answers": [
+            "UNO"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoe heet de broer van Mario met de groene pet?",
+          "answers": [
+            "Luigi"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "In welk spel bouw je met blokken en kom je Creepers tegen?",
+          "answers": [
+            "Minecraft"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welke kleur heeft Pikachu vooral?",
+          "answers": [
+            "Geel"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoeveel vakjes heeft een gewoon schaakbord?",
+          "answers": [
+            "64"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoe heet het speelgoed dat langs een touwtje op en neer gaat?",
+          "answers": [
+            "Jojo"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoeveel schijfjes op een rij heb je nodig om Vier op een rij te winnen?",
+          "answers": [
+            "4"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welk spel speel je met een toren van houten blokjes waar je telkens eentje uit trekt?",
+          "answers": [
+            "Jenga"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Wat draai je aan een gitaar om de snaren te stemmen?",
+          "answers": [
+            "Stemsleutels"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welk speelgoed uit Denemarken bestaat uit bouwsteentjes met nopjes?",
+          "answers": [
+            "LEGO"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoeveel kleuren heeft een klassieke Rubiks kubus als hij opgelost is?",
+          "answers": [
+            "6"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Wat is de som van twee tegenoverliggende zijden van een gewone dobbelsteen?",
+          "answers": [
+            "7"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoe heet een optreden waarbij je zelf meezingt met de tekst op een scherm?",
+          "answers": [
+            "Karaoke"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welk spel win je door de koning van de ander mat te zetten?",
+          "answers": [
+            "Schaken"
+          ],
+          "points": 10
+        }
+      ]
+    },
+    {
+      "name": "Open deur",
+      "questions": [
+        {
+          "prompt": "Welke vier kaartsoorten zag je?",
+          "answers": [
+            "schoppen",
+            "harten",
+            "ruiten",
+            "klaveren"
+          ],
+          "points": 20,
+          "media": "media/v1.mp4"
+        },
+        {
+          "prompt": "Welke vier richtingen wezen de pijlen aan?",
+          "answers": [
+            "omhoog",
+            "rechts",
+            "omlaag",
+            "links"
+          ],
+          "points": 20,
+          "media": "media/v2.mp4"
+        },
+        {
+          "prompt": "Welke vier vormen zaten in de vormendoos?",
+          "answers": [
+            "vierkant",
+            "cirkel",
+            "driehoek",
+            "ster"
+          ],
+          "points": 20,
+          "media": "media/v3.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Puzzel",
+      "questions": [
+        {
+          "prompt": "Welke drie spelletjes liggen op tafel?",
+          "answers": [
+            "Schaken",
+            "Domino",
+            "Puzzel"
+          ],
+          "points": 30,
+          "clues": [
+            "koning",
+            "stipjes",
+            "stukjes",
+            "toren",
+            "steentjes",
+            "hoekjes",
+            "mat",
+            "omvallen",
+            "leggen",
+            "loper",
+            "dubbel zes",
+            "plaatje"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Welke drie instrumenten zitten in de band?",
+          "answers": [
+            "Gitaar",
+            "Trommel",
+            "Piano"
+          ],
+          "points": 30,
+          "clues": [
+            "snaren",
+            "stokken",
+            "toetsen",
+            "plectrum",
+            "vel",
+            "hamertjes",
+            "hals",
+            "roffel",
+            "pedalen",
+            "akkoord",
+            "ritme",
+            "vleugel"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Welke drie spelletjes speel je op de speelplaats?",
+          "answers": [
+            "Verstoppertje",
+            "Touwtjespringen",
+            "Knikkeren"
+          ],
+          "points": 30,
+          "clues": [
+            "tellen",
+            "draaien",
+            "glazen bolletjes",
+            "zoeken",
+            "koord",
+            "putje",
+            "ogen dicht",
+            "huppen",
+            "rollen",
+            "schuilplaats",
+            "handvatten",
+            "duim"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Galerij",
+      "questions": [
+        {
+          "prompt": "Waar speel je mee? (1/10)",
+          "answers": [
+            "teddybeer"
+          ],
+          "points": 15,
+          "media": "media/g01.png"
+        },
+        {
+          "prompt": "Waar speel je mee? (2/10)",
+          "answers": [
+            "jojo"
+          ],
+          "points": 15,
+          "media": "media/g02.png"
+        },
+        {
+          "prompt": "Waar speel je mee? (3/10)",
+          "answers": [
+            "vlieger"
+          ],
+          "points": 15,
+          "media": "media/g03.png"
+        },
+        {
+          "prompt": "Waar speel je mee? (4/10)",
+          "answers": [
+            "controller"
+          ],
+          "points": 15,
+          "media": "media/g04.png"
+        },
+        {
+          "prompt": "Waar speel je mee? (5/10)",
+          "answers": [
+            "dobbelsteen"
+          ],
+          "points": 15,
+          "media": "media/g05.png"
+        },
+        {
+          "prompt": "Waar speel je mee? (6/10)",
+          "answers": [
+            "puzzelstukje"
+          ],
+          "points": 15,
+          "media": "media/g06.png"
+        },
+        {
+          "prompt": "Waar speel je mee? (7/10)",
+          "answers": [
+            "matroesjka"
+          ],
+          "points": 15,
+          "media": "media/g07.png"
+        },
+        {
+          "prompt": "Waar speel je mee? (8/10)",
+          "answers": [
+            "glijbaan"
+          ],
+          "points": 15,
+          "media": "media/g08.png"
+        },
+        {
+          "prompt": "Waar speel je mee? (9/10)",
+          "answers": [
+            "zeepbellen"
+          ],
+          "points": 15,
+          "media": "media/g09.png"
+        },
+        {
+          "prompt": "Waar speel je mee? (10/10)",
+          "answers": [
+            "ballon"
+          ],
+          "points": 15,
+          "media": "media/g10.png"
+        },
+        {
+          "prompt": "Welk instrument zie je? (1/10)",
+          "answers": [
+            "gitaar"
+          ],
+          "points": 15,
+          "media": "media/g11.png"
+        },
+        {
+          "prompt": "Welk instrument zie je? (2/10)",
+          "answers": [
+            "trommel"
+          ],
+          "points": 15,
+          "media": "media/g12.png"
+        },
+        {
+          "prompt": "Welk instrument zie je? (3/10)",
+          "answers": [
+            "trompet"
+          ],
+          "points": 15,
+          "media": "media/g13.png"
+        },
+        {
+          "prompt": "Welk instrument zie je? (4/10)",
+          "answers": [
+            "viool"
+          ],
+          "points": 15,
+          "media": "media/g14.png"
+        },
+        {
+          "prompt": "Welk instrument zie je? (5/10)",
+          "answers": [
+            "saxofoon"
+          ],
+          "points": 15,
+          "media": "media/g15.png"
+        },
+        {
+          "prompt": "Welk instrument zie je? (6/10)",
+          "answers": [
+            "banjo"
+          ],
+          "points": 15,
+          "media": "media/g16.png"
+        },
+        {
+          "prompt": "Welk instrument zie je? (7/10)",
+          "answers": [
+            "accordeon"
+          ],
+          "points": 15,
+          "media": "media/g17.png"
+        },
+        {
+          "prompt": "Welk instrument zie je? (8/10)",
+          "answers": [
+            "klavier"
+          ],
+          "points": 15,
+          "media": "media/g18.png"
+        },
+        {
+          "prompt": "Welk instrument zie je? (9/10)",
+          "answers": [
+            "maracas"
+          ],
+          "points": 15,
+          "media": "media/g19.png"
+        },
+        {
+          "prompt": "Welk instrument zie je? (10/10)",
+          "answers": [
+            "fluit"
+          ],
+          "points": 15,
+          "media": "media/g20.png"
+        },
+        {
+          "prompt": "Wat zie je op de kermis of in het circus? (1/10)",
+          "answers": [
+            "achtbaan"
+          ],
+          "points": 15,
+          "media": "media/g21.png"
+        },
+        {
+          "prompt": "Wat zie je op de kermis of in het circus? (2/10)",
+          "answers": [
+            "draaimolen"
+          ],
+          "points": 15,
+          "media": "media/g22.png"
+        },
+        {
+          "prompt": "Wat zie je op de kermis of in het circus? (3/10)",
+          "answers": [
+            "circustent"
+          ],
+          "points": 15,
+          "media": "media/g23.png"
+        },
+        {
+          "prompt": "Wat zie je op de kermis of in het circus? (4/10)",
+          "answers": [
+            "jongleren"
+          ],
+          "points": 15,
+          "media": "media/g24.png"
+        },
+        {
+          "prompt": "Wat zie je op de kermis of in het circus? (5/10)",
+          "answers": [
+            "clown"
+          ],
+          "points": 15,
+          "media": "media/g25.png"
+        },
+        {
+          "prompt": "Wat zie je op de kermis of in het circus? (6/10)",
+          "answers": [
+            "bowlen"
+          ],
+          "points": 15,
+          "media": "media/g26.png"
+        },
+        {
+          "prompt": "Wat zie je op de kermis of in het circus? (7/10)",
+          "answers": [
+            "dartbord"
+          ],
+          "points": 15,
+          "media": "media/g27.png"
+        },
+        {
+          "prompt": "Wat zie je op de kermis of in het circus? (8/10)",
+          "answers": [
+            "automaat met 777"
+          ],
+          "points": 15,
+          "media": "media/g28.png"
+        },
+        {
+          "prompt": "Wat zie je op de kermis of in het circus? (9/10)",
+          "answers": [
+            "ticket"
+          ],
+          "points": 15,
+          "media": "media/g29.png"
+        },
+        {
+          "prompt": "Wat zie je op de kermis of in het circus? (10/10)",
+          "answers": [
+            "vuurwerk"
+          ],
+          "points": 15,
+          "media": "media/g30.png"
+        }
+      ]
+    },
+    {
+      "name": "Collectief geheugen",
+      "questions": [
+        {
+          "prompt": "Welke vijf voorwerpen verzamelde je in het spel?",
+          "answers": [
+            "geldzak",
+            "sleutel",
+            "diamant",
+            "schild",
+            "toverdrank of proefbuis"
+          ],
+          "points": 10,
+          "media": "media/v4.mp4"
+        },
+        {
+          "prompt": "Welke vijf dingen gebruikte de goochelaar?",
+          "answers": [
+            "hoge hoed",
+            "konijn",
+            "toverstaf",
+            "joker",
+            "roos"
+          ],
+          "points": 10,
+          "media": "media/v5.mp4"
+        },
+        {
+          "prompt": "Welke vijf snacks of drankjes zag je in de cinema?",
+          "answers": [
+            "popcorn",
+            "frisdrank",
+            "lolly",
+            "donut",
+            "ijsje"
+          ],
+          "points": 10,
+          "media": "media/v6.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Finale",
+      "questions": [
+        {
+          "prompt": "Welke vijf kleuren blijven over als je wit weglaat op een standaard Rubiks kubus?",
+          "answers": [
+            "geel",
+            "rood",
+            "oranje",
+            "blauw",
+            "groen"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Welke vijf uitkomsten kan je met twee gewone dobbelstenen gooien die kleiner zijn dan zeven?",
+          "answers": [
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Noem de vier kleuren van de gewone cijferkaarten van UNO en het woord dat je roept bij je laatste kaart.",
+          "answers": [
+            "rood",
+            "geel",
+            "groen",
+            "blauw",
+            "UNO"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Welk instrument hoort bij een strijkstok, een plectrum, twee drumstokken, een zwart-wit klavier met pedalen en een schuif bij een koperblazer?",
+          "answers": [
+            "viool",
+            "gitaar",
+            "trommel",
+            "piano",
+            "trombone"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Welke vijf kaartwaarden komen na de negen als de aas de hoogste is en er geen jokers zijn?",
+          "answers": [
+            "tien",
+            "boer",
+            "dame",
+            "koning",
+            "aas"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Welke Pokémon is geel met bliksemstaart, welke loodgieter draagt rood, wie draagt groen, welke blauwe egel rent snel en welke roze bol slikt vijanden in?",
+          "answers": [
+            "Pikachu",
+            "Mario",
+            "Luigi",
+            "Sonic",
+            "Kirby"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Welke spellen horen bij een houten toren, een mat met gekleurde stippen, een moord in een landhuis, straten kopen en vallende blokken in rijen?",
+          "answers": [
+            "Jenga",
+            "Twister",
+            "Cluedo",
+            "Monopoly",
+            "Tetris"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat zijn de eerste vijf notennamen van de toonladder die begint met do?",
+          "answers": [
+            "do",
+            "re",
+            "mi",
+            "fa",
+            "sol"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Welk speelgoed hoort bij deze hints? Een touwtje op en neer, een staart in de wind, een knuffelbeer, een pop in een pop en gekleurde vlakken draaien.",
+          "answers": [
+            "jojo",
+            "vlieger",
+            "teddybeer",
+            "matroesjka",
+            "Rubiks kubus"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat hoort bij een filmklapper, een circusneus, een goochelstok, een dirigeerstok en drie ballen in de lucht? Noem de vijf activiteiten.",
+          "answers": [
+            "filmen",
+            "clown spelen",
+            "goochelen",
+            "dirigeren",
+            "jongleren"
+          ],
+          "points": 20
+        }
+      ]
+    }
+  ]
+}

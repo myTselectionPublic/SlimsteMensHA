@@ -696,6 +696,9 @@ class GameTest(unittest.TestCase):
             (folder / "game.en.json").write_text("{")
             packs, errors = load_packs(root)
             self.assertEqual(list(packs), ["family", ".fr.family"])
+            groups = slimste_mens.quiz_groups(packs, "nl")
+            self.assertEqual(list(groups), ["family"])
+            self.assertEqual(list(groups["family"]), ["nl", "fr"])
             self.assertEqual(len(errors), 1)
             self.assertIn("family/game.en.json", errors[0])
 
@@ -1028,14 +1031,17 @@ class AdapterTest(unittest.IsolatedAsyncioTestCase):
         defaults = studio.view(True)["set_languages"]
         self.assertNotIn("player_language", studio.view(True))
         self.assertEqual(defaults["quiz1"], "nl")
-        self.assertEqual(defaults[".fr.quiz1"], "fr")
+        self.assertNotIn(".fr.quiz1", defaults)
+        self.assertEqual(set(studio.view(True)["set_variants"]["quiz1"]), {"nl", "en", "fr"})
         args = {"pack": "quiz1", "names": ["A", "B"]}
         await studio.change("start", dict(args, player_language="fr"), 0)
         self.assertEqual(studio.view(False)["player_language"], "fr")
         self.assertEqual(studio.view(True)["set_languages"], defaults)
         self.assertEqual(studio.view(True)["player_language"], "fr")
-        self.assertEqual(studio.game.question, studio.packs["quiz1"].questions[0])
+        self.assertEqual(studio.game.question, studio.packs[".fr.quiz1"].questions[0])
+        self.assertEqual(studio.view(True)["pack"], "quiz1")
         saved = studio.game.save()
+        self.assertEqual(saved["pack"], ".fr.quiz1")
         studio.game = Game.restore(studio.packs, saved)
         self.assertEqual(studio.view(False)["player_language"], "fr")
         self.assertEqual(studio.view(True)["player_language"], "fr")
@@ -1044,9 +1050,13 @@ class AdapterTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(studio.view(False)["player_language"], "fr")
         del saved["session"]["player_language"]
         studio.game = Game.restore(studio.packs, saved)
-        self.assertEqual(studio.view(False)["player_language"], "nl")
+        self.assertEqual(studio.view(False)["player_language"], "fr")
         await studio.change("start", args, 1)
         self.assertEqual(studio.view(False)["player_language"], "nl")
+        del studio.packs[".fr.quiz1"]
+        with self.assertRaises(ValueError):
+            await studio.change("start", dict(args, player_language="fr"), 2)
+        self.assertEqual(studio.game.pack.key, "quiz1")
 
     async def test_player_language_follows_set(self):
         hass = Mock()

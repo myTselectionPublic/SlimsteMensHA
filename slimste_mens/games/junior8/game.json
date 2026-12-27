@@ -1,0 +1,672 @@
+{
+  "title": "Junior 8 · Algemene kennis (NL)",
+  "language": "nl",
+  "start_seconds": 60,
+  "rounds": [
+    {
+      "name": "3-6-9",
+      "questions": [
+        {
+          "prompt": "Wat is een kwart van 120?",
+          "answers": [
+            "30"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welk orgaan pompt bloed door je lichaam?",
+          "answers": [
+            "Hart"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoeveel dagen heeft een schrikkeljaar?",
+          "answers": [
+            "366"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welk Romeins cijfer staat voor 50?",
+          "answers": [
+            "L"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Wat is het kleinste priemgetal?",
+          "answers": [
+            "2"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welk land schonk het Vrijheidsbeeld aan de Verenigde Staten?",
+          "answers": [
+            "Frankrijk"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoeveel graden telt een rechte hoek?",
+          "answers": [
+            "90°"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Wie schilderde de Mona Lisa?",
+          "answers": [
+            "Leonardo da Vinci"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoe noem je een woord met de tegenovergestelde betekenis van een ander woord?",
+          "answers": [
+            "Antoniem"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoeveel gram zit er in twee en een halve kilo?",
+          "answers": [
+            "2500 g"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welke kleur krijg je als je blauwe en gele verf mengt?",
+          "answers": [
+            "Groen"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoeveel vlakken heeft een kubus?",
+          "answers": [
+            "6"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welke planeet staat het dichtst bij de zon?",
+          "answers": [
+            "Mercurius"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoe heet een dier dat zowel planten als dieren eet?",
+          "answers": [
+            "Alleseter"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Je trein vertrekt om 13.45 uur en rijdt 50 minuten. Hoe laat kom je aan?",
+          "answers": [
+            "14:35"
+          ],
+          "points": 10
+        }
+      ]
+    },
+    {
+      "name": "Open deur",
+      "questions": [
+        {
+          "prompt": "Welke vier seizoenen beelden de tekeningen uit?",
+          "answers": [
+            "lente",
+            "zomer",
+            "herfst",
+            "winter"
+          ],
+          "points": 20,
+          "media": "media/v1.mp4"
+        },
+        {
+          "prompt": "Welke vier uren gaven de klokken aan? Gebruik de twaalfuursklok.",
+          "answers": [
+            "één uur",
+            "vier uur",
+            "zeven uur",
+            "tien uur"
+          ],
+          "points": 20,
+          "media": "media/v2.mp4"
+        },
+        {
+          "prompt": "Wat betekenen de vier symbolen?",
+          "answers": [
+            "verboden",
+            "recyclage",
+            "gevaar",
+            "rookverbod"
+          ],
+          "points": 20,
+          "media": "media/v3.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Puzzel",
+      "questions": [
+        {
+          "prompt": "Welke drie gebouwen bezoeken we?",
+          "answers": [
+            "Bibliotheek",
+            "Museum",
+            "Ziekenhuis"
+          ],
+          "points": 30,
+          "clues": [
+            "boeken",
+            "tentoonstelling",
+            "arts",
+            "ontlenen",
+            "collectie",
+            "operatie",
+            "stilte",
+            "gids",
+            "verpleegkundige",
+            "leeszaal",
+            "kunstwerk",
+            "patiënt"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Welke drie meetkundige figuren zoeken we?",
+          "answers": [
+            "Driehoek",
+            "Cirkel",
+            "Kubus"
+          ],
+          "points": 30,
+          "clues": [
+            "drie zijden",
+            "straal",
+            "zes vlakken",
+            "180 graden",
+            "diameter",
+            "dobbelsteen",
+            "drie hoeken",
+            "rond",
+            "acht hoekpunten",
+            "drie punten",
+            "middelpunt",
+            "twaalf ribben"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Welke drie dingen kun je meten?",
+          "answers": [
+            "Tijd",
+            "Lengte",
+            "Massa"
+          ],
+          "points": 30,
+          "clues": [
+            "seconde",
+            "meter",
+            "kilo",
+            "klok",
+            "liniaal",
+            "weegschaal",
+            "minuut",
+            "afstand",
+            "gram",
+            "uur",
+            "centimeter",
+            "ton"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Galerij",
+      "questions": [
+        {
+          "prompt": "Welk lichaamsdeel zie je? (1/10)",
+          "answers": [
+            "hersenen"
+          ],
+          "points": 15,
+          "media": "media/g01.png"
+        },
+        {
+          "prompt": "Welk lichaamsdeel zie je? (2/10)",
+          "answers": [
+            "hart"
+          ],
+          "points": 15,
+          "media": "media/g02.png"
+        },
+        {
+          "prompt": "Welk lichaamsdeel zie je? (3/10)",
+          "answers": [
+            "longen"
+          ],
+          "points": 15,
+          "media": "media/g03.png"
+        },
+        {
+          "prompt": "Welk lichaamsdeel zie je? (4/10)",
+          "answers": [
+            "tand"
+          ],
+          "points": 15,
+          "media": "media/g04.png"
+        },
+        {
+          "prompt": "Welk lichaamsdeel zie je? (5/10)",
+          "answers": [
+            "oor"
+          ],
+          "points": 15,
+          "media": "media/g05.png"
+        },
+        {
+          "prompt": "Welk lichaamsdeel zie je? (6/10)",
+          "answers": [
+            "neus"
+          ],
+          "points": 15,
+          "media": "media/g06.png"
+        },
+        {
+          "prompt": "Welk lichaamsdeel zie je? (7/10)",
+          "answers": [
+            "tong"
+          ],
+          "points": 15,
+          "media": "media/g07.png"
+        },
+        {
+          "prompt": "Welk lichaamsdeel zie je? (8/10)",
+          "answers": [
+            "oog"
+          ],
+          "points": 15,
+          "media": "media/g08.png"
+        },
+        {
+          "prompt": "Welk lichaamsdeel zie je? (9/10)",
+          "answers": [
+            "bot"
+          ],
+          "points": 15,
+          "media": "media/g09.png"
+        },
+        {
+          "prompt": "Welk lichaamsdeel zie je? (10/10)",
+          "answers": [
+            "voet"
+          ],
+          "points": 15,
+          "media": "media/g10.png"
+        },
+        {
+          "prompt": "Wat ligt er in de groente- en fruitwinkel? (1/10)",
+          "answers": [
+            "kiwi"
+          ],
+          "points": 15,
+          "media": "media/g11.png"
+        },
+        {
+          "prompt": "Wat ligt er in de groente- en fruitwinkel? (2/10)",
+          "answers": [
+            "ananas"
+          ],
+          "points": 15,
+          "media": "media/g12.png"
+        },
+        {
+          "prompt": "Wat ligt er in de groente- en fruitwinkel? (3/10)",
+          "answers": [
+            "avocado"
+          ],
+          "points": 15,
+          "media": "media/g13.png"
+        },
+        {
+          "prompt": "Wat ligt er in de groente- en fruitwinkel? (4/10)",
+          "answers": [
+            "watermeloen"
+          ],
+          "points": 15,
+          "media": "media/g14.png"
+        },
+        {
+          "prompt": "Wat ligt er in de groente- en fruitwinkel? (5/10)",
+          "answers": [
+            "kokosnoot"
+          ],
+          "points": 15,
+          "media": "media/g15.png"
+        },
+        {
+          "prompt": "Wat ligt er in de groente- en fruitwinkel? (6/10)",
+          "answers": [
+            "aubergine"
+          ],
+          "points": 15,
+          "media": "media/g16.png"
+        },
+        {
+          "prompt": "Wat ligt er in de groente- en fruitwinkel? (7/10)",
+          "answers": [
+            "broccoli"
+          ],
+          "points": 15,
+          "media": "media/g17.png"
+        },
+        {
+          "prompt": "Wat ligt er in de groente- en fruitwinkel? (8/10)",
+          "answers": [
+            "maïs"
+          ],
+          "points": 15,
+          "media": "media/g18.png"
+        },
+        {
+          "prompt": "Wat ligt er in de groente- en fruitwinkel? (9/10)",
+          "answers": [
+            "paprika"
+          ],
+          "points": 15,
+          "media": "media/g19.png"
+        },
+        {
+          "prompt": "Wat ligt er in de groente- en fruitwinkel? (10/10)",
+          "answers": [
+            "knoflook"
+          ],
+          "points": 15,
+          "media": "media/g20.png"
+        },
+        {
+          "prompt": "Welk voorwerp zie je? (1/10)",
+          "answers": [
+            "kompas"
+          ],
+          "points": 15,
+          "media": "media/g21.png"
+        },
+        {
+          "prompt": "Welk voorwerp zie je? (2/10)",
+          "answers": [
+            "zandloper"
+          ],
+          "points": 15,
+          "media": "media/g22.png"
+        },
+        {
+          "prompt": "Welk voorwerp zie je? (3/10)",
+          "answers": [
+            "weegschaal"
+          ],
+          "points": 15,
+          "media": "media/g23.png"
+        },
+        {
+          "prompt": "Welk voorwerp zie je? (4/10)",
+          "answers": [
+            "sleutel"
+          ],
+          "points": 15,
+          "media": "media/g24.png"
+        },
+        {
+          "prompt": "Welk voorwerp zie je? (5/10)",
+          "answers": [
+            "brandblusser"
+          ],
+          "points": 15,
+          "media": "media/g25.png"
+        },
+        {
+          "prompt": "Welk voorwerp zie je? (6/10)",
+          "answers": [
+            "stethoscoop"
+          ],
+          "points": 15,
+          "media": "media/g26.png"
+        },
+        {
+          "prompt": "Welk voorwerp zie je? (7/10)",
+          "answers": [
+            "schroevendraaier"
+          ],
+          "points": 15,
+          "media": "media/g27.png"
+        },
+        {
+          "prompt": "Welk voorwerp zie je? (8/10)",
+          "answers": [
+            "zaklamp"
+          ],
+          "points": 15,
+          "media": "media/g28.png"
+        },
+        {
+          "prompt": "Welk voorwerp zie je? (9/10)",
+          "answers": [
+            "ladder"
+          ],
+          "points": 15,
+          "media": "media/g29.png"
+        },
+        {
+          "prompt": "Welk voorwerp zie je? (10/10)",
+          "answers": [
+            "gereedschapskist"
+          ],
+          "points": 15,
+          "media": "media/g30.png"
+        }
+      ]
+    },
+    {
+      "name": "Collectief geheugen",
+      "questions": [
+        {
+          "prompt": "Welke vijf dingen zag je in huis?",
+          "answers": [
+            "bed",
+            "bad",
+            "deur",
+            "zetel",
+            "stoel"
+          ],
+          "points": 10,
+          "media": "media/v4.mp4"
+        },
+        {
+          "prompt": "Welke vijf dingen horen bij de eerste schooldag?",
+          "answers": [
+            "boeken",
+            "potlood",
+            "schrift",
+            "rugzak",
+            "waskrijtje"
+          ],
+          "points": 10,
+          "media": "media/v5.mp4"
+        },
+        {
+          "prompt": "Welke vijf dingen kon je aantrekken?",
+          "answers": [
+            "handschoenen",
+            "sjaal",
+            "hoed",
+            "laars",
+            "jas"
+          ],
+          "points": 10,
+          "media": "media/v6.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Finale",
+      "questions": [
+        {
+          "prompt": "Wat zijn de eerste vijf priemgetallen?",
+          "answers": [
+            "2",
+            "3",
+            "5",
+            "7",
+            "11"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Welke vijf maanden vallen tussen januari en juli?",
+          "answers": [
+            "februari",
+            "maart",
+            "april",
+            "mei",
+            "juni"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Welke vijf klinkers zitten in het woord autotechniek?",
+          "answers": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Welke Romeinse cijfers staan voor 1, 5, 10, 50 en 100?",
+          "answers": [
+            "I",
+            "V",
+            "X",
+            "L",
+            "C"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Noem de vijf vingers van één hand.",
+          "answers": [
+            "duim",
+            "wijsvinger",
+            "middelvinger",
+            "ringvinger",
+            "pink"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Welke getallen zijn de kwadraten van 1 tot en met 5?",
+          "answers": [
+            "1",
+            "4",
+            "9",
+            "16",
+            "25"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Koppel haai, kikker, dolfijn, slang en pinguïn aan zoogdier, vogel, vis, reptiel en amfibie.",
+          "answers": [
+            "dolfijn – zoogdier",
+            "pinguïn – vogel",
+            "haai – vis",
+            "slang – reptiel",
+            "kikker – amfibie"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Hoe noem je een veelhoek met 3, 4, 5, 6 en 8 zijden?",
+          "answers": [
+            "driehoek",
+            "vierhoek",
+            "vijfhoek",
+            "zeshoek",
+            "achthoek"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat is 10%, 20%, 25%, 50% en 75% van 200?",
+          "answers": [
+            "20",
+            "40",
+            "50",
+            "100",
+            "150"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat zijn de vijf basissmaken die je tong kan herkennen?",
+          "answers": [
+            "zoet",
+            "zuur",
+            "zout",
+            "bitter",
+            "umami"
+          ],
+          "points": 20
+        }
+      ]
+    }
+  ]
+}

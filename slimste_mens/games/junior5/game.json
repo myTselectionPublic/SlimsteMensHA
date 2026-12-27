@@ -1,0 +1,672 @@
+{
+  "title": "Junior 5 · Wetenschap en techniek (NL)",
+  "language": "nl",
+  "start_seconds": 60,
+  "rounds": [
+    {
+      "name": "3-6-9",
+      "questions": [
+        {
+          "prompt": "Bij hoeveel graden Celsius bevriest zuiver water normaal?",
+          "answers": [
+            "0 °C"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welke planeet noemen we de rode planeet?",
+          "answers": [
+            "Mars"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welke kracht trekt een appel naar de grond?",
+          "answers": [
+            "Zwaartekracht"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Wat is sneller in de lucht, licht of geluid?",
+          "answers": [
+            "Licht"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welk gas hebben we nodig om te ademen?",
+          "answers": [
+            "Zuurstof"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoeveel minuten zitten er in anderhalf uur?",
+          "answers": [
+            "90"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Wat is H₂O beter bekend als?",
+          "answers": [
+            "Water"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welke ster staat het dichtst bij de aarde?",
+          "answers": [
+            "De zon"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welke twee cijfers gebruikt een computer in het binaire stelsel?",
+          "answers": [
+            "0 & 1"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Wat meet je met een thermometer?",
+          "answers": [
+            "Temperatuur"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Wat kaatst terug als je een echo hoort?",
+          "answers": [
+            "Geluid"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoe heet de overgang van vloeibaar water naar waterdamp?",
+          "answers": [
+            "Verdamping"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welk metaal trekt een gewone magneet aan, ijzer of goud?",
+          "answers": [
+            "IJzer"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welke toets maakt een ruimte tussen woorden?",
+          "answers": [
+            "Spatiebalk"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoe lang doet de aarde ongeveer over één rondje om de zon?",
+          "answers": [
+            "Eén jaar"
+          ],
+          "points": 10
+        }
+      ]
+    },
+    {
+      "name": "Open deur",
+      "questions": [
+        {
+          "prompt": "Welke vier natuurverschijnselen of vormen van water zag je?",
+          "answers": [
+            "bliksem",
+            "vuur",
+            "waterdruppel",
+            "sneeuwvlok"
+          ],
+          "points": 20,
+          "media": "media/v1.mp4"
+        },
+        {
+          "prompt": "Welke vier gereedschappen lagen op de werkbank?",
+          "answers": [
+            "hamer",
+            "zaag",
+            "moersleutel",
+            "klem"
+          ],
+          "points": 20,
+          "media": "media/v2.mp4"
+        },
+        {
+          "prompt": "Welke vier toestellen gaven geluid, beeld of berichten door?",
+          "answers": [
+            "radio",
+            "telefoon",
+            "fax",
+            "televisie"
+          ],
+          "points": 20,
+          "media": "media/v3.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Puzzel",
+      "questions": [
+        {
+          "prompt": "Welke drie hemellichamen zoeken we?",
+          "answers": [
+            "Maan",
+            "Zon",
+            "Aarde"
+          ],
+          "points": 30,
+          "clues": [
+            "kraters",
+            "ster",
+            "blauwe planeet",
+            "sikkel",
+            "warmte",
+            "continenten",
+            "eb en vloed",
+            "dageraad",
+            "evenaar",
+            "Apollo",
+            "licht",
+            "ons huis"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Welke drie voorwerpen liggen op de werktafel?",
+          "answers": [
+            "Magneet",
+            "Batterij",
+            "Lamp"
+          ],
+          "points": 30,
+          "clues": [
+            "noordpool",
+            "plus",
+            "licht",
+            "zuidpool",
+            "min",
+            "schakelaar",
+            "ijzer",
+            "opladen",
+            "peertje",
+            "aantrekken",
+            "energie",
+            "fitting"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Welke drie lichaamsdelen herken je?",
+          "answers": [
+            "Oor",
+            "Oog",
+            "Neus"
+          ],
+          "points": 30,
+          "clues": [
+            "geluid",
+            "iris",
+            "geur",
+            "trommelvlies",
+            "pupil",
+            "niezen",
+            "horen",
+            "wimpers",
+            "reuk",
+            "lel",
+            "zien",
+            "snuiten"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Galerij",
+      "questions": [
+        {
+          "prompt": "Wat zie je in het lab of de werkplaats? (1/10)",
+          "answers": [
+            "microscoop"
+          ],
+          "points": 15,
+          "media": "media/g01.png"
+        },
+        {
+          "prompt": "Wat zie je in het lab of de werkplaats? (2/10)",
+          "answers": [
+            "telescoop"
+          ],
+          "points": 15,
+          "media": "media/g02.png"
+        },
+        {
+          "prompt": "Wat zie je in het lab of de werkplaats? (3/10)",
+          "answers": [
+            "magneet"
+          ],
+          "points": 15,
+          "media": "media/g03.png"
+        },
+        {
+          "prompt": "Wat zie je in het lab of de werkplaats? (4/10)",
+          "answers": [
+            "proefbuis"
+          ],
+          "points": 15,
+          "media": "media/g04.png"
+        },
+        {
+          "prompt": "Wat zie je in het lab of de werkplaats? (5/10)",
+          "answers": [
+            "DNA"
+          ],
+          "points": 15,
+          "media": "media/g05.png"
+        },
+        {
+          "prompt": "Wat zie je in het lab of de werkplaats? (6/10)",
+          "answers": [
+            "thermometer"
+          ],
+          "points": 15,
+          "media": "media/g06.png"
+        },
+        {
+          "prompt": "Wat zie je in het lab of de werkplaats? (7/10)",
+          "answers": [
+            "batterij"
+          ],
+          "points": 15,
+          "media": "media/g07.png"
+        },
+        {
+          "prompt": "Wat zie je in het lab of de werkplaats? (8/10)",
+          "answers": [
+            "gloeilamp"
+          ],
+          "points": 15,
+          "media": "media/g08.png"
+        },
+        {
+          "prompt": "Wat zie je in het lab of de werkplaats? (9/10)",
+          "answers": [
+            "tandwiel"
+          ],
+          "points": 15,
+          "media": "media/g09.png"
+        },
+        {
+          "prompt": "Wat zie je in het lab of de werkplaats? (10/10)",
+          "answers": [
+            "stekker"
+          ],
+          "points": 15,
+          "media": "media/g10.png"
+        },
+        {
+          "prompt": "Wat herken je uit de ruimte? (1/10)",
+          "answers": [
+            "Saturnus"
+          ],
+          "points": 15,
+          "media": "media/g11.png"
+        },
+        {
+          "prompt": "Wat herken je uit de ruimte? (2/10)",
+          "answers": [
+            "zon"
+          ],
+          "points": 15,
+          "media": "media/g12.png"
+        },
+        {
+          "prompt": "Wat herken je uit de ruimte? (3/10)",
+          "answers": [
+            "volle maan"
+          ],
+          "points": 15,
+          "media": "media/g13.png"
+        },
+        {
+          "prompt": "Wat herken je uit de ruimte? (4/10)",
+          "answers": [
+            "komeet"
+          ],
+          "points": 15,
+          "media": "media/g14.png"
+        },
+        {
+          "prompt": "Wat herken je uit de ruimte? (5/10)",
+          "answers": [
+            "aarde"
+          ],
+          "points": 15,
+          "media": "media/g15.png"
+        },
+        {
+          "prompt": "Wat herken je uit de ruimte? (6/10)",
+          "answers": [
+            "raket"
+          ],
+          "points": 15,
+          "media": "media/g16.png"
+        },
+        {
+          "prompt": "Wat herken je uit de ruimte? (7/10)",
+          "answers": [
+            "satelliet"
+          ],
+          "points": 15,
+          "media": "media/g17.png"
+        },
+        {
+          "prompt": "Wat herken je uit de ruimte? (8/10)",
+          "answers": [
+            "astronaut"
+          ],
+          "points": 15,
+          "media": "media/g18.png"
+        },
+        {
+          "prompt": "Wat herken je uit de ruimte? (9/10)",
+          "answers": [
+            "sterrenhemel of Melkweg"
+          ],
+          "points": 15,
+          "media": "media/g19.png"
+        },
+        {
+          "prompt": "Wat herken je uit de ruimte? (10/10)",
+          "answers": [
+            "vallende ster"
+          ],
+          "points": 15,
+          "media": "media/g20.png"
+        },
+        {
+          "prompt": "Welk digitaal toestel of onderdeel zie je? (1/10)",
+          "answers": [
+            "laptop"
+          ],
+          "points": 15,
+          "media": "media/g21.png"
+        },
+        {
+          "prompt": "Welk digitaal toestel of onderdeel zie je? (2/10)",
+          "answers": [
+            "computermuis"
+          ],
+          "points": 15,
+          "media": "media/g22.png"
+        },
+        {
+          "prompt": "Welk digitaal toestel of onderdeel zie je? (3/10)",
+          "answers": [
+            "toetsenbord"
+          ],
+          "points": 15,
+          "media": "media/g23.png"
+        },
+        {
+          "prompt": "Welk digitaal toestel of onderdeel zie je? (4/10)",
+          "answers": [
+            "printer"
+          ],
+          "points": 15,
+          "media": "media/g24.png"
+        },
+        {
+          "prompt": "Welk digitaal toestel of onderdeel zie je? (5/10)",
+          "answers": [
+            "smartphone"
+          ],
+          "points": 15,
+          "media": "media/g25.png"
+        },
+        {
+          "prompt": "Welk digitaal toestel of onderdeel zie je? (6/10)",
+          "answers": [
+            "diskette"
+          ],
+          "points": 15,
+          "media": "media/g26.png"
+        },
+        {
+          "prompt": "Welk digitaal toestel of onderdeel zie je? (7/10)",
+          "answers": [
+            "schotelantenne"
+          ],
+          "points": 15,
+          "media": "media/g27.png"
+        },
+        {
+          "prompt": "Welk digitaal toestel of onderdeel zie je? (8/10)",
+          "answers": [
+            "fototoestel"
+          ],
+          "points": 15,
+          "media": "media/g28.png"
+        },
+        {
+          "prompt": "Welk digitaal toestel of onderdeel zie je? (9/10)",
+          "answers": [
+            "hoofdtelefoon"
+          ],
+          "points": 15,
+          "media": "media/g29.png"
+        },
+        {
+          "prompt": "Welk digitaal toestel of onderdeel zie je? (10/10)",
+          "answers": [
+            "joystick"
+          ],
+          "points": 15,
+          "media": "media/g30.png"
+        }
+      ]
+    },
+    {
+      "name": "Collectief geheugen",
+      "questions": [
+        {
+          "prompt": "Welke vijf dingen zag je in het labo?",
+          "answers": [
+            "petrischaal",
+            "veiligheidsbril",
+            "labojas",
+            "proefbuis",
+            "microscoop"
+          ],
+          "points": 10,
+          "media": "media/v4.mp4"
+        },
+        {
+          "prompt": "Welke vijf weerbeelden zag je?",
+          "answers": [
+            "regen",
+            "zon achter een wolk",
+            "mist",
+            "tornado",
+            "regenboog"
+          ],
+          "points": 10,
+          "media": "media/v5.mp4"
+        },
+        {
+          "prompt": "Welke vijf dingen lagen op de schoolbank?",
+          "answers": [
+            "lat",
+            "geodriehoek",
+            "telraam",
+            "schaar",
+            "paperclip"
+          ],
+          "points": 10,
+          "media": "media/v6.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Finale",
+      "questions": [
+        {
+          "prompt": "Noem de vijf planeten die het dichtst bij de zon staan.",
+          "answers": [
+            "Mercurius",
+            "Venus",
+            "Aarde",
+            "Mars",
+            "Jupiter"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat meet je met een thermometer, weegschaal, stopwatch, snelheidsmeter en regenmeter?",
+          "answers": [
+            "temperatuur",
+            "massa",
+            "tijd",
+            "snelheid",
+            "neerslag"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Welke elementen zijn H, O, C, Fe en Au?",
+          "answers": [
+            "waterstof",
+            "zuurstof",
+            "koolstof",
+            "ijzer",
+            "goud"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Welk toestel gebruik je voor kleine cellen, verre sterren, papieren afdrukken, foto’s en het opnemen van geluid?",
+          "answers": [
+            "microscoop",
+            "telescoop",
+            "printer",
+            "camera",
+            "microfoon"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Hoe noem je water als het bevroren is, als gas, als druppels uit wolken, als vlokken of als ijsbolletjes uit een bui?",
+          "answers": [
+            "ijs",
+            "waterdamp",
+            "regen",
+            "sneeuw",
+            "hagel"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Hoeveel minuten zijn 15, 30, 45, 60 en 90 seconden? Geef breuken of kommagetallen.",
+          "answers": [
+            "1/4",
+            "1/2",
+            "3/4",
+            "1",
+            "1½"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Welke organen pompen bloed, halen zuurstof uit lucht, besturen je lichaam, filteren bloed tot urine en kneden voedsel na het slikken?",
+          "answers": [
+            "hart",
+            "longen",
+            "hersenen",
+            "nieren",
+            "maag"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Welke vijf getallen volgen op 1 als je telkens verdubbelt?",
+          "answers": [
+            "2",
+            "4",
+            "8",
+            "16",
+            "32"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Welke eenheden schrijf je als m, kg, s, L en °C?",
+          "answers": [
+            "meter",
+            "kilogram",
+            "seconde",
+            "liter",
+            "graad Celsius"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Welke hemellichamen bedoelen we met onze ster, onze natuurlijke satelliet, de rode planeet, de grootste planeet en de planeet met de opvallendste ringen?",
+          "answers": [
+            "zon",
+            "maan",
+            "Mars",
+            "Jupiter",
+            "Saturnus"
+          ],
+          "points": 20
+        }
+      ]
+    }
+  ]
+}

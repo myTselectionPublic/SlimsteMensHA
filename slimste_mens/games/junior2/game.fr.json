@@ -1,0 +1,672 @@
+{
+  "title": "Junior 2 · Disney et dessins animés (FR)",
+  "language": "fr",
+  "start_seconds": 60,
+  "rounds": [
+    {
+      "name": "3-6-9",
+      "questions": [
+        {
+          "prompt": "Comment s’appelle la sœur d’Elsa dans La Reine des neiges ?",
+          "answers": [
+            "Anna"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quel animal est Simba ?",
+          "answers": [
+            "Lion"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Que perd Cendrillon au bal ?",
+          "answers": [
+            "Pantoufle de verre"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "De quelle couleur sont les Schtroumpfs ?",
+          "answers": [
+            "Bleu"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Comment s’appelle le cow-boy dans Toy Story ?",
+          "answers": [
+            "Woody"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Qu’est-ce qui s’allonge quand Pinocchio ment ?",
+          "answers": [
+            "Son nez"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Comment s’appelle le papa de Nemo dans Le Monde de Nemo ?",
+          "answers": [
+            "Marin"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Dans quel fruit habite Bob l’éponge au fond de la mer ?",
+          "answers": [
+            "Ananas"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quel animal rêve de cuisiner dans Ratatouille ?",
+          "answers": [
+            "Rat"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Combien de nains vivent avec Blanche-Neige ?",
+          "answers": [
+            "7"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "De quelle couleur est Flash McQueen la plupart du temps ?",
+          "answers": [
+            "Rouge"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Avec quoi Dumbo vole-t-il ?",
+          "answers": [
+            "Ses oreilles"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Quel animal est Baloo dans Le Livre de la jungle ?",
+          "answers": [
+            "Ours"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Comment s’appelle la petite sirène du film Disney de 1989 ?",
+          "answers": [
+            "Ariel"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Comment appelle-t-on le fait de réenregistrer les voix d’un dessin animé dans une autre langue ?",
+          "answers": [
+            "Doublage"
+          ],
+          "points": 10
+        }
+      ]
+    },
+    {
+      "name": "Porte ouverte",
+      "questions": [
+        {
+          "prompt": "Quels étaient les quatre indices de Cendrillon ? Donne aussi l’heure indiquée.",
+          "answers": [
+            "chaussure",
+            "citrouille",
+            "souris",
+            "midi ou minuit"
+          ],
+          "points": 20,
+          "media": "media/v1.mp4"
+        },
+        {
+          "prompt": "Quels étaient les quatre objets du bateau pirate ?",
+          "answers": [
+            "drapeau pirate",
+            "ancre",
+            "carte",
+            "diamant"
+          ],
+          "points": 20,
+          "media": "media/v2.mp4"
+        },
+        {
+          "prompt": "Quels étaient les quatre indices de Blanche-Neige ?",
+          "answers": [
+            "pomme",
+            "miroir",
+            "couronne",
+            "pioche"
+          ],
+          "points": 20,
+          "media": "media/v3.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Puzzle",
+      "questions": [
+        {
+          "prompt": "Qui sont les trois héros de film ?",
+          "answers": [
+            "Aladdin",
+            "Peter Pan",
+            "Raiponce"
+          ],
+          "points": 30,
+          "clues": [
+            "lampe",
+            "voler",
+            "tour",
+            "tapis",
+            "Crochet",
+            "cheveux longs",
+            "Jasmine",
+            "toujours enfant",
+            "tresse",
+            "vœux",
+            "Clochette",
+            "caméléon"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Quels sont les trois personnages de l’histoire ?",
+          "answers": [
+            "Pirate",
+            "Chevalier",
+            "Sorcière"
+          ],
+          "points": 30,
+          "clues": [
+            "trésor",
+            "armure",
+            "balai",
+            "cache-œil",
+            "épée",
+            "chaudron",
+            "bateau",
+            "cheval",
+            "sort",
+            "crochet",
+            "bouclier",
+            "chapeau pointu"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Où découvre-t-on des histoires ? Trouve trois divertissements.",
+          "answers": [
+            "Cinéma",
+            "BD",
+            "Théâtre"
+          ],
+          "points": 30,
+          "clues": [
+            "grand écran",
+            "bulle",
+            "rideau",
+            "pop-corn",
+            "dessins",
+            "scène",
+            "salle obscure",
+            "album",
+            "applaudissements",
+            "film",
+            "cases",
+            "pièce"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Galerie",
+      "questions": [
+        {
+          "prompt": "Que reconnais-tu dans les contes ? (1/10)",
+          "answers": [
+            "couronne"
+          ],
+          "points": 15,
+          "media": "media/g01.png"
+        },
+        {
+          "prompt": "Que reconnais-tu dans les contes ? (2/10)",
+          "answers": [
+            "baguette magique"
+          ],
+          "points": 15,
+          "media": "media/g02.png"
+        },
+        {
+          "prompt": "Que reconnais-tu dans les contes ? (3/10)",
+          "answers": [
+            "château"
+          ],
+          "points": 15,
+          "media": "media/g03.png"
+        },
+        {
+          "prompt": "Que reconnais-tu dans les contes ? (4/10)",
+          "answers": [
+            "dragon"
+          ],
+          "points": 15,
+          "media": "media/g04.png"
+        },
+        {
+          "prompt": "Que reconnais-tu dans les contes ? (5/10)",
+          "answers": [
+            "fée"
+          ],
+          "points": 15,
+          "media": "media/g05.png"
+        },
+        {
+          "prompt": "Que reconnais-tu dans les contes ? (6/10)",
+          "answers": [
+            "sirène ou triton"
+          ],
+          "points": 15,
+          "media": "media/g06.png"
+        },
+        {
+          "prompt": "Que reconnais-tu dans les contes ? (7/10)",
+          "answers": [
+            "magicien"
+          ],
+          "points": 15,
+          "media": "media/g07.png"
+        },
+        {
+          "prompt": "Que reconnais-tu dans les contes ? (8/10)",
+          "answers": [
+            "licorne"
+          ],
+          "points": 15,
+          "media": "media/g08.png"
+        },
+        {
+          "prompt": "Que reconnais-tu dans les contes ? (9/10)",
+          "answers": [
+            "génie"
+          ],
+          "points": 15,
+          "media": "media/g09.png"
+        },
+        {
+          "prompt": "Que reconnais-tu dans les contes ? (10/10)",
+          "answers": [
+            "elfe"
+          ],
+          "points": 15,
+          "media": "media/g10.png"
+        },
+        {
+          "prompt": "Que ressent ou fait ce visage ? (1/10)",
+          "answers": [
+            "rire aux larmes"
+          ],
+          "points": 15,
+          "media": "media/g11.png"
+        },
+        {
+          "prompt": "Que ressent ou fait ce visage ? (2/10)",
+          "answers": [
+            "tristesse"
+          ],
+          "points": 15,
+          "media": "media/g12.png"
+        },
+        {
+          "prompt": "Que ressent ou fait ce visage ? (3/10)",
+          "answers": [
+            "colère"
+          ],
+          "points": 15,
+          "media": "media/g13.png"
+        },
+        {
+          "prompt": "Que ressent ou fait ce visage ? (4/10)",
+          "answers": [
+            "peur"
+          ],
+          "points": 15,
+          "media": "media/g14.png"
+        },
+        {
+          "prompt": "Que ressent ou fait ce visage ? (5/10)",
+          "answers": [
+            "sommeil"
+          ],
+          "points": 15,
+          "media": "media/g15.png"
+        },
+        {
+          "prompt": "Que ressent ou fait ce visage ? (6/10)",
+          "answers": [
+            "nausée"
+          ],
+          "points": 15,
+          "media": "media/g16.png"
+        },
+        {
+          "prompt": "Que ressent ou fait ce visage ? (7/10)",
+          "answers": [
+            "froid"
+          ],
+          "points": 15,
+          "media": "media/g17.png"
+        },
+        {
+          "prompt": "Que ressent ou fait ce visage ? (8/10)",
+          "answers": [
+            "chaleur"
+          ],
+          "points": 15,
+          "media": "media/g18.png"
+        },
+        {
+          "prompt": "Que ressent ou fait ce visage ? (9/10)",
+          "answers": [
+            "amour"
+          ],
+          "points": 15,
+          "media": "media/g19.png"
+        },
+        {
+          "prompt": "Que ressent ou fait ce visage ? (10/10)",
+          "answers": [
+            "réflexion"
+          ],
+          "points": 15,
+          "media": "media/g20.png"
+        },
+        {
+          "prompt": "Que reconnais-tu du monde du cinéma ? (1/10)",
+          "answers": [
+            "clap"
+          ],
+          "points": 15,
+          "media": "media/g21.png"
+        },
+        {
+          "prompt": "Que reconnais-tu du monde du cinéma ? (2/10)",
+          "answers": [
+            "pop-corn"
+          ],
+          "points": 15,
+          "media": "media/g22.png"
+        },
+        {
+          "prompt": "Que reconnais-tu du monde du cinéma ? (3/10)",
+          "answers": [
+            "caméra"
+          ],
+          "points": 15,
+          "media": "media/g23.png"
+        },
+        {
+          "prompt": "Que reconnais-tu du monde du cinéma ? (4/10)",
+          "answers": [
+            "billets"
+          ],
+          "points": 15,
+          "media": "media/g24.png"
+        },
+        {
+          "prompt": "Que reconnais-tu du monde du cinéma ? (5/10)",
+          "answers": [
+            "micro"
+          ],
+          "points": 15,
+          "media": "media/g25.png"
+        },
+        {
+          "prompt": "Que reconnais-tu du monde du cinéma ? (6/10)",
+          "answers": [
+            "masques de théâtre"
+          ],
+          "points": 15,
+          "media": "media/g26.png"
+        },
+        {
+          "prompt": "Que reconnais-tu du monde du cinéma ? (7/10)",
+          "answers": [
+            "palette"
+          ],
+          "points": 15,
+          "media": "media/g27.png"
+        },
+        {
+          "prompt": "Que reconnais-tu du monde du cinéma ? (8/10)",
+          "answers": [
+            "pinceau"
+          ],
+          "points": 15,
+          "media": "media/g28.png"
+        },
+        {
+          "prompt": "Que reconnais-tu du monde du cinéma ? (9/10)",
+          "answers": [
+            "crayon"
+          ],
+          "points": 15,
+          "media": "media/g29.png"
+        },
+        {
+          "prompt": "Que reconnais-tu du monde du cinéma ? (10/10)",
+          "answers": [
+            "télévision"
+          ],
+          "points": 15,
+          "media": "media/g30.png"
+        }
+      ]
+    },
+    {
+      "name": "Mémoire collective",
+      "questions": [
+        {
+          "prompt": "Quelles étaient les cinq images du Petit Chaperon rouge ?",
+          "answers": [
+            "loup",
+            "panier",
+            "sapin",
+            "grand-mère",
+            "maison"
+          ],
+          "points": 10,
+          "media": "media/v4.mp4"
+        },
+        {
+          "prompt": "Qu’a rencontré le chevalier ? Nomme les cinq images.",
+          "answers": [
+            "grenouille",
+            "arc et flèche",
+            "bouclier",
+            "dague",
+            "clé"
+          ],
+          "points": 10,
+          "media": "media/v5.mp4"
+        },
+        {
+          "prompt": "Quelles étaient les cinq images de l’aventure spatiale ?",
+          "answers": [
+            "robot",
+            "extraterrestre",
+            "soucoupe volante",
+            "lune",
+            "étoile"
+          ],
+          "points": 10,
+          "media": "media/v6.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Finale",
+      "questions": [
+        {
+          "prompt": "Nomme les cinq émotions du premier film Vice-Versa.",
+          "answers": [
+            "Joie",
+            "Tristesse",
+            "Colère",
+            "Peur",
+            "Dégoût"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Quels animaux sont Mickey, Donald, Dumbo, Bambi et Simba ?",
+          "answers": [
+            "souris",
+            "canard",
+            "éléphant",
+            "cerf",
+            "lion"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Dans La Reine des neiges, nomme la reine, sa sœur, le bonhomme de neige, le vendeur de glace et son renne.",
+          "answers": [
+            "Elsa",
+            "Anna",
+            "Olaf",
+            "Kristoff",
+            "Sven"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Qui perd un soulier, mange une pomme empoisonnée, a une longue tresse, dort cent ans ou porte un chaperon rouge ?",
+          "answers": [
+            "Cendrillon",
+            "Blanche-Neige",
+            "Raiponce",
+            "La Belle au bois dormant",
+            "Le Petit Chaperon rouge"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Nomme les films avec Woody, Flash McQueen, Rémy le rat, un robot qui compacte les déchets et une maison portée par des ballons.",
+          "answers": [
+            "Toy Story",
+            "Cars",
+            "Ratatouille",
+            "WALL-E",
+            "Là-haut"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Complète les duos. Tom et …, Astérix et …, Tintin et son chien …, Lilo et …, Batman et …",
+          "answers": [
+            "Jerry",
+            "Obélix",
+            "Milou",
+            "Stitch",
+            "Robin"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Qui sont le cow-boy, le ranger de l’espace, le dinosaure, le chien à ressort et leur jeune propriétaire dans le premier Toy Story ?",
+          "answers": [
+            "Woody",
+            "Buzz l’Éclair",
+            "Rex",
+            "Zigzag",
+            "Andy"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Qui possède un tapis volant, un parapluie volant, des oreilles pour voler, un nez qui s’allonge ou un crochet à la place d’une main ?",
+          "answers": [
+            "Aladdin",
+            "Mary Poppins",
+            "Dumbo",
+            "Pinocchio",
+            "Capitaine Crochet"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "De quelle couleur sont un Schtroumpf, Shrek, Pikachu, la Panthère rose et Olaf ?",
+          "answers": [
+            "bleu",
+            "vert",
+            "jaune",
+            "rose",
+            "blanc"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Dans Le Roi Lion, nomme le lionceau, son père, son oncle, le suricate et le phacochère.",
+          "answers": [
+            "Simba",
+            "Mufasa",
+            "Scar",
+            "Timon",
+            "Pumbaa"
+          ],
+          "points": 20
+        }
+      ]
+    }
+  ]
+}

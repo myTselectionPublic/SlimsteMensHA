@@ -1,0 +1,672 @@
+{
+  "title": "Junior 1 · Dieren en natuur (NL)",
+  "language": "nl",
+  "start_seconds": 60,
+  "rounds": [
+    {
+      "name": "3-6-9",
+      "questions": [
+        {
+          "prompt": "Hoeveel poten heeft een spin?",
+          "answers": [
+            "8"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welk dier bouwt dammen met takken?",
+          "answers": [
+            "Bever"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Wat wordt een rups na het verpoppen?",
+          "answers": [
+            "Vlinder"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welke vogel roept zijn eigen naam met twee klanken?",
+          "answers": [
+            "Koekoek"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Waarmee ademt een vis onder water?",
+          "answers": [
+            "Kieuwen"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welk dier draagt zijn huisje op zijn rug en laat een slijmspoor achter?",
+          "answers": [
+            "Slak"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoe heet een jong paard?",
+          "answers": [
+            "Veulen"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Wat maken bijen van nectar?",
+          "answers": [
+            "Honing"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Wat is het grootste landdier?",
+          "answers": [
+            "Afrikaanse olifant"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "In welk seizoen vallen de meeste bladeren in België?",
+          "answers": [
+            "Herfst"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welke kleur lijkt de vacht van een ijsbeer te hebben?",
+          "answers": [
+            "Wit"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welk deel van een plant neemt water op uit de grond?",
+          "answers": [
+            "Wortels"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welk zwart-wit dier eet vooral bamboe?",
+          "answers": [
+            "Reuzenpanda"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoe heet het jong van een kikker dat nog een staart heeft en geen poten?",
+          "answers": [
+            "Kikkervisje"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welk zeezoogdier is het grootste dier ter wereld?",
+          "answers": [
+            "Blauwe vinvis"
+          ],
+          "points": 10
+        }
+      ]
+    },
+    {
+      "name": "Open deur",
+      "questions": [
+        {
+          "prompt": "Welke vier boerderijdieren zag je?",
+          "answers": [
+            "koe",
+            "varken",
+            "schaap",
+            "kip of haan"
+          ],
+          "points": 20,
+          "media": "media/v1.mp4"
+        },
+        {
+          "prompt": "Welke vier vogels kwamen in beeld?",
+          "answers": [
+            "uil",
+            "eend",
+            "papegaai",
+            "pinguïn"
+          ],
+          "points": 20,
+          "media": "media/v2.mp4"
+        },
+        {
+          "prompt": "Welke vier planten groeiden in de tuin?",
+          "answers": [
+            "zonnebloem",
+            "tulp",
+            "roos",
+            "cactus"
+          ],
+          "points": 20,
+          "media": "media/v3.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Puzzel",
+      "questions": [
+        {
+          "prompt": "Welke drie dieren zoeken we?",
+          "answers": [
+            "Kat",
+            "Hond",
+            "Konijn"
+          ],
+          "points": 30,
+          "clues": [
+            "snorharen",
+            "leiband",
+            "lange oren",
+            "miauw",
+            "blaf",
+            "wortel",
+            "spinnen",
+            "kwispelen",
+            "huppelen",
+            "klauwen",
+            "bot",
+            "hol"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Welke drie dingen groeien in het bos of de tuin?",
+          "answers": [
+            "Boom",
+            "Bloem",
+            "Paddenstoel"
+          ],
+          "points": 30,
+          "clues": [
+            "stam",
+            "blaadjes",
+            "hoed",
+            "schors",
+            "nectar",
+            "steel",
+            "takken",
+            "vaas",
+            "sporen",
+            "kruin",
+            "boeket",
+            "zwam"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Welke drie dieren of diergroepen herken je?",
+          "answers": [
+            "Vogel",
+            "Vis",
+            "Spin"
+          ],
+          "points": 30,
+          "clues": [
+            "veren",
+            "schubben",
+            "acht poten",
+            "snavel",
+            "vinnen",
+            "web",
+            "nest",
+            "kieuwen",
+            "draad",
+            "vleugels",
+            "aquarium",
+            "vliegen vangen"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Galerij",
+      "questions": [
+        {
+          "prompt": "Welk dier zie je? (1/10)",
+          "answers": [
+            "olifant"
+          ],
+          "points": 15,
+          "media": "media/g01.png"
+        },
+        {
+          "prompt": "Welk dier zie je? (2/10)",
+          "answers": [
+            "giraf"
+          ],
+          "points": 15,
+          "media": "media/g02.png"
+        },
+        {
+          "prompt": "Welk dier zie je? (3/10)",
+          "answers": [
+            "zebra"
+          ],
+          "points": 15,
+          "media": "media/g03.png"
+        },
+        {
+          "prompt": "Welk dier zie je? (4/10)",
+          "answers": [
+            "neushoorn"
+          ],
+          "points": 15,
+          "media": "media/g04.png"
+        },
+        {
+          "prompt": "Welk dier zie je? (5/10)",
+          "answers": [
+            "nijlpaard"
+          ],
+          "points": 15,
+          "media": "media/g05.png"
+        },
+        {
+          "prompt": "Welk dier zie je? (6/10)",
+          "answers": [
+            "leeuw"
+          ],
+          "points": 15,
+          "media": "media/g06.png"
+        },
+        {
+          "prompt": "Welk dier zie je? (7/10)",
+          "answers": [
+            "luipaard"
+          ],
+          "points": 15,
+          "media": "media/g07.png"
+        },
+        {
+          "prompt": "Welk dier zie je? (8/10)",
+          "answers": [
+            "gorilla"
+          ],
+          "points": 15,
+          "media": "media/g08.png"
+        },
+        {
+          "prompt": "Welk dier zie je? (9/10)",
+          "answers": [
+            "krokodil"
+          ],
+          "points": 15,
+          "media": "media/g09.png"
+        },
+        {
+          "prompt": "Welk dier zie je? (10/10)",
+          "answers": [
+            "flamingo"
+          ],
+          "points": 15,
+          "media": "media/g10.png"
+        },
+        {
+          "prompt": "Welk zeedier zie je? (1/10)",
+          "answers": [
+            "octopus"
+          ],
+          "points": 15,
+          "media": "media/g11.png"
+        },
+        {
+          "prompt": "Welk zeedier zie je? (2/10)",
+          "answers": [
+            "dolfijn"
+          ],
+          "points": 15,
+          "media": "media/g12.png"
+        },
+        {
+          "prompt": "Welk zeedier zie je? (3/10)",
+          "answers": [
+            "vis"
+          ],
+          "points": 15,
+          "media": "media/g13.png"
+        },
+        {
+          "prompt": "Welk zeedier zie je? (4/10)",
+          "answers": [
+            "haai"
+          ],
+          "points": 15,
+          "media": "media/g14.png"
+        },
+        {
+          "prompt": "Welk zeedier zie je? (5/10)",
+          "answers": [
+            "krab"
+          ],
+          "points": 15,
+          "media": "media/g15.png"
+        },
+        {
+          "prompt": "Welk zeedier zie je? (6/10)",
+          "answers": [
+            "walvis"
+          ],
+          "points": 15,
+          "media": "media/g16.png"
+        },
+        {
+          "prompt": "Welk zeedier zie je? (7/10)",
+          "answers": [
+            "inktvis"
+          ],
+          "points": 15,
+          "media": "media/g17.png"
+        },
+        {
+          "prompt": "Welk zeedier zie je? (8/10)",
+          "answers": [
+            "kreeft"
+          ],
+          "points": 15,
+          "media": "media/g18.png"
+        },
+        {
+          "prompt": "Welk zeedier zie je? (9/10)",
+          "answers": [
+            "kwal"
+          ],
+          "points": 15,
+          "media": "media/g19.png"
+        },
+        {
+          "prompt": "Welk zeedier zie je? (10/10)",
+          "answers": [
+            "zeehond"
+          ],
+          "points": 15,
+          "media": "media/g20.png"
+        },
+        {
+          "prompt": "Welk kriebelbeestje zie je? (1/10)",
+          "answers": [
+            "lieveheersbeestje"
+          ],
+          "points": 15,
+          "media": "media/g21.png"
+        },
+        {
+          "prompt": "Welk kriebelbeestje zie je? (2/10)",
+          "answers": [
+            "mier"
+          ],
+          "points": 15,
+          "media": "media/g22.png"
+        },
+        {
+          "prompt": "Welk kriebelbeestje zie je? (3/10)",
+          "answers": [
+            "slak"
+          ],
+          "points": 15,
+          "media": "media/g23.png"
+        },
+        {
+          "prompt": "Welk kriebelbeestje zie je? (4/10)",
+          "answers": [
+            "spin"
+          ],
+          "points": 15,
+          "media": "media/g24.png"
+        },
+        {
+          "prompt": "Welk kriebelbeestje zie je? (5/10)",
+          "answers": [
+            "vlinder"
+          ],
+          "points": 15,
+          "media": "media/g25.png"
+        },
+        {
+          "prompt": "Welk kriebelbeestje zie je? (6/10)",
+          "answers": [
+            "bij"
+          ],
+          "points": 15,
+          "media": "media/g26.png"
+        },
+        {
+          "prompt": "Welk kriebelbeestje zie je? (7/10)",
+          "answers": [
+            "regenworm"
+          ],
+          "points": 15,
+          "media": "media/g27.png"
+        },
+        {
+          "prompt": "Welk kriebelbeestje zie je? (8/10)",
+          "answers": [
+            "krekel"
+          ],
+          "points": 15,
+          "media": "media/g28.png"
+        },
+        {
+          "prompt": "Welk kriebelbeestje zie je? (9/10)",
+          "answers": [
+            "vlieg"
+          ],
+          "points": 15,
+          "media": "media/g29.png"
+        },
+        {
+          "prompt": "Welk kriebelbeestje zie je? (10/10)",
+          "answers": [
+            "mug"
+          ],
+          "points": 15,
+          "media": "media/g30.png"
+        }
+      ]
+    },
+    {
+      "name": "Collectief geheugen",
+      "questions": [
+        {
+          "prompt": "Welke vijf bosdieren zag je?",
+          "answers": [
+            "vos",
+            "eekhoorn",
+            "egel",
+            "hert",
+            "konijn"
+          ],
+          "points": 10,
+          "media": "media/v4.mp4"
+        },
+        {
+          "prompt": "Welke vijf huisdieren zag je?",
+          "answers": [
+            "kat",
+            "hond",
+            "hamster",
+            "schildpad",
+            "vis"
+          ],
+          "points": 10,
+          "media": "media/v5.mp4"
+        },
+        {
+          "prompt": "Welke vijf dingen vond je tijdens de boswandeling?",
+          "answers": [
+            "paddenstoel",
+            "esdoornblad",
+            "veer",
+            "nest",
+            "spinnenweb"
+          ],
+          "points": 10,
+          "media": "media/v6.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Finale",
+      "questions": [
+        {
+          "prompt": "Wie blaft, miauwt, loeit, hinnikt en knort?",
+          "answers": [
+            "hond",
+            "kat",
+            "koe",
+            "paard",
+            "varken"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wie heeft een slurf, een lange nek, een zwart-witte streepjesjas, een manenkrans of een hoorn op zijn neus?",
+          "answers": [
+            "olifant",
+            "giraf",
+            "zebra",
+            "leeuw",
+            "neushoorn"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Noem de jongen van een koe, paard, schaap, hond en kat.",
+          "answers": [
+            "kalf",
+            "veulen",
+            "lam",
+            "pup",
+            "kitten"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wat zijn de vijf zintuigen waarmee je de natuur ontdekt?",
+          "answers": [
+            "zien",
+            "horen",
+            "ruiken",
+            "proeven",
+            "voelen"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wie maakt een web, een honingraat, een dam, een molshoop of een mierennest?",
+          "answers": [
+            "spin",
+            "bij",
+            "bever",
+            "mol",
+            "mier"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Welke kleur heeft een rijpe aardbei, banaan, wortel, komkommer en braambes meestal?",
+          "answers": [
+            "rood",
+            "geel",
+            "oranje",
+            "groen",
+            "zwart"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Kies het juiste dier bij wol, stekels, veren, schubben en een schild. Kies uit vis, egel, schildpad, schaap en kip.",
+          "answers": [
+            "schaap – wol",
+            "egel – stekels",
+            "kip – veren",
+            "vis – schubben",
+            "schildpad – schild"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Wie eet graag bamboe, verstopt eikels, knaagt bomen om, maakt honing of hangt ondersteboven in een grot?",
+          "answers": [
+            "panda",
+            "eekhoorn",
+            "bever",
+            "bij",
+            "vleermuis"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Welke vruchten horen bij deze hints? Gele kromme vrucht, rode vrucht met pitjes buitenop, groen vanbinnen met bruin vel, paarse trosjes en oranje citrusvrucht.",
+          "answers": [
+            "banaan",
+            "aardbei",
+            "kiwi",
+            "druiven",
+            "sinaasappel"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Hoeveel poten heeft een slang, eend, kat, mier en spin? Geef telkens het dier en het getal.",
+          "answers": [
+            "slang 0",
+            "eend 2",
+            "kat 4",
+            "mier 6",
+            "spin 8"
+          ],
+          "points": 20
+        }
+      ]
+    }
+  ]
+}

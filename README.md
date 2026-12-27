@@ -4,7 +4,7 @@
 
 ## Nederlands
 
-Bij **Nieuw spel** staat **Taal voor quizmaster en spelers** standaard op de taal van de gekozen spelset. Kies eerst de spelset en pas daarna de taal aan. De keuze geldt voor het quizmasterscherm en alle spelersschermen, ook via Cast, en blijft bewaard bij een herstart. De vragen en antwoorden blijven in de taal van de spelset. De oorspronkelijke Quiz 1–7 gebruiken Nederlands. Voor eigen spelsets kun je in `game.json` de taal instellen met `"language": "nl"`, `"en"` of `"fr"`. Zonder taalinstelling geldt de systeemtaal. Die bepaalt ook de taal van de ingebouwde quiz. Herlaad de integratie na een wijziging van de systeemtaal.
+Bij **Nieuw spel** staat elke quiz één keer in de lijst. Kies eerst de **Spelset** en daarna de **Speltaal**. Je ziet alleen de beschikbare talen. De keuze geldt voor de vragen, antwoorden en beide schermen, ook via Cast, en blijft bewaard bij een herstart.
 
 Speel **De slimste mens ter wereld** met één tot zes spelers of teams via Home Assistant. De quizmaster bedient het spel op een eigen scherm. Op de tv zien de spelers de vragen, de tussenstand en de antwoorden die de quizmaster onthult.
 
@@ -56,7 +56,7 @@ Home Assistant bewaart de sessie. Na een herstart gaat het spel verder als de ma
 
 #### Spelregels voor Quizavond en Quiz 1–7
 
-Quiz 1–7 hebben elk drie versies. Kies bij **Nieuw spel** de oorspronkelijke titel voor Nederlands of de versie met **English** of **Français**. Bewaar `game.json`, `game.en.json` en `game.fr.json` samen in de map van de quiz, naast de gedeelde map `media`. Kies **Spelsets opnieuw inlezen** nadat je de bestanden hebt toegevoegd.
+Bewaar `game.json`, `game.en.json` en `game.fr.json` in dezelfde quizmap naast de gedeelde map `media`. Vermeld de taal van `game.json` met `"language": "nl"`, `"en"` of `"fr"`. Kies na het toevoegen van bestanden **Spelsets opnieuw inlezen**.
 
 Iedere speler begint met 60 seconden. Bestaande spelsets behouden hun eigen `start_seconds`. Bij een spel op tijd herkent de quiz onderstaande rondenamen, ook als je 3-6-9 overslaat. De regels volgen de [beschrijving van de spelronden](https://nl.wikipedia.org/wiki/De_slimste_mens#Spelronden).
 
@@ -196,7 +196,7 @@ Open voor een praktijktest beide dashboards. Ken een antwoord toe, wissel van sp
 
 [Title screen](docs/title-en.png) · [Gallery](docs/picture-en.png) · [Collective memory](docs/tv-en.png) · [Scores](docs/scores-en.png) · [Final](docs/final-en.png)
 
-In **New game**, **Language for quizmaster and players** defaults to the language of the selected quiz. Choose the set first, then change the language if needed. The selection applies to the quizmaster and all player screens, including Cast, and survives a restart. Questions and answers stay in the language of the set. The original Quiz 1–7 use Dutch. New sets created in the editor inherit the creator’s profile language. For custom sets, add `"language": "nl"`, `"en"` or `"fr"` to `game.json` to set the default language for both screens. Untagged single-language sets and the built-in demo use the system language. Reload the integration after changing the system language. Unsupported languages fall back to English.
+In **New game**, each quiz appears once. Choose the **Question set**, then select a **Game language** from the translations available for that quiz. The choice applies to questions, answers and both screens, including Cast, and survives a restart. New sets created in the editor inherit the creator’s profile language.
 
 ### Install from the UI
 
@@ -229,7 +229,7 @@ At startup the integration installs or updates `/config/slimste_mens/games/quiza
 
 #### Round rules for Quiz night and Quiz 1–7
 
-Quiz 1–7 each have three versions. Under **New game**, choose the original title for Dutch or the version marked **English** or **Français**. Keep `game.json`, `game.en.json` and `game.fr.json` together in each quiz folder alongside the shared `media` folder. Choose **Reload question sets** after adding the files. Each version has its own saved game identifier. The original audio and images are shared across languages.
+Keep `game.json`, `game.en.json` and `game.fr.json` together in each quiz folder alongside the shared `media` folder. Mark the language of `game.json` with `"language": "nl"`, `"en"` or `"fr"`. Choose **Reload question sets** after adding files. Each translation keeps its own saved game identifier. Quiz 1–7 share the original audio and images across languages.
 
 These sets start at 60 seconds per player. Existing installations keep their own `start_seconds` setting. The game recognizes the following round names in timed sets, including sets that skip 3-6-9. All three languages work regardless of the interface language. The rules follow the [Dutch description of the rounds](https://nl.wikipedia.org/wiki/De_slimste_mens#Spelronden).
 
@@ -373,11 +373,11 @@ Pendant la manche **3-6-9**, vous pouvez lire la question à voix haute et utili
 
 Dans **Nouvelle partie → Créer un jeu**, choisissez le **Type de manche** et ajustez le nombre de questions. Les valeurs par défaut suivent Quizavond. Pour la Galerie, ajoutez des séries de dix photos. Pour le Puzzle, saisissez quatre indices par réponse. Le jeu les mélange à l’enregistrement. Avec **Manche libre**, choisissez un nom et saisissez une à six réponses par question, une par ligne. Indiquez zéro seconde pour jouer aux points ou une valeur positive pour le chronomètre de chaque joueur. **Enregistrer le jeu** crée un dossier et sélectionne le jeu. La partie en cours continue jusqu’au clic sur **Commencer**. La limite est de 512 Mo par jeu, parfois moins selon le serveur.
 
-Les quiz 1 à 7 existent en trois versions. Dans **Nouvelle partie**, choisissez le titre d’origine pour le néerlandais ou la version marquée **English** ou **Français**. Placez `game.json`, `game.en.json` et `game.fr.json` dans le même dossier que le répertoire `media` de chaque quiz. Cliquez ensuite sur **Recharger les quiz**. Les trois versions utilisent les mêmes images et extraits d’origine.
+Placez `game.json`, `game.en.json` et `game.fr.json` dans le même dossier que le répertoire `media` de chaque quiz. Indiquez la langue de `game.json` avec `"language": "nl"`, `"en"` ou `"fr"`. Cliquez ensuite sur **Recharger les quiz**.
 
 **Le plus malin du monde** se joue de un à six joueurs ou équipes. Après l’installation, ouvrez **Paramètres → Appareils et services → Ajouter une intégration**. Recherchez **Le plus malin du monde**, validez et actualisez le navigateur.
 
-Dans **Nouvelle partie**, la **Langue de l’animateur et des joueurs** reprend par défaut celle du quiz. Choisissez d’abord le quiz, puis modifiez la langue si nécessaire. Ce choix s’applique à l’écran de l’animateur et à tous les écrans des joueurs, y compris Chromecast, et reste enregistré après un redémarrage. Les questions et les réponses restent dans la langue du quiz. Les quiz 1 à 7 d’origine utilisent le néerlandais. Pour vos propres quiz, indiquez `"language": "fr"`, `"nl"` ou `"en"` dans `game.json`. Par défaut, la langue du système détermine les libellés et la langue du quiz de démonstration. Après un changement de langue du système, rechargez l’intégration.
+Dans **Nouvelle partie**, chaque quiz apparaît une seule fois. Choisissez le **Quiz**, puis la **Langue du jeu** parmi les traductions disponibles. Ce choix s’applique aux questions, aux réponses et aux deux écrans, y compris Chromecast, et reste enregistré après un redémarrage.
 
 1. Ouvrez **Smartest Quizmaster** avec un compte administrateur. Sélectionnez **Nouvelle partie**, puis **Soirée quiz**. Saisissez les noms séparés par des virgules et cliquez sur **Commencer**.
 2. Sur l’écran des joueurs, ouvrez `/slimste-mens-tv/spel` ou choisissez **Caster sur la TV** dans Smartest Quizmaster. Utilisez ▶ pour démarrer ou ■ pour arrêter la diffusion. **Ouvrir la TV** ouvre Smartest TV Quiz dans un nouvel onglet. Sur certains appareils, éteindre ferme uniquement l’application Cast.

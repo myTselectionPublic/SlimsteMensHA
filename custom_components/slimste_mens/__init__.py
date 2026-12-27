@@ -21,7 +21,7 @@ from .demo_install import initial_packs
 from .game import Game
 from .language import TITLES, system_language
 from .lighting import GameLights, GREEN, PLAYERS, RED
-from .packs import VIDEO_TYPES, number
+from .packs import VIDEO_TYPES, number, quiz_groups
 from .video import convert_video
 
 DOMAIN = "slimste_mens"
@@ -65,8 +65,13 @@ class Studio:
         elif not host:
             data["player_language"] = default_language
         if host:
-            data.update(sets={k: p.title for k, p in self.packs.items()},
-                        set_languages={k: p.language or default_language for k, p in self.packs.items()},
+            groups = quiz_groups(self.packs, default_language)
+            if self.game:
+                data["pack"] = self.game.pack.quiz_key
+            data.update(sets={key: next(iter(group.values())).title for key, group in groups.items()},
+                        set_languages={key: next(iter(group)) for key, group in groups.items()},
+                        set_variants={key: {code: p.title for code, p in group.items()}
+                                      for key, group in groups.items()},
                         errors=self.errors, revision=self.revision, lights=list(self.lights.selected),
                         player_colors=PLAYERS)
             if data.get("video_live") and self.video_progress:
@@ -133,13 +138,19 @@ class Studio:
                     self.game = Game.restore(self.packs, await self.store.async_load())
             elif action == "start":
                 key = args.get("pack")
-                if not isinstance(key, str) or key not in self.packs:
+                groups = quiz_groups(self.packs, system_language(self.hass))
+                if not isinstance(key, str):
                     raise ValueError("Kies een spelset")
-                pack = self.packs[key]
-                language = args.get("player_language", pack.language or system_language(self.hass))
-                if not isinstance(language, str) or language not in TITLES:
+                # Older clients may still submit the concrete translation key.
+                requested = self.packs.get(key)
+                variants = groups.get(requested.quiz_key if requested else key)
+                if not variants:
+                    raise ValueError("Kies een spelset")
+                default = requested.language if requested else None
+                language = args.get("player_language", default or next(iter(variants)))
+                if not isinstance(language, str) or language not in variants:
                     raise ValueError("Kies een geldige speltaal")
-                self.game = Game(pack, args.get("names"))
+                self.game = Game(variants[language], args.get("names"))
                 self.game.state.player_language = language
             elif action == "video_seek":
                 if not previous_token or not self.video_progress:

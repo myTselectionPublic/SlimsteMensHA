@@ -1,0 +1,672 @@
+{
+  "title": "Junior 3 · De wereld rond (NL)",
+  "language": "nl",
+  "start_seconds": 60,
+  "rounds": [
+    {
+      "name": "3-6-9",
+      "questions": [
+        {
+          "prompt": "Wat is de hoofdstad van Spanje?",
+          "answers": [
+            "Madrid"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welk land lijkt op een laars?",
+          "answers": [
+            "Italië"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "In welke stad staat de Eiffeltoren?",
+          "answers": [
+            "Parijs"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welke oceaan ligt tussen Europa en Noord-Amerika?",
+          "answers": [
+            "Atlantische Oceaan"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Op welk werelddeel ligt Kenia?",
+          "answers": [
+            "Afrika"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welke taal spreken de meeste mensen in Brazilië?",
+          "answers": [
+            "Portugees"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welke denkbeeldige lijn verdeelt de aarde in een noordelijk en zuidelijk halfrond?",
+          "answers": [
+            "Evenaar"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welke rivier stroomt door Londen?",
+          "answers": [
+            "Theems"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "In welk land staan de piramides van Gizeh?",
+          "answers": [
+            "Egypte"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welke berg heeft de hoogste top boven de zeespiegel?",
+          "answers": [
+            "Mount Everest"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welke windrichting ligt tegenover het westen?",
+          "answers": [
+            "Oosten"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "In welk land ligt de stad Sydney?",
+          "answers": [
+            "Australië"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Hoe heet een stuk land met water aan alle kanten?",
+          "answers": [
+            "Eiland"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Wat is de hoofdstad van Japan?",
+          "answers": [
+            "Tokio"
+          ],
+          "points": 10
+        },
+        {
+          "prompt": "Welk gebergte ligt tussen Spanje en Frankrijk?",
+          "answers": [
+            "Pyreneeën"
+          ],
+          "points": 10
+        }
+      ]
+    },
+    {
+      "name": "Open deur",
+      "questions": [
+        {
+          "prompt": "Welke vier beelden vertelden het verhaal van de vliegreis?",
+          "answers": [
+            "koffer",
+            "paspoortcontrole",
+            "vliegtuig",
+            "hotel"
+          ],
+          "points": 20,
+          "media": "media/v1.mp4"
+        },
+        {
+          "prompt": "Welke vier gerechten of snacks proefde je op wereldreis?",
+          "answers": [
+            "pizza",
+            "sushi",
+            "taco",
+            "pretzel"
+          ],
+          "points": 20,
+          "media": "media/v2.mp4"
+        },
+        {
+          "prompt": "Welke vier dieren zag je op wereldreis?",
+          "answers": [
+            "kameel",
+            "kangoeroe",
+            "panda",
+            "luiaard"
+          ],
+          "points": 20,
+          "media": "media/v3.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Puzzel",
+      "questions": [
+        {
+          "prompt": "Welke drie landen zoeken we?",
+          "answers": [
+            "Italië",
+            "Egypte",
+            "Japan"
+          ],
+          "points": 30,
+          "clues": [
+            "Rome",
+            "Nijl",
+            "Tokio",
+            "pizza",
+            "piramide",
+            "sushi",
+            "Venetië",
+            "farao",
+            "Fuji",
+            "laars",
+            "Caïro",
+            "kimono"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Waar begint de reis? Zoek drie vertrekplaatsen.",
+          "answers": [
+            "Luchthaven",
+            "Station",
+            "Haven"
+          ],
+          "points": 30,
+          "clues": [
+            "piloot",
+            "spoor",
+            "kade",
+            "gate",
+            "perron",
+            "schip",
+            "startbaan",
+            "trein",
+            "anker",
+            "kofferband",
+            "conducteur",
+            "container"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "prompt": "Welke drie plekken op aarde herken je?",
+          "answers": [
+            "Woestijn",
+            "Regenwoud",
+            "Noordpool"
+          ],
+          "points": 30,
+          "clues": [
+            "zand",
+            "lianen",
+            "ijsbeer",
+            "duin",
+            "vochtig",
+            "noordelijkste punt",
+            "oase",
+            "toekan",
+            "zee-ijs",
+            "droogte",
+            "jungle",
+            "lange nacht"
+          ],
+          "groups": [
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Galerij",
+      "questions": [
+        {
+          "prompt": "Van welk land is de vlag? (1/10)",
+          "answers": [
+            "Japan"
+          ],
+          "points": 15,
+          "media": "media/g01.png"
+        },
+        {
+          "prompt": "Van welk land is de vlag? (2/10)",
+          "answers": [
+            "Brazilië"
+          ],
+          "points": 15,
+          "media": "media/g02.png"
+        },
+        {
+          "prompt": "Van welk land is de vlag? (3/10)",
+          "answers": [
+            "Canada"
+          ],
+          "points": 15,
+          "media": "media/g03.png"
+        },
+        {
+          "prompt": "Van welk land is de vlag? (4/10)",
+          "answers": [
+            "Frankrijk"
+          ],
+          "points": 15,
+          "media": "media/g04.png"
+        },
+        {
+          "prompt": "Van welk land is de vlag? (5/10)",
+          "answers": [
+            "Italië"
+          ],
+          "points": 15,
+          "media": "media/g05.png"
+        },
+        {
+          "prompt": "Van welk land is de vlag? (6/10)",
+          "answers": [
+            "Spanje"
+          ],
+          "points": 15,
+          "media": "media/g06.png"
+        },
+        {
+          "prompt": "Van welk land is de vlag? (7/10)",
+          "answers": [
+            "Verenigd Koninkrijk"
+          ],
+          "points": 15,
+          "media": "media/g07.png"
+        },
+        {
+          "prompt": "Van welk land is de vlag? (8/10)",
+          "answers": [
+            "Duitsland"
+          ],
+          "points": 15,
+          "media": "media/g08.png"
+        },
+        {
+          "prompt": "Van welk land is de vlag? (9/10)",
+          "answers": [
+            "Zwitserland"
+          ],
+          "points": 15,
+          "media": "media/g09.png"
+        },
+        {
+          "prompt": "Van welk land is de vlag? (10/10)",
+          "answers": [
+            "Griekenland"
+          ],
+          "points": 15,
+          "media": "media/g10.png"
+        },
+        {
+          "prompt": "Wat zie je op reis? (1/10)",
+          "answers": [
+            "Vrijheidsbeeld"
+          ],
+          "points": 15,
+          "media": "media/g11.png"
+        },
+        {
+          "prompt": "Wat zie je op reis? (2/10)",
+          "answers": [
+            "Tokyo Tower"
+          ],
+          "points": 15,
+          "media": "media/g12.png"
+        },
+        {
+          "prompt": "Wat zie je op reis? (3/10)",
+          "answers": [
+            "moai van Paaseiland"
+          ],
+          "points": 15,
+          "media": "media/g13.png"
+        },
+        {
+          "prompt": "Wat zie je op reis? (4/10)",
+          "answers": [
+            "moskee"
+          ],
+          "points": 15,
+          "media": "media/g14.png"
+        },
+        {
+          "prompt": "Wat zie je op reis? (5/10)",
+          "answers": [
+            "stadion"
+          ],
+          "points": 15,
+          "media": "media/g15.png"
+        },
+        {
+          "prompt": "Wat zie je op reis? (6/10)",
+          "answers": [
+            "Japanse tempelpoort (torii)"
+          ],
+          "points": 15,
+          "media": "media/g16.png"
+        },
+        {
+          "prompt": "Wat zie je op reis? (7/10)",
+          "answers": [
+            "fontein"
+          ],
+          "points": 15,
+          "media": "media/g17.png"
+        },
+        {
+          "prompt": "Wat zie je op reis? (8/10)",
+          "answers": [
+            "reuzerad"
+          ],
+          "points": 15,
+          "media": "media/g18.png"
+        },
+        {
+          "prompt": "Wat zie je op reis? (9/10)",
+          "answers": [
+            "brug"
+          ],
+          "points": 15,
+          "media": "media/g19.png"
+        },
+        {
+          "prompt": "Wat zie je op reis? (10/10)",
+          "answers": [
+            "tent"
+          ],
+          "points": 15,
+          "media": "media/g20.png"
+        },
+        {
+          "prompt": "Wat herken je op deze natuurprent? (1/10)",
+          "answers": [
+            "vulkaan"
+          ],
+          "points": 15,
+          "media": "media/g21.png"
+        },
+        {
+          "prompt": "Wat herken je op deze natuurprent? (2/10)",
+          "answers": [
+            "eiland"
+          ],
+          "points": 15,
+          "media": "media/g22.png"
+        },
+        {
+          "prompt": "Wat herken je op deze natuurprent? (3/10)",
+          "answers": [
+            "woestijn"
+          ],
+          "points": 15,
+          "media": "media/g23.png"
+        },
+        {
+          "prompt": "Wat herken je op deze natuurprent? (4/10)",
+          "answers": [
+            "besneeuwde berg"
+          ],
+          "points": 15,
+          "media": "media/g24.png"
+        },
+        {
+          "prompt": "Wat herken je op deze natuurprent? (5/10)",
+          "answers": [
+            "regenboog"
+          ],
+          "points": 15,
+          "media": "media/g25.png"
+        },
+        {
+          "prompt": "Wat herken je op deze natuurprent? (6/10)",
+          "answers": [
+            "tornado"
+          ],
+          "points": 15,
+          "media": "media/g26.png"
+        },
+        {
+          "prompt": "Wat herken je op deze natuurprent? (7/10)",
+          "answers": [
+            "golf"
+          ],
+          "points": 15,
+          "media": "media/g27.png"
+        },
+        {
+          "prompt": "Wat herken je op deze natuurprent? (8/10)",
+          "answers": [
+            "cactus"
+          ],
+          "points": 15,
+          "media": "media/g28.png"
+        },
+        {
+          "prompt": "Wat herken je op deze natuurprent? (9/10)",
+          "answers": [
+            "palmboom"
+          ],
+          "points": 15,
+          "media": "media/g29.png"
+        },
+        {
+          "prompt": "Wat herken je op deze natuurprent? (10/10)",
+          "answers": [
+            "ijsblokje"
+          ],
+          "points": 15,
+          "media": "media/g30.png"
+        }
+      ]
+    },
+    {
+      "name": "Collectief geheugen",
+      "questions": [
+        {
+          "prompt": "Met welke vijf vervoermiddelen reisde je?",
+          "answers": [
+            "zeilboot",
+            "kano",
+            "minibus",
+            "kabelbaan",
+            "scooter"
+          ],
+          "points": 10,
+          "media": "media/v4.mp4"
+        },
+        {
+          "prompt": "Welke vijf beelden deden je aan zee denken?",
+          "answers": [
+            "strand",
+            "schelp",
+            "slipper",
+            "zonnebril",
+            "emmer"
+          ],
+          "points": 10,
+          "media": "media/v5.mp4"
+        },
+        {
+          "prompt": "Van welke vijf landen zag je de vlag?",
+          "answers": [
+            "Mexico",
+            "India",
+            "Verenigde Staten",
+            "Turkije",
+            "Australië"
+          ],
+          "points": 10,
+          "media": "media/v6.mp4"
+        }
+      ]
+    },
+    {
+      "name": "Finale",
+      "questions": [
+        {
+          "prompt": "Noem de hoofdsteden van Frankrijk, Italië, Spanje, Duitsland en Portugal.",
+          "answers": [
+            "Parijs",
+            "Rome",
+            "Madrid",
+            "Berlijn",
+            "Lissabon"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Noem de vijf oceanen.",
+          "answers": [
+            "Stille",
+            "Atlantische",
+            "Indische",
+            "Noordelijke IJszee",
+            "Zuidelijke"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "In welke landen liggen Tokio, Sydney, Caïro, Toronto en Rio de Janeiro?",
+          "answers": [
+            "Japan",
+            "Australië",
+            "Egypte",
+            "Canada",
+            "Brazilië"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Noem de vijf landen die grenzen aan Zwitserland.",
+          "answers": [
+            "Frankrijk",
+            "Duitsland",
+            "Italië",
+            "Oostenrijk",
+            "Liechtenstein"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Welke talen hoor je het meest in Mexico, Brazilië, Japan, Duitsland en Italië?",
+          "answers": [
+            "Spaans",
+            "Portugees",
+            "Japans",
+            "Duits",
+            "Italiaans"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "In welke steden vind je de Big Ben, het Colosseum, het Atomium, de Eiffeltoren en het Vrijheidsbeeld?",
+          "answers": [
+            "Londen",
+            "Rome",
+            "Brussel",
+            "Parijs",
+            "New York"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Noem de vijf Noordse landen.",
+          "answers": [
+            "IJsland",
+            "Noorwegen",
+            "Zweden",
+            "Denemarken",
+            "Finland"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Door welke rivieren varen we in Parijs, Londen, Rome, Caïro en Antwerpen?",
+          "answers": [
+            "Seine",
+            "Theems",
+            "Tiber",
+            "Nijl",
+            "Schelde"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Welke landen horen bij de vlag met een esdoornblad, rode zon, wit kruis op rood vierkant, Union Jack en groen met gele ruit?",
+          "answers": [
+            "Canada",
+            "Japan",
+            "Zwitserland",
+            "Verenigd Koninkrijk",
+            "Brazilië"
+          ],
+          "points": 20
+        },
+        {
+          "prompt": "Geef de hoofdsteden van Nederland, Griekenland, Oostenrijk, Ierland en het Verenigd Koninkrijk.",
+          "answers": [
+            "Amsterdam",
+            "Athene",
+            "Wenen",
+            "Dublin",
+            "Londen"
+          ],
+          "points": 20
+        }
+      ]
+    }
+  ]
+}
