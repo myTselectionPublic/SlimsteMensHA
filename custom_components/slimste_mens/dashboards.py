@@ -7,7 +7,7 @@ from homeassistant.components.lovelace.dashboard import LovelaceYAML
 from .language import system_language
 
 RESOURCE = "/slimste_mens/cards.js"
-MODULE = RESOURCE + "?v=2.1.5&source=slimste_mens"
+MODULE = RESOURCE + "?v=2.1.6&source=slimste_mens"
 
 
 class Dashboards:
@@ -52,14 +52,16 @@ class Dashboards:
             suffix = f"_{language}" if language == "fr" or (language == "en" and key == "tv") else ""
             config = {
                 "mode": "yaml", "icon": icon, "title": title,
-                "show_in_sidebar": True, "require_admin": key == "host",
+                "show_in_sidebar": key != "tv", "require_admin": key == "host",
                 "filename": f"custom_components/slimste_mens/{key}{suffix}.yaml",
             }
             dashboard = LovelaceYAML(self.hass, path, config)
             self.lovelace.dashboards[path] = self.panels[path] = dashboard
             frontend.async_register_built_in_panel(
                 self.hass, "lovelace", frontend_url_path=path,
-                sidebar_title=title, sidebar_icon=icon, require_admin=key == "host",
+                sidebar_title=title if config["show_in_sidebar"] else None,
+                sidebar_icon=icon if config["show_in_sidebar"] else None,
+                require_admin=config["require_admin"],
                 config={"mode": "yaml"},
             )
 

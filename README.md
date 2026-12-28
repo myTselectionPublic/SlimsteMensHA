@@ -29,7 +29,9 @@ Gebruik Home Assistant 2026.1 of nieuwer met de frontend en Lovelace ingeschakel
 3. Ga naar **Instellingen → Apparaten & diensten → Integratie toevoegen**. Zoek **De slimste mens ter wereld** en kies **Verzend**.
 4. Vernieuw de browser. De integratie registreert de JavaScript-module en beide dashboards automatisch. Je hoeft geen YAML aan te passen.
 
-| In de zijbalk | Voor wie | Adres |
+Alleen **Smartest Quizmaster** staat standaard in de zijbalk. Open **Smartest TV Quiz** via **Cast naar TV → Open TV** of via het adres hieronder.
+
+| Dashboard | Voor wie | Adres |
 | --- | --- | --- |
 | Smartest Quizmaster | Beheerders | `/slimste-mens-host/regie` |
 | Smartest TV Quiz | Spelers | `/slimste-mens-tv/spel` |
@@ -207,7 +209,7 @@ Use Home Assistant 2026.1 or later with the frontend and Lovelace enabled. The i
   - [![Open your Home Assistant instance and open the repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg?style=flat-square)](https://my.home-assistant.io/redirect/hacs_repository/?owner=myTselectionPublic&repository=SlimsteMensHA&category=integration)
 3. In Marketplace, download **The smartest in the world** and restart Home Assistant. For a local ZIP install, skip HACS and copy just the included `custom_components/slimste_mens` folder into `/config/custom_components/` before restarting.
 3. Go to **Settings → Devices & services → Add integration** and search for **The smartest in the world**. Confirm with **Submit**. In Dutch, use **Instellingen → Apparaten & diensten → Integratie toevoegen** and **Verzend**.
-5. Refresh the browser. The sidebar now contains **Smartest Quizmaster** at `/slimste-mens-host/regie` for administrators and **Smartest TV Quiz** at `/slimste-mens-tv/spel` for players. The integration registers the JavaScript module and both views automatically. No YAML edits are needed.
+5. Refresh the browser. Administrators can open **Smartest Quizmaster** from the sidebar at `/slimste-mens-host/regie`. **Smartest TV Quiz** is hidden from the sidebar by default. Open it via **Cast to TV → Open TV** or go to `/slimste-mens-tv/spel`. The integration registers the JavaScript module and both views automatically. No YAML edits are needed.
 
 [New game · choose a quiz set, language and players](docs/new-game-en.png)
 
@@ -364,6 +366,8 @@ Jouez à **La Personne la Plus Intelligente du Monde** de un à six joueurs ou �
 [Nouvelle partie · choisir le quiz, la langue et les joueurs](docs/new-game-fr.png)
 
 Dans **Nouvelle partie**, choisissez le quiz et la langue. Ouvrez **Voir toutes les questions** pour lire les questions par manche, sans les réponses. Seul le maître du jeu voit cet aperçu. La partie en cours continue.
+
+Par défaut, seul **Smartest Quizmaster** apparaît dans la barre latérale pour les administrateurs. Ouvrez **Smartest TV Quiz** via **Caster sur la TV → Ouvrir la TV** ou à l’adresse `/slimste-mens-tv/spel`.
 
 Une bonne réponse déclenche un bref son ascendant. **Faux** en 3-6-9 déclenche un son grave. Le son est joué sur l’écran des joueurs ou, si aucun écran n’est connecté, sur l’appareil de l’animateur. Cliquez une fois sur l’écran des joueurs si le navigateur bloque le son.
 

@@ -13,5 +13,5 @@ lovelace:
       mode: yaml
       title: Smartest TV Quiz
       icon: mdi:television-play
-      show_in_sidebar: true
+      show_in_sidebar: false
       filename: custom_components/slimste_mens/tv.yaml

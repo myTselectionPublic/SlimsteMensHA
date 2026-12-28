@@ -25,6 +25,8 @@ ha.components.http.auth.async_sign_path.side_effect = lambda hass, path, ttl: pa
 with patch.dict("sys.modules", {
     "homeassistant": ha,
     "homeassistant.components": ha.components,
+    "homeassistant.components.lovelace.const": ha.components.lovelace.const,
+    "homeassistant.components.lovelace.dashboard": ha.components.lovelace.dashboard,
     "homeassistant.components.http": ha.components.http,
     "homeassistant.components.http.auth": ha.components.http.auth,
     "homeassistant.const": ha.const,
@@ -36,6 +38,7 @@ with patch.dict("sys.modules", {
     from custom_components.slimste_mens import Studio, MediaView, video_ended, video_progress, cast, cast_ready, initial_packs, subscribe
     from custom_components import slimste_mens
     from custom_components.slimste_mens.game import Game
+    from custom_components.slimste_mens.dashboards import Dashboards, LOVELACE_DATA
     from custom_components.slimste_mens.creator import CreateView, KEY_HASS_USER
     from custom_components.slimste_mens import demo_install
     from custom_components.slimste_mens import lighting
@@ -728,6 +731,7 @@ class GameTest(unittest.TestCase):
             self.assertEqual(view["title"], item["title"])
             self.assertEqual(view["cards"][0]["type"], "custom:slimste-mens-" + key)
             self.assertEqual(item.get("require_admin", False), key == "host")
+            self.assertEqual(item["show_in_sidebar"], key == "host")
 
     def test_languages(self):
         component = ROOT / "custom_components/slimste_mens"
@@ -986,6 +990,21 @@ class LightingTest(unittest.IsolatedAsyncioTestCase):
 
 
 class AdapterTest(unittest.IsolatedAsyncioTestCase):
+    async def test_only_quizmaster_in_sidebar(self):
+        lovelace = Mock(dashboards={})
+        lovelace.resources.async_items.return_value = []
+        lovelace.resources.async_create_item = AsyncMock()
+        hass = Mock(data={LOVELACE_DATA: lovelace})
+        hass.config.language = "nl"
+        frontend = ha.components.frontend
+        with patch.object(frontend, "async_panel_exists", return_value=False), \
+                patch.object(frontend, "async_register_built_in_panel") as register:
+            await Dashboards(hass).register()
+        panels = {c.kwargs["frontend_url_path"]: c.kwargs for c in register.call_args_list}
+        self.assertEqual(panels["slimste-mens-host"]["sidebar_title"], "Smartest Quizmaster")
+        self.assertIsNone(panels["slimste-mens-tv"]["sidebar_title"])
+        self.assertFalse(panels["slimste-mens-tv"]["require_admin"])
+
     async def test_answer_cues_are_live_and_do_not_require_lights(self):
         hass = Mock()
         studio = Studio(hass)
