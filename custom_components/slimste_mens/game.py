@@ -29,6 +29,7 @@ class Session:
     video_token: str | None = None
     video_seen: bool = False
     video_handoff: bool = False
+    resume_after_replay: bool = False
     video_paused: bool = False
     video_volume: int = 100
     video_muted: bool = False
@@ -216,25 +217,33 @@ class Game:
 
     @property
     def waiting_for_video(self):
-        """Only the opening playback can delay the first player's clock."""
+        """An opening clip can delay a turn, and a replay can suspend it."""
         s = self.state
-        return bool(s.video_token and self.video_intro and not s.video_seen and not s.video_handoff)
+        return bool(s.video_token and (
+            s.resume_after_replay or (self.video_intro and not s.video_seen and not s.video_handoff)
+        ))
 
     def video_ended(self, token, now, *, skipped=False):
         s = self.state
         if not token or token != s.video_token or s.screen != "question":
             return False
         start_clock = self.waiting_for_video
+        s.resume_after_replay = False
         s.video_token = None
         s.video_seen = True
         s.video_paused = False
         s.video_skipped = skipped
         if start_clock:
-            self._start_turn(now)
+            if self.pack.start_seconds:
+                self._start_turn(now)
+            elif s.remaining > 0:
+                s.deadline = now + s.remaining
         return True
 
     def _switch_player(self, player, now):
         s = self.state
+        if self.pack.start_seconds:
+            s.resume_after_replay = False
         if s.screen == "question" and self.video_intro:
             s.video_handoff = True
         s.active = player
@@ -331,6 +340,7 @@ class Game:
                     s.active = owner if owner >= 0 else (s.active + 1) % len(s.names)
             s.index = index
             s.video_token = None
+            s.resume_after_replay = False
             s.video_seen = False
             s.video_handoff = False
             s.video_paused = s.video_skipped = False
@@ -361,8 +371,20 @@ class Game:
                 self._start_turn(now)
             else:
                 s.video_token = None
+                s.resume_after_replay = False
                 s.video_paused = False
                 self.pause(now)
+        elif action == "replay" and q.kind == "video" and (
+            s.screen == "question" or (s.video_seen and s.screen in ("scores", "round"))
+        ):
+            # Restarting the same replay must preserve the original resume decision.
+            if s.deadline is not None and s.deadline > now:
+                self.pause(now)
+                s.resume_after_replay = True
+            s.screen = "question"
+            s.replay += 1
+            s.video_paused = s.video_skipped = False
+            s.video_token = secrets.token_urlsafe()
         elif s.screen != "question" and not (
             self.rule == "369" and s.screen in ("round", "scores")
             and action in ("award", "reveal")
@@ -424,8 +446,10 @@ class Game:
                 if self.rule == "369":
                     return "wrong"
         elif action == "clock":
+            if self.waiting_for_video:
+                raise ValueError("Geen speeltijd in deze fase")
             if self.pack.start_seconds:
-                if self.waiting_for_video or self.rule == "369" or self._finished(now):
+                if self.rule == "369" or self._finished(now):
                     raise ValueError("Geen speeltijd in deze fase")
                 if not self.time_left(now):
                     raise ValueError("De speeltijd is op")
@@ -440,6 +464,7 @@ class Game:
             else:
                 s.remaining, s.deadline = s.deadline - now, None
         elif action == "reset_clock" and not self.pack.start_seconds:
+            s.resume_after_replay = False
             s.remaining, s.deadline = q.seconds, None
         elif action == "video_volume" and s.video_token:
             s.video_volume = number(value, 0, 100)
@@ -452,10 +477,6 @@ class Game:
                 self.video_ended(s.video_token, now, skipped=True)
             else:
                 s.video_paused = action == "video_pause"
-        elif action == "replay" and q.kind == "video":
-            s.replay += 1
-            s.video_paused = s.video_skipped = False
-            s.video_token = secrets.token_urlsafe()
         else:
             raise ValueError("Ongeldige actie")
 
@@ -480,6 +501,8 @@ class Game:
                 result["round_position"] = self.round_position
         if host:
             result["pack"] = self.pack.key
+            if s.video_seen and s.screen in ("scores", "round"):
+                result["video_seen"] = True
             if self.rule == "369":
                 result["next_attempt"] = self.next_attempt()
             result["next_player"] = self.next_player() if self.pack.start_seconds and not self._finished(now) else None

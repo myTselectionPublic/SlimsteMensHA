@@ -707,6 +707,7 @@ const path = require("node:path");
       host.hass = {...tv.ha, connection:{
         subscribeMessage: async cb => { window.hostPush = cb; return () => {}; },
         sendMessagePromise: async msg => {
+          if (msg.action === "replay") return liveVideo(false, host.data.replay + 1);
           if (msg.action !== "video_seek") throw Error("Unexpected preview command " + msg.type);
           const position_ms = msg.args.value;
           seekId++;
@@ -775,6 +776,20 @@ const path = require("node:path");
       receive({...state, replay:1, video_complete:true, video_skipped:true});
     }, video);
     assert.equal(await page.locator("video").count(), 0);
+    const replayButton = page.locator('.tv-controls [data-action="replay"]');
+    assert.equal(await replayButton.innerText(), "Herhaal video op TV");
+    // Both cards share this test page, so the full-screen TV covers the host.
+    await replayButton.evaluate(button => button.click());
+    await page.waitForFunction(() => screenVideo()?.currentTime > .1 && preview()?.currentTime > .1);
+    await page.evaluate(() => { screenVideo().currentTime = screenVideo().duration - .1; });
+    await page.waitForFunction(() => screenVideo()?.ended);
+    await page.evaluate(state => {
+      hostPush({...state, replay:2, video_live:false});
+      receive({...state, replay:2, video_complete:true});
+    }, video);
+    assert.equal(await page.locator("video").count(), 0);
+    await replayButton.evaluate(button => button.click());
+    await page.waitForFunction(() => screenVideo()?.currentTime > .1 && preview()?.currentTime > .1);
     assert.deepEqual(errors, []);
     for (const [language, title, setup, question, invalid] of [
       ["en-GB", "The smartest in the world", "New game", "Question", "Missing file"],

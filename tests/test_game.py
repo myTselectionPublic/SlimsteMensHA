@@ -137,6 +137,63 @@ class GameTest(unittest.TestCase):
             self.act("active", 2, 170)
             self.assertEqual(self.game.snapshot(False, 173)["scores"], [85, 85, 87])
 
+    def test_open_door_replay_after_completion_and_skip(self):
+        q = replace(self.timed.questions[3], category="Open deur", answers=["A", "B"])
+        self.game = Game(replace(self.timed, questions=[q]), ["A", "B"])
+        with self.assertRaises(ValueError):
+            self.act("replay")
+        self.act("screen", "question")
+        token = self.game.state.video_token
+        self.assertTrue(self.game.video_ended(token, 105))
+        self.act("award", 0, 106)
+        deadline = self.game.state.deadline
+        self.act("replay", now=107)
+        self.assertIsNone(self.game.state.deadline)
+        self.assertEqual(self.game.time_left(108), deadline - 107)
+        self.assertFalse(self.game.video_ended(token, 108))
+        self.act("video_skip", now=109)
+        self.assertEqual(self.game.state.deadline, deadline + 2)
+        self.act("screen", "scores", 110)
+        self.assertTrue(self.game.snapshot(True, 110)["video_seen"])
+        scores = self.game.snapshot(False, 110)["scores"]
+        self.act("replay", now=111)
+        tv = self.game.snapshot(False, 112)
+        self.assertEqual(tv["screen"], "question")
+        self.assertEqual(tv["answers"], [])
+        self.assertTrue(self.game.video_ended(tv["video_token"], 115))
+        tv = self.game.snapshot(False, 116)
+        self.assertFalse(tv["running"])
+        self.assertEqual(tv["scores"], scores)
+        self.assertEqual(tv["answers"][0]["text"], "A")
+
+    def test_replay_preserves_clock_state(self):
+        q = replace(self.timed.questions[3], category="Open deur")
+        for seconds in (90, 0):
+            pack = replace(self.timed, start_seconds=seconds, questions=[q])
+            for running in (True, False):
+                for skip in (True, False):
+                    with self.subTest(seconds=seconds, running=running, skip=skip):
+                        self.game = Game(pack, ["A", "B"])
+                        self.act("screen", "question")
+                        self.act("video_skip", now=101)
+                        if not seconds:
+                            self.act("clock", now=101)
+                        if not running:
+                            self.act("clock", now=102)
+                        remaining = self.game.time_left(103.5)
+                        self.act("replay", now=103.5)
+                        old = self.game.state.video_token
+                        self.act("replay", now=110)
+                        self.game = Game.restore({pack.key: pack}, self.game.save())
+                        self.assertFalse(self.game.video_ended(old, 115))
+                        self.assertIsNone(self.game.state.deadline)
+                        self.assertEqual(self.game.time_left(120), remaining)
+                        if skip:
+                            self.act("video_skip", now=120)
+                        else:
+                            self.assertTrue(self.game.video_ended(self.game.state.video_token, 120))
+                        self.assertEqual(self.game.time_left(121), remaining - int(running))
+
     def test_switch_during_video_and_stale_end(self):
         q = replace(self.timed.questions[3], category="Open deur")
         for action in ("active", "pass"):
@@ -162,9 +219,9 @@ class GameTest(unittest.TestCase):
                 view = self.game.snapshot(False, now)
                 self.assertNotIn("prompt", view)
                 self.assertEqual(view["answers"], [])
-                deadline = self.game.state.deadline
+                remaining = self.game.time_left(now + 1)
                 self.assertTrue(self.game.video_ended(view["video_token"], now + 1))
-                self.assertEqual(self.game.state.deadline, deadline)
+                self.assertEqual(self.game.time_left(now + 1), remaining)
                 self.assertEqual(self.game.snapshot(False, now + 1)["prompt"], pack.questions[3].prompt)
                 self.act("replay", now=now + 2)
 
@@ -220,7 +277,7 @@ class GameTest(unittest.TestCase):
         self.act("replay", now=117)
         self.assertFalse(self.game.snapshot(False, 118)["video_paused"])
         self.act("video_skip", now=119)
-        self.assertEqual(self.game.time_left(120), 53)
+        self.assertEqual(self.game.time_left(120), 55)
 
     def gallery_game(self, names):
         pictures = [replace(self.timed.questions[2], category="Galerij", round_number=1,

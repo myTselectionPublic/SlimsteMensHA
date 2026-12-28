@@ -1052,7 +1052,6 @@ const deskCSS = `
   .media-button{display:grid;place-items:center;min-width:48px;min-height:48px;padding:8px}
   .media-button svg{width:24px;height:24px;pointer-events:none}
   .media-button[aria-pressed="false"] .silent,.media-button[aria-pressed="true"] .sound{display:none}
-  .turn-controls>.media-button{justify-self:end}
   .asset>*{height:100%;width:100%;border-radius:10px;background:#100e18}
   .answer,.player{margin-top:12px;padding:9px 10px 9px 15px;border-radius:13px;
     background:#171421;border:1px solid #ffffff0f}
@@ -1475,13 +1474,15 @@ class Host extends QuizCard {
     const opening = d.screen === "title";
     this.updateMedia(root.querySelector(".asset"));
     const controls = root.querySelector(".tv-controls");
-    controls.hidden = !d.video_live;
+    const canReplay = d.kind === "video" && (live || d.video_seen);
+    controls.hidden = !canReplay;
     controls.innerHTML = d.video_live ? `
       <div><span class="eyebrow">${t.onTV}${d.video_paused ? t.paused : ""}</span>
         <b id="tv-remaining"></b></div>
       <div class="transport">
         ${d.video_paused ? mediaButton("video_resume",t.resume,"gold") : mediaButton("video_pause",t.pauseVideo,"gold")}
         ${mediaButton("video_skip",t.skip)}
+        ${mediaButton("replay",t.replay)}
       </div>
       <label class="tv-seek row"><output>00:00</output>
         <input type="range" min="0" step="1" value="0" disabled aria-label="${t.position}">
@@ -1490,7 +1491,7 @@ class Host extends QuizCard {
         <label>Volume <input type="range" min="0" max="100" value="${d.video_volume ?? 100}" aria-label="${t.volume}">
           <output>${d.video_volume ?? 100}%</output></label>
         ${mediaButton("video_mute",t.mute)}
-      </div>` : "";
+      </div>` : canReplay ? button("replay", t.replay) : "";
     if (d.video_live) {
       const seek = controls.querySelector(".tv-seek input");
       seek.oninput = () => this.showSeekTime(seek);
@@ -1574,7 +1575,6 @@ class Host extends QuizCard {
         ${d.gallery && !d.memory ? (d.answers.every(a => a.owner != null) ? button("pass",t.nextImage,"","primary",!live) : "")
           : d.gallery && !d.gallery_done && d.next_player == null ? button("pass",t.endGallery,"","primary",!live)
           : d.timed && !d.gallery_done && d.next_player != null ? button("pass",t.passTo + d.names[d.next_player],"","primary",!live) : ""}
-        ${d.kind === "video" ? mediaButton("replay",t.replay,"",!live) : ""}
       </section>
       <section class="roster">
       ${ended ? button("screen",t.showLast,"final_review","primary") : ""}

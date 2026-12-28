@@ -112,7 +112,9 @@ data:
 
 Het tv-dashboard gebruikt een aangepaste kaart die het hele scherm vult. Controleer bij laadproblemen ook het adres van de kaartmodule en het HTTPS-certificaat. Meer uitleg vind je in de [Cast-FAQ](https://cast.home-assistant.io/faq.html). Je kunt het spelersscherm ook in een browser openen en het tabblad casten of een HDMI-kabel gebruiken. Dubbelklik op het spel voor volledig scherm. Tik rechtsboven op het kleine pictogram om de navigatie van Home Assistant te tonen. Tik opnieuw voor volledig scherm. Bij Google Cast blijft het pictogram verborgen.
 
-Gebruik bij voorkeur korte MP4-fragmenten met H.264. De tv probeert eerst met geluid af te spelen en daarna zonder geluid als de browser dit blokkeert. Klik op de video op het spelersscherm om het geluid aan of uit te zetten. Vóór de vraag kan de quizmaster het filmpje zonder geluid bekijken. **Herhaal video op TV** start het filmpje opnieuw op beide schermen. Test beeld en geluid op de ontvanger vóór de quiz.
+Gebruik bij voorkeur korte MP4-fragmenten met H.264. De tv probeert eerst met geluid af te spelen en daarna zonder geluid als de browser dit blokkeert. Klik op de video op het spelersscherm om het geluid aan of uit te zetten. Vóór de vraag kan de quizmaster het filmpje zonder geluid bekijken. Test beeld en geluid op de ontvanger vóór de quiz.
+
+Na afloop of na overslaan start **Herhaal video op TV** het filmpje opnieuw op beide schermen. Dat kan ook vanuit de tussenstand zolang dezelfde vraag geselecteerd is. Een lopende klok pauzeert automatisch en loopt verder zodra het filmpje eindigt of je het overslaat. Een gepauzeerde klok blijft gepauzeerd.
 
 ### Een spelset maken en delen
 
@@ -244,7 +246,9 @@ These sets start at 60 seconds per player. Existing installations keep their own
 
 The picture set title stays hidden during recall. After picture ten, choose **Show solutions** to end the set, even if some answers are missing. The clock stops and you can review all ten pictures with their answers. **Close answers** returns to the standings.
 
-**Video on TV** shows the remaining playback time reported by the TV. The quizmaster video follows the TV's playback position and stays muted. **Pause** and **Resume** pause and resume both screens. **Skip** ends playback and reveals the current question. The player clock has separate controls.
+**Video on TV** shows the remaining playback time reported by the TV. The quizmaster video follows the TV's playback position and stays muted. **Pause** and **Resume** pause and resume both screens. **Skip** ends playback and reveals the current question.
+
+After a clip ends or is skipped, choose **Replay video on TV** to restart it on both screens. You can also replay it from the scoreboard while the same question is selected. A running timer pauses automatically and resumes when the replay ends or you skip it. A paused timer stays paused.
 
 Click or drag the progress bar to rewind or fast-forward. Both screens jump to the selected position on release. A paused video stays paused.
 
@@ -384,6 +388,8 @@ Placez `game.json`, `game.en.json` et `game.fr.json` dans le même dossier que l
 **Le plus malin du monde** se joue de un à six joueurs ou équipes. Après l’installation, ouvrez **Paramètres → Appareils et services → Ajouter une intégration**. Recherchez **Le plus malin du monde**, validez et actualisez le navigateur.
 
 Dans **Nouvelle partie**, chaque quiz apparaît une seule fois. Choisissez le **Quiz**, puis la **Langue du jeu** parmi les traductions disponibles. Ce choix s’applique aux questions, aux réponses et aux deux écrans, y compris Chromecast, et reste enregistré après un redémarrage.
+
+À la fin d’une vidéo ou après l’avoir passée, choisissez **Revoir la vidéo sur la TV** pour la relancer sur les deux écrans. Cette commande reste disponible depuis le tableau des scores tant que la même question est sélectionnée. Si le chronomètre tourne, il se met automatiquement en pause et repart à la fin de la vidéo ou dès que vous la passez. S’il était déjà en pause, il le reste.
 
 1. Ouvrez **Smartest Quizmaster** avec un compte administrateur. Sélectionnez **Nouvelle partie**, puis **Soirée quiz**. Saisissez les noms séparés par des virgules et cliquez sur **Commencer**.
 2. Sur l’écran des joueurs, ouvrez `/slimste-mens-tv/spel` ou choisissez **Caster sur la TV** dans Smartest Quizmaster. Utilisez ▶ pour démarrer ou ■ pour arrêter la diffusion. **Ouvrir la TV** ouvre Smartest TV Quiz dans un nouvel onglet. Sur certains appareils, éteindre ferme uniquement l’application Cast.

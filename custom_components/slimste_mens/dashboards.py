@@ -7,7 +7,7 @@ from homeassistant.components.lovelace.dashboard import LovelaceYAML
 from .language import system_language
 
 RESOURCE = "/slimste_mens/cards.js"
-MODULE = RESOURCE + "?v=2.1.6&source=slimste_mens"
+MODULE = RESOURCE + "?v=2.1.8&source=slimste_mens"
 
 
 class Dashboards:
